@@ -108,7 +108,8 @@ sections.forEach((section, index) => {
   requireKey(section.titleKey, where);
 
   const sources = Array.isArray(section.sources) ? section.sources : [];
-  if (sources.length === 0) {
+  const fields = Array.isArray(section.fields) ? section.fields : [];
+  if (sources.length === 0 && fields.length === 0 && section.openPoints !== true) {
     fail(`${where}: no source answer`);
   }
   for (const source of sources) {
@@ -116,6 +117,13 @@ sections.forEach((section, index) => {
       fail(`${where}: source step "${source}" does not exist in the questionnaire`);
     } else {
       usedSteps.add(source);
+    }
+  }
+  for (const reference of fields) {
+    if (!stepIds.has(reference.step)) {
+      fail(`${where}: field step "${reference.step}" does not exist in the questionnaire`);
+    } else {
+      usedSteps.add(reference.step);
     }
   }
 });

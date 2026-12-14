@@ -480,11 +480,26 @@ async function main() {
     ok(`${editLinks.length} section(s) with an Edit link in the summary`);
   }
 
-  if (!textOf(mainWindow.document.getElementById("summary-content")).includes("Corentin VERNET")) {
+  const summaryText = textOf(mainWindow.document.getElementById("summary-content"));
+  if (!summaryText.includes("Corentin VERNET")) {
     fail("the summary does not show the answers");
   } else {
     ok("the summary lists the answers");
   }
+  if (!/\d+\. /.test(summaryText)) {
+    fail("the summary has no numbered section");
+  } else {
+    ok("the brief numbers its sections");
+  }
+
+  // The export buttons are wired now: they must be visible and clickable.
+  for (const id of ["summary-download", "summary-print", "summary-email", "summary-copy"]) {
+    const button = mainWindow.document.getElementById(id);
+    if (!button || button.hasAttribute("hidden")) {
+      fail(`the export button "${id}" is missing or hidden`);
+    }
+  }
+  ok("the export buttons are visible");
 
   /* ---------- 8. Erasing the data ---------- */
   // jsdom does not implement the native <dialog> modal API, so the engine falls

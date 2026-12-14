@@ -517,7 +517,17 @@
     "emailNote": "O e-mail não transporta o PDF: descarregue-o e anexe-o à sua mensagem.",
     "back": "Voltar ao questionário",
     "edit": "Alterar",
-    "empty": "Ainda não há respostas."
+    "empty": "Ainda não há respostas.",
+    "shareText": "Aqui está o caderno de encargos.",
+    "pdfFooter": "Documento de necessidades, não contratual",
+    "pdfReady": "O PDF está pronto.",
+    "pdfFailed": "Não foi possível gerar o PDF. Tente o botão de impressão.",
+    "copyDone": "O texto foi copiado.",
+    "copyFailed": "Não foi possível copiar o texto.",
+    "mailSubject": "Caderno de encargos",
+    "mailIntro": "O caderno de encargos é longo: o texto foi copiado para a área de transferência.",
+    "mailAttachNote": "O PDF não é anexado automaticamente: descarregue-o e anexe-o a esta mensagem.",
+    "mailCopied": "O texto foi copiado para a área de transferência."
   },
   "document": {
     "title": "Caderno de encargos",
@@ -527,42 +537,46 @@
     "page": "Página {page}",
     "sections": {
       "context": {
-        "title": "1. Contexto"
+        "title": "Contexto"
       },
       "objectives": {
-        "title": "2. Objetivos"
+        "title": "Objetivos"
       },
       "audience": {
-        "title": "3. Público-alvo"
+        "title": "Público-alvo"
       },
       "scope": {
-        "title": "4. Âmbito funcional"
+        "title": "Âmbito funcional"
+      },
+      "shop": {
+        "title": "Loja online"
       },
       "structure": {
-        "title": "5. Estrutura do site"
+        "title": "Estrutura do site"
       },
       "design": {
-        "title": "6. Design"
+        "title": "Design"
       },
       "content": {
-        "title": "7. Conteúdos"
+        "title": "Conteúdos"
       },
       "technical": {
-        "title": "8. Requisitos técnicos"
+        "title": "Requisitos técnicos"
       },
       "budget": {
-        "title": "9. Orçamento"
+        "title": "Orçamento"
       },
       "schedule": {
-        "title": "10. Calendarização"
+        "title": "Calendarização"
       },
       "remarks": {
-        "title": "11. Observações"
+        "title": "Observações"
       },
       "openPoints": {
-        "title": "12. Pontos a definir com o prestador"
+        "title": "Pontos a definir com o prestador"
       }
-    }
+    },
+    "subtitle": "Caderno de encargos para entregar a quem cria sites"
   },
   "dialog": {
     "title": "Eliminar os meus dados",

@@ -517,7 +517,17 @@
     "emailNote": "L'e-mail ne transporte pas le PDF : téléchargez-le, puis joignez-le à votre message.",
     "back": "Revenir au questionnaire",
     "edit": "Modifier",
-    "empty": "Aucune réponse pour l'instant."
+    "empty": "Aucune réponse pour l'instant.",
+    "shareText": "Voici le cahier des charges.",
+    "pdfFooter": "Document de besoins, non contractuel",
+    "pdfReady": "Le PDF est prêt.",
+    "pdfFailed": "Le PDF n'a pas pu être généré. Essayez le bouton d'impression.",
+    "copyDone": "Le texte a été copié.",
+    "copyFailed": "Le texte n'a pas pu être copié.",
+    "mailSubject": "Cahier des charges",
+    "mailIntro": "Le cahier des charges est long : le texte a été copié dans le presse-papiers.",
+    "mailAttachNote": "Le PDF n'est pas joint automatiquement : téléchargez-le, puis joignez-le à ce message.",
+    "mailCopied": "Le texte a été copié dans le presse-papiers."
   },
   "document": {
     "title": "Cahier des charges",
@@ -527,42 +537,46 @@
     "page": "Page {page}",
     "sections": {
       "context": {
-        "title": "1. Contexte"
+        "title": "Contexte"
       },
       "objectives": {
-        "title": "2. Objectifs"
+        "title": "Objectifs"
       },
       "audience": {
-        "title": "3. Public visé"
+        "title": "Public visé"
       },
       "scope": {
-        "title": "4. Périmètre fonctionnel"
+        "title": "Périmètre fonctionnel"
+      },
+      "shop": {
+        "title": "Boutique en ligne"
       },
       "structure": {
-        "title": "5. Arborescence du site"
+        "title": "Arborescence du site"
       },
       "design": {
-        "title": "6. Design"
+        "title": "Design"
       },
       "content": {
-        "title": "7. Contenus"
+        "title": "Contenus"
       },
       "technical": {
-        "title": "8. Contraintes techniques"
+        "title": "Contraintes techniques"
       },
       "budget": {
-        "title": "9. Budget"
+        "title": "Budget"
       },
       "schedule": {
-        "title": "10. Planning"
+        "title": "Planning"
       },
       "remarks": {
-        "title": "11. Remarques"
+        "title": "Remarques"
       },
       "openPoints": {
-        "title": "12. Points à définir avec le prestataire"
+        "title": "Points à définir avec le prestataire"
       }
-    }
+    },
+    "subtitle": "Cahier des charges à remettre à un créateur de site web"
   },
   "dialog": {
     "title": "Effacer mes données",

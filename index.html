@@ -166,17 +166,17 @@
     <div id="view-summary" class="container summary" hidden>
       <div id="summary-content"></div>
 
-      <!-- The document and its exports arrive in step 5: only erasing is live now. -->
+      <!-- Exports: the PDF is built in the browser, nothing is sent anywhere. -->
       <div class="summary__actions" data-print-hidden>
-        <button class="button button--primary" type="button" id="summary-download" data-i18n="summary.downloadPdf" hidden>Download the PDF</button>
+        <button class="button button--primary" type="button" id="summary-download" data-i18n="summary.downloadPdf">Download the PDF</button>
         <button class="button button--ghost" type="button" id="summary-share" data-i18n="summary.share" hidden>Share</button>
-        <button class="button button--ghost" type="button" id="summary-print" data-i18n="summary.print" hidden>Print</button>
-        <button class="button button--ghost" type="button" id="summary-email" data-i18n="summary.email" hidden>Send by email</button>
-        <button class="button button--ghost" type="button" id="summary-copy" data-i18n="summary.copy" hidden>Copy the text</button>
+        <button class="button button--ghost" type="button" id="summary-print" data-i18n="summary.print">Print</button>
+        <button class="button button--ghost" type="button" id="summary-email" data-i18n="summary.email">Send by email</button>
+        <button class="button button--ghost" type="button" id="summary-copy" data-i18n="summary.copy">Copy the text</button>
         <button class="button button--danger" type="button" id="summary-clear" data-i18n="summary.clear">Delete my data</button>
       </div>
 
-      <p class="summary__note" data-i18n="summary.emailNote" hidden>
+      <p class="summary__note" data-i18n="summary.emailNote">
         Email does not carry the PDF: download it, then attach it to your message.
       </p>
       <p class="summary__back"><a href="#/questionnaire" data-i18n="summary.back">Back to the questionnaire</a></p>

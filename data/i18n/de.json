@@ -517,7 +517,17 @@
     "emailNote": "Die E-Mail enthält kein PDF: laden Sie es herunter und hängen Sie es an Ihre Nachricht an.",
     "back": "Zurück zum Fragebogen",
     "edit": "Ändern",
-    "empty": "Noch keine Antwort."
+    "empty": "Noch keine Antwort.",
+    "shareText": "Hier ist das Lastenheft.",
+    "pdfFooter": "Bedarfsdokument, nicht vertraglich bindend",
+    "pdfReady": "Das PDF ist bereit.",
+    "pdfFailed": "Das PDF konnte nicht erstellt werden. Versuchen Sie stattdessen die Druckfunktion.",
+    "copyDone": "Der Text wurde kopiert.",
+    "copyFailed": "Der Text konnte nicht kopiert werden.",
+    "mailSubject": "Lastenheft",
+    "mailIntro": "Das Lastenheft ist lang: der Text wurde in die Zwischenablage kopiert.",
+    "mailAttachNote": "Das PDF wird nicht automatisch angehängt: laden Sie es herunter und hängen Sie es an diese Nachricht an.",
+    "mailCopied": "Der Text wurde in die Zwischenablage kopiert."
   },
   "document": {
     "title": "Lastenheft",
@@ -527,42 +537,46 @@
     "page": "Seite {page}",
     "sections": {
       "context": {
-        "title": "1. Ausgangslage"
+        "title": "Ausgangslage"
       },
       "objectives": {
-        "title": "2. Ziele"
+        "title": "Ziele"
       },
       "audience": {
-        "title": "3. Zielgruppe"
+        "title": "Zielgruppe"
       },
       "scope": {
-        "title": "4. Funktionaler Umfang"
+        "title": "Funktionaler Umfang"
+      },
+      "shop": {
+        "title": "Onlineshop"
       },
       "structure": {
-        "title": "5. Seitenstruktur"
+        "title": "Seitenstruktur"
       },
       "design": {
-        "title": "6. Design"
+        "title": "Design"
       },
       "content": {
-        "title": "7. Inhalte"
+        "title": "Inhalte"
       },
       "technical": {
-        "title": "8. Technische Anforderungen"
+        "title": "Technische Anforderungen"
       },
       "budget": {
-        "title": "9. Budget"
+        "title": "Budget"
       },
       "schedule": {
-        "title": "10. Zeitplan"
+        "title": "Zeitplan"
       },
       "remarks": {
-        "title": "11. Anmerkungen"
+        "title": "Anmerkungen"
       },
       "openPoints": {
-        "title": "12. Mit dem Dienstleister zu klären"
+        "title": "Mit dem Dienstleister zu klären"
       }
-    }
+    },
+    "subtitle": "Lastenheft für Ihre Webagentur"
   },
   "dialog": {
     "title": "Meine Daten löschen",

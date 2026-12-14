@@ -517,7 +517,17 @@
     "emailNote": "Email does not carry the PDF: download it, then attach it to your message.",
     "back": "Back to the questionnaire",
     "edit": "Edit",
-    "empty": "No answer yet."
+    "empty": "No answer yet.",
+    "shareText": "Here is the website brief.",
+    "pdfFooter": "Document of requirements, not a contract",
+    "pdfReady": "The PDF is ready.",
+    "pdfFailed": "The PDF could not be generated. Try the print button instead.",
+    "copyDone": "The text has been copied.",
+    "copyFailed": "The text could not be copied.",
+    "mailSubject": "Website brief",
+    "mailIntro": "The brief is long: the text has been copied to the clipboard.",
+    "mailAttachNote": "The PDF is not attached automatically: download it, then attach it to this message.",
+    "mailCopied": "The text has been copied to the clipboard."
   },
   "document": {
     "title": "Website brief",
@@ -527,42 +537,46 @@
     "page": "Page {page}",
     "sections": {
       "context": {
-        "title": "1. Context"
+        "title": "Context"
       },
       "objectives": {
-        "title": "2. Objectives"
+        "title": "Objectives"
       },
       "audience": {
-        "title": "3. Target audience"
+        "title": "Target audience"
       },
       "scope": {
-        "title": "4. Functional scope"
+        "title": "Functional scope"
+      },
+      "shop": {
+        "title": "Online shop"
       },
       "structure": {
-        "title": "5. Site structure"
+        "title": "Site structure"
       },
       "design": {
-        "title": "6. Design"
+        "title": "Design"
       },
       "content": {
-        "title": "7. Content"
+        "title": "Content"
       },
       "technical": {
-        "title": "8. Technical requirements"
+        "title": "Technical requirements"
       },
       "budget": {
-        "title": "9. Budget"
+        "title": "Budget"
       },
       "schedule": {
-        "title": "10. Schedule"
+        "title": "Schedule"
       },
       "remarks": {
-        "title": "11. Remarks"
+        "title": "Remarks"
       },
       "openPoints": {
-        "title": "12. Points to define with the provider"
+        "title": "Points to define with the provider"
       }
-    }
+    },
+    "subtitle": "Written brief to hand to a web professional"
   },
   "dialog": {
     "title": "Delete my data",

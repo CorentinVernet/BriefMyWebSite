@@ -517,7 +517,17 @@
     "emailNote": "El correo no lleva el PDF: descárgalo y adjúntalo a tu mensaje.",
     "back": "Volver al cuestionario",
     "edit": "Modificar",
-    "empty": "Todavía no hay respuestas."
+    "empty": "Todavía no hay respuestas.",
+    "shareText": "Aquí está el pliego de condiciones.",
+    "pdfFooter": "Documento de necesidades, no vinculante",
+    "pdfReady": "El PDF está listo.",
+    "pdfFailed": "No se ha podido generar el PDF. Prueba el botón de imprimir.",
+    "copyDone": "El texto se ha copiado.",
+    "copyFailed": "No se ha podido copiar el texto.",
+    "mailSubject": "Pliego de condiciones",
+    "mailIntro": "El pliego es largo: el texto se ha copiado al portapapeles.",
+    "mailAttachNote": "El PDF no se adjunta automáticamente: descárgalo y adjúntalo a este mensaje.",
+    "mailCopied": "El texto se ha copiado al portapapeles."
   },
   "document": {
     "title": "Pliego de condiciones",
@@ -527,42 +537,46 @@
     "page": "Página {page}",
     "sections": {
       "context": {
-        "title": "1. Contexto"
+        "title": "Contexto"
       },
       "objectives": {
-        "title": "2. Objetivos"
+        "title": "Objetivos"
       },
       "audience": {
-        "title": "3. Público destinatario"
+        "title": "Público destinatario"
       },
       "scope": {
-        "title": "4. Alcance funcional"
+        "title": "Alcance funcional"
+      },
+      "shop": {
+        "title": "Tienda en línea"
       },
       "structure": {
-        "title": "5. Estructura del sitio"
+        "title": "Estructura del sitio"
       },
       "design": {
-        "title": "6. Diseño"
+        "title": "Diseño"
       },
       "content": {
-        "title": "7. Contenidos"
+        "title": "Contenidos"
       },
       "technical": {
-        "title": "8. Requisitos técnicos"
+        "title": "Requisitos técnicos"
       },
       "budget": {
-        "title": "9. Presupuesto"
+        "title": "Presupuesto"
       },
       "schedule": {
-        "title": "10. Calendario"
+        "title": "Calendario"
       },
       "remarks": {
-        "title": "11. Observaciones"
+        "title": "Observaciones"
       },
       "openPoints": {
-        "title": "12. Puntos a definir con el proveedor"
+        "title": "Puntos a definir con el proveedor"
       }
-    }
+    },
+    "subtitle": "Pliego de condiciones para entregar a un creador de páginas web"
   },
   "dialog": {
     "title": "Borrar mis datos",

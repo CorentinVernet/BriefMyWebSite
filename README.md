@@ -236,6 +236,26 @@ is described as an order of magnitude to confirm with a quote; setting the flag
 to `false` swaps the badge for the "last updated" date. The values only ever
 change in this file, never in the code or the translations.
 
+## Summary and exports (step H)
+
+The `#/summary` route shows the **written brief**, not a raw list of answers: it
+follows the structure of `data/document.json` (13 numbered sections), fills them
+with the answers, and drops any section that would be empty. Section numbers are
+recomputed after that filtering, so the numbering has no gap. Each section keeps
+an "Edit" link back to the step it comes from.
+
+| Action | How it works |
+|---|---|
+| **Download the PDF** | built in the browser with **pdf-lib 1.17.1** (self-hosted ESM build in `assets/vendor/`, loaded on first use): A4, real text, a cover page, a table of contents with page numbers, then the numbered sections with a page header and footer. File name `briefmywebsite-brief-YYYY-MM-DD.pdf`, with no personal data. Long words (URLs) are split across lines, a row taller than a page continues on the next one, every character the standard font can encode is kept (œ, Œ, €, ’ « »), and an emoji can never break the export. |
+| **Share** | `navigator.share()` with the PDF file where the browser supports it (phones); otherwise the button stays hidden and the download takes over. |
+| **Print** | dedicated print stylesheet (`print.css`): A4, black on white, no background or image. The suggested file name carries the date, never a name. |
+| **Email** | `mailto:` link with no recipient. When the brief is longer than ~1 800 encoded characters, the full text goes to the clipboard and the message stays short, asking to attach the downloaded PDF. |
+| **Copy the text** | `navigator.clipboard.writeText`, with a fallback to `execCommand("copy")` when the API is unavailable. |
+| **Delete my data** | button in the summary **and** in the footer, with an in-page confirmation dialog, then both storages are cleared and the visitor returns home. |
+
+The brief carries the creation date and the mention "Document of requirements,
+not a contract". No HTML is ever built from user input: everything goes through
+`textContent`.
 ## Budget estimates
 
 `data/presets.json` shows **orders of magnitude**, in euros, for the French
@@ -292,7 +312,7 @@ manually with `npx wrangler deploy`. The step-by-step guide is in
 - [x] Step 2 — Internationalisation (English base + French)
 - [x] Step 3 — Questionnaire engine
 - [x] Step 4 — Content A to H and presets
-- [ ] Step 5 — Brief and exports (PDF, print, email, copy, share, erase)
+- [x] Step 5 — Brief and exports (PDF, print, email, copy, share, erase)
 - [ ] Step 6 — Privacy and legal pages
 - [ ] Step 7 — Security review
 - [x] Step 8 — Other languages (es, de, it, pt)

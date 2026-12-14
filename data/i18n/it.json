@@ -517,7 +517,17 @@
     "emailNote": "L'e-mail non contiene il PDF: scaricalo e allegalo al tuo messaggio.",
     "back": "Torna al questionario",
     "edit": "Modifica",
-    "empty": "Ancora nessuna risposta."
+    "empty": "Ancora nessuna risposta.",
+    "shareText": "Ecco il capitolato.",
+    "pdfFooter": "Documento di esigenze, non contrattuale",
+    "pdfReady": "Il PDF è pronto.",
+    "pdfFailed": "Non è stato possibile generare il PDF. Prova il pulsante di stampa.",
+    "copyDone": "Il testo è stato copiato.",
+    "copyFailed": "Non è stato possibile copiare il testo.",
+    "mailSubject": "Capitolato",
+    "mailIntro": "Il capitolato è lungo: il testo è stato copiato negli appunti.",
+    "mailAttachNote": "Il PDF non viene allegato automaticamente: scaricalo e allegalo a questo messaggio.",
+    "mailCopied": "Il testo è stato copiato negli appunti."
   },
   "document": {
     "title": "Capitolato",
@@ -527,42 +537,46 @@
     "page": "Pagina {page}",
     "sections": {
       "context": {
-        "title": "1. Contesto"
+        "title": "Contesto"
       },
       "objectives": {
-        "title": "2. Obiettivi"
+        "title": "Obiettivi"
       },
       "audience": {
-        "title": "3. Pubblico di riferimento"
+        "title": "Pubblico di riferimento"
       },
       "scope": {
-        "title": "4. Perimetro funzionale"
+        "title": "Perimetro funzionale"
+      },
+      "shop": {
+        "title": "Negozio online"
       },
       "structure": {
-        "title": "5. Struttura del sito"
+        "title": "Struttura del sito"
       },
       "design": {
-        "title": "6. Design"
+        "title": "Design"
       },
       "content": {
-        "title": "7. Contenuti"
+        "title": "Contenuti"
       },
       "technical": {
-        "title": "8. Requisiti tecnici"
+        "title": "Requisiti tecnici"
       },
       "budget": {
-        "title": "9. Budget"
+        "title": "Budget"
       },
       "schedule": {
-        "title": "10. Pianificazione"
+        "title": "Pianificazione"
       },
       "remarks": {
-        "title": "11. Osservazioni"
+        "title": "Osservazioni"
       },
       "openPoints": {
-        "title": "12. Punti da definire con il fornitore"
+        "title": "Punti da definire con il fornitore"
       }
-    }
+    },
+    "subtitle": "Capitolato da consegnare a chi realizza siti web"
   },
   "dialog": {
     "title": "Elimina i miei dati",

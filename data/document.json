@@ -7,73 +7,371 @@
       "id": "context",
       "number": 1,
       "titleKey": "document.sections.context.title",
-      "sources": ["contact", "project"]
+      "sources": [
+        "contact",
+        "project"
+      ],
+      "fields": [
+        {
+          "step": "project",
+          "section": "context",
+          "id": "activity"
+        },
+        {
+          "step": "project",
+          "section": "context",
+          "id": "description"
+        },
+        {
+          "step": "contact",
+          "section": "identity",
+          "id": "structure"
+        },
+        {
+          "step": "contact",
+          "section": "identity",
+          "id": "fullName"
+        }
+      ]
     },
     {
       "id": "objectives",
       "number": 2,
       "titleKey": "document.sections.objectives.title",
-      "sources": ["project"]
+      "sources": [
+        "project"
+      ],
+      "fields": [
+        {
+          "step": "project",
+          "section": "context",
+          "id": "goals"
+        }
+      ]
     },
     {
       "id": "audience",
       "number": 3,
       "titleKey": "document.sections.audience.title",
-      "sources": ["project"]
+      "sources": [
+        "project"
+      ],
+      "fields": [
+        {
+          "step": "project",
+          "section": "context",
+          "id": "audience"
+        }
+      ]
     },
     {
       "id": "scope",
       "number": 4,
       "titleKey": "document.sections.scope.title",
-      "sources": ["preset", "pages"]
+      "sources": [
+        "preset",
+        "pages"
+      ],
+      "fields": [
+        {
+          "step": "preset",
+          "section": "choice",
+          "id": "preset"
+        },
+        {
+          "step": "pages",
+          "section": "features",
+          "id": "features"
+        },
+        {
+          "step": "pages",
+          "section": "features",
+          "id": "bookingSystem"
+        },
+        {
+          "step": "pages",
+          "section": "features",
+          "id": "members"
+        },
+        {
+          "step": "pages",
+          "section": "features",
+          "id": "newsletterTool"
+        },
+        {
+          "step": "pages",
+          "section": "features",
+          "id": "languages"
+        },
+        {
+          "step": "pages",
+          "section": "features",
+          "id": "reviewsTool"
+        },
+        {
+          "step": "pages",
+          "section": "features",
+          "id": "mapPlace"
+        },
+        {
+          "step": "pages",
+          "section": "features",
+          "id": "socialNetworks"
+        }
+      ]
+    },
+    {
+      "id": "shop",
+      "number": 5,
+      "titleKey": "document.sections.shop.title",
+      "sources": [
+        "pages"
+      ],
+      "fields": [
+        {
+          "step": "pages",
+          "section": "shop",
+          "id": "productCount"
+        },
+        {
+          "step": "pages",
+          "section": "shop",
+          "id": "paymentMethods"
+        },
+        {
+          "step": "pages",
+          "section": "shop",
+          "id": "shipping"
+        },
+        {
+          "step": "pages",
+          "section": "shop",
+          "id": "stock"
+        },
+        {
+          "step": "pages",
+          "section": "shop",
+          "id": "shopNotes"
+        }
+      ]
     },
     {
       "id": "structure",
-      "number": 5,
+      "number": 6,
       "titleKey": "document.sections.structure.title",
-      "sources": ["pages"]
+      "sources": [
+        "pages"
+      ],
+      "fields": [
+        {
+          "step": "pages",
+          "section": "structure",
+          "id": "pages"
+        },
+        {
+          "step": "pages",
+          "section": "structure",
+          "id": "otherPage"
+        },
+        {
+          "step": "pages",
+          "section": "features",
+          "id": "formFields"
+        }
+      ]
     },
     {
       "id": "design",
-      "number": 6,
+      "number": 7,
       "titleKey": "document.sections.design.title",
-      "sources": ["design"]
+      "sources": [
+        "design"
+      ],
+      "fields": [
+        {
+          "step": "design",
+          "section": "branding",
+          "id": "hasLogo"
+        },
+        {
+          "step": "design",
+          "section": "branding",
+          "id": "hasBranding"
+        },
+        {
+          "step": "design",
+          "section": "branding",
+          "id": "colors"
+        },
+        {
+          "step": "design",
+          "section": "style",
+          "id": "style"
+        },
+        {
+          "step": "design",
+          "section": "style",
+          "id": "inspirations"
+        }
+      ]
     },
     {
       "id": "content",
-      "number": 7,
+      "number": 8,
       "titleKey": "document.sections.content.title",
-      "sources": ["design"]
+      "sources": [
+        "design"
+      ],
+      "fields": [
+        {
+          "step": "design",
+          "section": "content",
+          "id": "textsBy"
+        },
+        {
+          "step": "design",
+          "section": "content",
+          "id": "photosBy"
+        },
+        {
+          "step": "design",
+          "section": "content",
+          "id": "hasPhotos"
+        }
+      ]
     },
     {
       "id": "technical",
-      "number": 8,
+      "number": 9,
       "titleKey": "document.sections.technical.title",
-      "sources": ["technical"]
+      "sources": [
+        "technical"
+      ],
+      "fields": [
+        {
+          "step": "technical",
+          "section": "domain",
+          "id": "hasDomain"
+        },
+        {
+          "step": "technical",
+          "section": "domain",
+          "id": "domainName"
+        },
+        {
+          "step": "technical",
+          "section": "domain",
+          "id": "hosting"
+        },
+        {
+          "step": "technical",
+          "section": "domain",
+          "id": "emailHosting"
+        },
+        {
+          "step": "technical",
+          "section": "maintenance",
+          "id": "updatesBy"
+        },
+        {
+          "step": "technical",
+          "section": "maintenance",
+          "id": "maintenance"
+        },
+        {
+          "step": "technical",
+          "section": "maintenance",
+          "id": "seoNeeded"
+        },
+        {
+          "step": "technical",
+          "section": "maintenance",
+          "id": "accessibility"
+        },
+        {
+          "step": "technical",
+          "section": "tools",
+          "id": "tools"
+        },
+        {
+          "step": "technical",
+          "section": "tools",
+          "id": "toolsDetails"
+        }
+      ]
     },
     {
       "id": "budget",
-      "number": 9,
+      "number": 10,
       "titleKey": "document.sections.budget.title",
-      "sources": ["budget"]
+      "sources": [
+        "budget"
+      ],
+      "fields": [
+        {
+          "step": "budget",
+          "section": "money",
+          "id": "amount"
+        },
+        {
+          "step": "budget",
+          "section": "money",
+          "id": "monthly"
+        },
+        {
+          "step": "budget",
+          "section": "money",
+          "id": "flexibility"
+        }
+      ]
     },
     {
       "id": "schedule",
-      "number": 10,
+      "number": 11,
       "titleKey": "document.sections.schedule.title",
-      "sources": ["budget"]
+      "sources": [
+        "budget"
+      ],
+      "fields": [
+        {
+          "step": "budget",
+          "section": "timing",
+          "id": "targetDate"
+        },
+        {
+          "step": "budget",
+          "section": "timing",
+          "id": "urgency"
+        }
+      ]
     },
     {
       "id": "remarks",
-      "number": 11,
+      "number": 12,
       "titleKey": "document.sections.remarks.title",
-      "sources": ["remarks"]
+      "sources": [
+        "remarks"
+      ],
+      "fields": [
+        {
+          "step": "remarks",
+          "section": "remarks",
+          "id": "text"
+        }
+      ]
     },
     {
       "id": "open-points",
-      "number": 12,
+      "number": 13,
       "titleKey": "document.sections.openPoints.title",
-      "sources": ["technical", "budget", "preset"]
+      "sources": [
+        "technical",
+        "budget",
+        "preset",
+        "pages",
+        "project"
+      ],
+      "openPoints": true
     }
   ],
   "excludeSteps": []

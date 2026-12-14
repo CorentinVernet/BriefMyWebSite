@@ -16,14 +16,24 @@ import { t, tRaw, formatDate, LANGUAGE_CHANGE_EVENT } from "./i18n.js";
 import { loadContactAnswers, loadSessionAnswers, saveProgress, clearProgress } from "./store.js";
 import { initRouter, parseRoute, replaceRoute, navigate } from "./router.js";
 import { createElement, renderField, setFieldError, validateField } from "./fields.js";
+import {
+  buildBriefSections,
+  briefIdentity,
+  briefToText,
+  briefFileName,
+  briefGroups
+} from "./document.js";
+import { createBriefPdf } from "./pdf.js";
 
 const DATA_URL = "/data/questionnaire.json";
+const DOCUMENT_URL = "/data/document.json";
 const PRESETS_URL = "/data/presets.json";
 const SAVE_DELAY_MS = 250;
 const SITE_NAME = "BriefMyWebSite";
 
 const state = {
   steps: [],
+  document: null,
   answers: {},
   currentStepId: null,
   presets: [],
@@ -55,6 +65,11 @@ function cacheDom() {
   dom.summary = document.querySelector("#view-summary");
   dom.summaryContent = document.querySelector("#summary-content");
   dom.clear = document.querySelector("#summary-clear");
+  dom.download = document.querySelector("#summary-download");
+  dom.share = document.querySelector("#summary-share");
+  dom.print = document.querySelector("#summary-print");
+  dom.email = document.querySelector("#summary-email");
+  dom.copy = document.querySelector("#summary-copy");
   dom.footerClear = document.querySelector("#clear-data");
   dom.confirm = document.querySelector("#confirm-dialog");
   dom.openers = document.querySelectorAll("#clear-data, #summary-clear");
@@ -292,9 +307,10 @@ function findStepIndex(stepId) {
 
 async function loadData() {
   try {
-    const [questionnaireResponse, presetsResponse] = await Promise.all([
+    const [questionnaireResponse, presetsResponse, documentResponse] = await Promise.all([
       fetch(DATA_URL, { cache: "no-cache" }),
-      fetch(PRESETS_URL, { cache: "no-cache" }).catch(() => null)
+      fetch(PRESETS_URL, { cache: "no-cache" }).catch(() => null),
+      fetch(DOCUMENT_URL, { cache: "no-cache" }).catch(() => null)
     ]);
 
     if (!questionnaireResponse.ok) {
@@ -307,6 +323,15 @@ async function loadData() {
     }
     state.steps = data.steps;
     refreshPersistentPrefixes();
+
+    // The brief structure is required: without it there is no document to hand over.
+    if (documentResponse?.ok) {
+      try {
+        state.document = await documentResponse.json();
+      } catch {
+        state.document = null;
+      }
+    }
 
     // The preset list is optional: without it the visitor can still answer freely.
     if (presetsResponse?.ok) {
@@ -354,7 +379,7 @@ function restoreProgress() {
 
 /**
  * Older saves may contain `unknown: true` on fields that no longer offer the
- * option (contact details, free text, presetsâ€¦). Those flags are discarded so
+ * option (contact details, free text, presets…). Those flags are discarded so
  * that validation and the recap never show "I don't know" for them.
  */
 function dropStaleUnknownAnswers() {
@@ -485,7 +510,7 @@ function renderStep(index, { focus = true, scroll = true } = {}) {
   dom.next.textContent = index === total - 1 ? t("nav.finish") : t("nav.next");
   dom.next.removeAttribute("hidden");
 
-  document.title = `${t(step.titleKey)} Â· ${SITE_NAME}`;
+  document.title = `${t(step.titleKey)} · ${SITE_NAME}`;
   dom.announcer.textContent = progressLabel;
 
   scheduleSave();
@@ -504,113 +529,62 @@ function showLanding() {
   state.currentStepId = null;
 }
 
-/* ---------- Recap ---------- */
+/* ---------- The written brief ---------- */
 
-/** Human-readable label of one option value. */
-function optionLabel(field, value) {
-  const options = tRaw(field.optionsKey);
-  if (options && typeof options === "object" && options[value] !== undefined) {
-    return String(options[value]);
+/** Sections of the brief, filled with the answers and without empty ones. */
+function buildSections() {
+  if (!state.document) {
+    return [];
   }
-  return String(value);
+  return buildBriefSections({
+    document: state.document,
+    steps: state.steps,
+    answers: state.answers,
+    presets: state.presets,
+    isVisible: (step, section, field) => fieldVisible(field, step, section)
+  });
 }
 
-/** Turns one stored answer into readable text. */
-function answerText(field, answer) {
-  if (!answer) {
-    return "";
-  }
-  if (answer.unknown) {
-    // A stale "I don't know" on a field that no longer offers it is ignored.
-    return field.unknownAllowed === false ? "" : t("questionnaire.unknown");
-  }
-  if (answer.value === undefined || answer.value === null || answer.value === "") {
-    return "";
-  }
-
-  switch (field.type) {
-    case "slider":
-      return answer.noMaximum ? t("questionnaire.noMaximum") : String(answer.value);
-    case "boolean":
-      return answer.value === true ? t("summary.yes") : "";
-    case "radio":
-    case "select":
-      return optionLabel(field, answer.value);
-    case "checkbox-group":
-      return (Array.isArray(answer.value) ? answer.value : []).map((value) => optionLabel(field, value)).join(", ");
-    case "preset": {
-      const preset = state.presets.find((item) => item.id === answer.value);
-      return preset ? t(preset.nameKey) : t("steps.preset.custom");
-    }
-    case "repeat": {
-      return (Array.isArray(answer.value) ? answer.value : [])
-        .map((item, index) => {
-          const parts = (field.fields ?? [])
-            .map((subField) => {
-              const text = answerText(subField, item?.[subField.id]);
-              return text ? `${t(subField.labelKey)}: ${text}` : "";
-            })
-            .filter(Boolean)
-            .join(", ");
-          return parts ? `${t("questionnaire.repeatItem", { number: index + 1 })} â€” ${parts}` : "";
-        })
-        .filter(Boolean)
-        .join("\n");
-    }
-    default:
-      return String(answer.value);
-  }
+/** Sections plus the identity block, the shape every export consumes. */
+function buildBrief() {
+  return { identity: briefIdentity(), sections: buildSections() };
 }
 
-/** Collects the answered fields, step by step. */
-function collectRows() {
-  const groups = [];
-
-  for (const step of state.steps) {
-    const rows = [];
-    for (const section of step.sections ?? []) {
-      for (const field of section.fields ?? []) {
-        if (field.type === "notice" || !fieldVisible(field, step, section)) {
-          continue;
-        }
-        const text = answerText(field, getAnswer(`${step.id}.${section.id}.${field.id}`));
-        if (!text) {
-          continue;
-        }
-        rows.push({ label: t(field.labelKey), value: text, field });
-      }
-    }
-    if (rows.length > 0) {
-      groups.push({ step, rows });
-    }
-  }
-
-  return groups;
+/** The steps a brief section comes from, for its "Edit" links. */
+function stepsOfSection(declaredId) {
+  const declared = state.document?.sections?.find((section) => section.id === declaredId);
+  return declared?.sources ?? [];
 }
 
+/** The editable recap: the brief sections, each with a link back to its step. */
 function renderSummary({ focus = true } = {}) {
   const container = dom.summaryContent;
   if (!container) {
     return;
   }
 
+  const identity = briefIdentity();
   container.replaceChildren(
     createElement("div", { class: "summary__head" }, [
-      createElement("h1", { class: "summary__title", tabindex: "-1", text: t("summary.title") }),
-      createElement("p", { class: "summary__meta", text: t("summary.createdOn", { date: formatDate(new Date()) }) }),
-      createElement("p", { class: "summary__meta", text: t("summary.nonContractual") })
+      createElement("h1", { class: "summary__title", tabindex: "-1", text: identity.title }),
+      createElement("p", { class: "summary__meta", text: identity.date }),
+      createElement("p", { class: "summary__meta", text: identity.disclaimer })
     ])
   );
 
-  const groups = collectRows();
+  const declared = state.document?.sections ?? [];
+  const sections = buildSections();
 
-  if (groups.length === 0) {
+  if (sections.length === 0) {
     container.append(createElement("p", { class: "notice", text: t("summary.empty") }));
   }
 
-  for (const { step, rows } of groups) {
+  for (const section of sections) {
+    const source = declared.find((item) => item.number === section.number);
+    const editStep = source ? stepsOfSection(source.id)[0] : null;
+
     const list = createElement("dl", { class: "summary__list" });
-    for (const row of rows) {
+    for (const row of section.rows) {
       list.append(
         createElement("div", { class: "summary__row" }, [
           createElement("dt", { class: "summary__label", text: row.label }),
@@ -619,18 +593,25 @@ function renderSummary({ focus = true } = {}) {
       );
     }
 
+    const head = [
+      createElement("h2", {
+        class: "summary__section-title",
+        text: String(section.number) + ". " + section.title
+      })
+    ];
+    if (editStep) {
+      head.push(createElement("a", { class: "summary__edit", href: "#/step/" + editStep, text: t("summary.edit") }));
+    }
+
     container.append(
       createElement("section", { class: "summary__section" }, [
-        createElement("div", { class: "summary__section-head" }, [
-          createElement("h2", { class: "summary__section-title", text: t(step.titleKey) }),
-          createElement("a", { class: "summary__edit", href: `#/step/${step.id}`, text: t("summary.edit") })
-        ]),
+        createElement("div", { class: "summary__section-head" }, head),
         list
       ])
     );
   }
 
-  document.title = `${t("summary.title")} Â· ${SITE_NAME}`;
+  document.title = identity.title + " \u00b7 " + SITE_NAME;
   if (focus) {
     container.querySelector(".summary__title")?.focus({ preventScroll: true });
   }
@@ -638,7 +619,108 @@ function renderSummary({ focus = true } = {}) {
 
 function showSummary() {
   showView("summary");
+  showShareButton();
   renderSummary();
+}
+
+/** Builds the PDF blob from the current answers. */
+async function createBriefBlob() {
+  const { identity, sections } = buildBrief();
+  return createBriefPdf({ identity, groups: briefGroups(sections), footer: t("summary.pdfFooter"), contentsLabel: t("document.tableOfContents") });
+}
+
+/** Saves the PDF. The file name never contains personal data. */
+async function downloadBrief() {
+  try {
+    const blob = await createBriefBlob();
+    const url = URL.createObjectURL(blob);
+    const link = createElement("a", { href: url, download: briefFileName(), class: "visually-hidden" });
+    document.body.append(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 10_000);
+    dom.announcer.textContent = t("summary.pdfReady");
+  } catch (error) {
+    console.warn("[pdf] The brief could not be generated.", error);
+    dom.announcer.textContent = t("summary.pdfFailed");
+  }
+}
+
+/** Shares the PDF through the system sheet when the browser supports it. */
+async function shareBrief() {
+  try {
+    const blob = await createBriefBlob();
+    const file = new File([blob], briefFileName(), { type: "application/pdf" });
+    if (typeof navigator.canShare === "function" && navigator.canShare({ files: [file] })) {
+      await navigator.share({ files: [file], title: t("document.title"), text: t("summary.shareText") });
+      return;
+    }
+  } catch (error) {
+    if (error?.name === "AbortError") {
+      return; // The visitor closed the share sheet: nothing to do.
+    }
+    console.warn("[pdf] Sharing failed, falling back to the download.", error);
+  }
+  await downloadBrief();
+}
+
+function showShareButton() {
+  const supported = typeof navigator.canShare === "function" && typeof navigator.share === "function";
+  dom.share?.toggleAttribute("hidden", !supported);
+}
+
+/** Plain-text version of the brief, for the clipboard and the email. */
+function briefText() {
+  return briefToText(buildBrief());
+}
+
+async function copyBrief() {
+  const text = briefText();
+  try {
+    await navigator.clipboard.writeText(text);
+    dom.announcer.textContent = t("summary.copyDone");
+    return;
+  } catch {
+    // Fallback for browsers without the async clipboard API.
+  }
+
+  const area = createElement("textarea", { class: "visually-hidden" });
+  area.value = text;
+  document.body.append(area);
+  area.select();
+  const copied = document.execCommand("copy");
+  area.remove();
+  dom.announcer.textContent = copied ? t("summary.copyDone") : t("summary.copyFailed");
+}
+
+/**
+ * Opens the mail client. A mailto: link cannot carry the PDF, so the message
+ * asks for it; when the text is too long for such a link, the full text goes to
+ * the clipboard instead and the message stays short.
+ */
+function sendBriefByEmail() {
+  const subject = encodeURIComponent(t("summary.mailSubject"));
+  const fullText = briefText();
+  const tooLong = encodeURIComponent(fullText).length > 1800;
+
+  const body = tooLong
+    ? t("summary.mailIntro") + "\n\n" + t("summary.mailAttachNote")
+    : fullText + "\n\n" + t("summary.mailAttachNote");
+
+  window.location.href = "mailto:?subject=" + subject + "&body=" + encodeURIComponent(body);
+
+  if (tooLong) {
+    copyBrief();
+    dom.announcer.textContent = t("summary.mailCopied");
+  }
+}
+
+/** Prints the brief. The document title becomes the suggested file name. */
+function printBrief() {
+  const previousTitle = document.title;
+  document.title = briefFileName().replace(/\.pdf$/, "");
+  window.print();
+  document.title = previousTitle;
 }
 
 /* ---------- Erasing data ---------- */
@@ -653,7 +735,7 @@ function askConfirmation() {
 
   if (!dialog || typeof dialog.showModal !== "function") {
     // Last resort: the native confirm box. If even that is missing (embedded
-    // webview without dialogs), the action goes through â€” the visitor asked for
+    // webview without dialogs), the action goes through — the visitor asked for
     // it explicitly, and erasing local data can only be undone by retyping.
     if (typeof window.confirm === "function") {
       return Promise.resolve(window.confirm(t("dialog.message")));
@@ -858,6 +940,12 @@ export async function initQuestionnaire() {
   }
 
   restoreProgress();
+
+  dom.download?.addEventListener("click", downloadBrief);
+  dom.share?.addEventListener("click", shareBrief);
+  dom.copy?.addEventListener("click", copyBrief);
+  dom.email?.addEventListener("click", sendBriefByEmail);
+  dom.print?.addEventListener("click", printBrief);
 
   dom.form.addEventListener("submit", (event) => {
     event.preventDefault();
