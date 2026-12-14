@@ -107,8 +107,8 @@ the vendored pdf-lib.
 
 **English is the base language**: the HTML carries the English text marked with
 `data-i18n`, replaced as soon as the page loads with the visitor's language.
-French is a translation like any other (`data/i18n/fr.json`); the four other
-languages arrive in step 8.
+French, Spanish, German, Italian and Portuguese are translations like any
+other (`data/i18n/<code>.json`).
 
 Language is chosen in this order:
 
@@ -272,7 +272,7 @@ manually with `npx wrangler deploy`. The step-by-step guide is in
 - [ ] Step 5 — Brief and exports (PDF, print, email, copy, share, erase)
 - [ ] Step 6 — Privacy and legal pages
 - [ ] Step 7 — Security review
-- [ ] Step 8 — Other languages (es, de, it, pt)
+- [x] Step 8 — Other languages (es, de, it, pt)
 - [ ] Step 9 — Tests and polishing
 - [ ] Step 10 — Deployment guide
 

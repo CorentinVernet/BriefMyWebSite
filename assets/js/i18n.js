@@ -372,6 +372,15 @@ export async function setLanguage(language) {
     select.value = applied;
   }
 
+  // The selector must never show a language the page is not in: when the
+  // translation file is missing, the applied language is English and the
+  // selector goes back to it. The address bar keeps the requested ?lang=xx, so
+  // the reason is visible and shareable.
+  if (applied !== target && select) {
+    select.value = applied;
+    console.warn(`Language "${target}" unavailable: the page stays in "${applied}".`);
+  }
+
   document.dispatchEvent(
     new CustomEvent(LANGUAGE_CHANGE_EVENT, { detail: { language: applied, previous } })
   );
@@ -386,11 +395,13 @@ export async function setLanguage(language) {
  */
 export async function initI18n() {
   const language = resolveLanguage();
-  activeLanguage = language;
-  document.documentElement.setAttribute("lang", language);
-  remember(language);
+  const bundle = await loadBundle(language);
+  const applied = bundle === null ? FALLBACK_LANGUAGE : language;
 
-  await loadBundle(language);
+  activeLanguage = applied;
+  document.documentElement.setAttribute("lang", applied);
+  remember(applied);
+
   applyTranslations(document);
 
   const select = document.getElementById("language-select");

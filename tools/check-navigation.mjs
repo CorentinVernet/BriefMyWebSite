@@ -311,33 +311,48 @@ async function main() {
     ok('"Previous" goes back to the first step');
   }
 
-  /* ---------- 6. Language change on the questionnaire ---------- */
+  /* ---------- 6. Language changes on the questionnaire ---------- */
   const select = mainWindow.document.getElementById("language-select");
-  select.value = "fr";
-  select.dispatchEvent(new mainWindow.Event("change", { bubbles: true }));
-  await wait(mainWindow, 250);
 
-  const frenchProgress = textOf(mainWindow.document.getElementById("progress-text"));
-  if (frenchProgress !== "Étape 1 sur 8") {
-    fail(`the dynamic progress text did not follow the language: "${frenchProgress}"`);
+  if (select.options.length !== 6) {
+    fail(`expected 6 languages in the selector, found ${select.options.length}`);
   } else {
-    ok("the visible step is re-rendered in French (dynamic text included)");
+    ok("the selector offers the 6 languages");
   }
 
-  const frenchHeading = textOf(mainWindow.document.querySelector("#step-content h1"));
-  if (frenchHeading !== "A · Contact") {
-    fail(`unexpected French heading: "${frenchHeading}"`);
-  } else {
-    ok("the step heading is translated as well");
+  // Every advertised language must really switch the page over.
+  const expected = {
+    fr: "Étape 1 sur 8",
+    es: "Paso 1 de 8",
+    de: "Schritt 1 von 8",
+    it: "Passo 1 di 8",
+    pt: "Passo 1 de 8"
+  };
+
+  for (const [code, progressLabel] of Object.entries(expected)) {
+    select.value = code;
+    select.dispatchEvent(new mainWindow.Event("change", { bubbles: true }));
+    await wait(mainWindow, 250);
+
+    const applied = mainWindow.document.documentElement.getAttribute("lang");
+    const progress = textOf(mainWindow.document.getElementById("progress-text"));
+    if (applied !== code) {
+      fail(`selecting "${code}" left the page in "${applied}"`);
+    } else if (progress !== progressLabel) {
+      fail(`"${code}" progress text is "${progress}" (expected "${progressLabel}")`);
+    } else {
+      ok(`"${code}" translates the visible step in place`);
+    }
   }
 
   const nameAfter = mainWindow.document.querySelector('[data-path="contact.identity.fullName"] input')?.value;
   if (nameAfter !== "Corentin VERNET") {
     fail(`the answer was lost on a language change: "${nameAfter}"`);
   } else {
-    ok("a language change keeps the answers");
+    ok("language changes keep the answers");
   }
 
+  // Back to English for the rest of the test.
   select.value = "en";
   select.dispatchEvent(new mainWindow.Event("change", { bubbles: true }));
   await wait(mainWindow, 250);

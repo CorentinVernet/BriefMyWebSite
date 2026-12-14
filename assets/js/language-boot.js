@@ -4,9 +4,13 @@
    Content-Security-Policy stays strict.
 
    Language order: ?lang= in the URL -> remembered choice -> browser language
-   -> English. Only the remembered choice can be applied without downloading a
-   translation, so the two other cases leave the work to assets/js/i18n.js and
-   hide the page in the meantime (see `should-defer` on <html>).
+   -> English. The remembered choice is applied here, without a download. The
+   two other cases are left to assets/js/i18n.js, which downloads the bundle and
+   hides the page in the meantime (see `should-defer` on <html>).
+
+   Nothing is remembered here: the choice is stored by i18n.js once the
+   translation has really been applied, so a missing file never leaves a
+   language stuck in storage.
 
    Two safety nets guarantee the content is never stuck hidden: the timer armed
    below, and the CSS animation in base.css, which reveals the page after 3 s
@@ -22,14 +26,6 @@
 
   var root = document.documentElement;
   var shouldDefer = root.classList.contains("should-defer");
-
-  function memorize(language) {
-    try {
-      window.localStorage.setItem(STORAGE_KEY, language);
-    } catch (error) {
-      // Storage blocked: the language applies for this visit only.
-    }
-  }
 
   function requestedLanguage() {
     try {
@@ -75,12 +71,9 @@
   var remembered = storedLanguage();
   var target = requested || remembered || browserLanguage() || BASE_LANGUAGE;
 
-  if (target !== remembered) {
-    memorize(target);
-  }
-
   if (target !== BASE_LANGUAGE && shouldDefer) {
-    // The HTML carries English: hide it until the translation is in place.
+    // The HTML carries English: hide it until i18n.js has applied the
+    // translation (or decided to stay in English when the file is missing).
     root.setAttribute("lang", target);
     root.setAttribute(PENDING_ATTRIBUTE, "");
     window.setTimeout(function () {

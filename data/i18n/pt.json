@@ -1,0 +1,233 @@
+{
+  "meta": {
+    "selfName": "Português",
+    "title": "BriefMyWebSite — obtenha um caderno de encargos completo",
+    "description": "Responda a algumas perguntas simples sobre o seu projeto e obtenha um caderno de encargos completo e pronto a usar em PDF, para entregar a quem cria sites. Gratuito, sem conta e sem envio de dados."
+  },
+  "a11y": {
+    "skipToContent": "Ir para o conteúdo principal"
+  },
+  "header": {
+    "language": "Idioma do site",
+    "darkTheme": "Tema escuro",
+    "themeLight": "Tema claro"
+  },
+  "lang": {
+    "changed": "Idioma do site: português"
+  },
+  "hero": {
+    "eyebrow": "Caderno de encargos · Tudo no seu navegador",
+    "title": "Descreva o seu projeto e obtenha um caderno de encargos completo.",
+    "lead": "Responda a algumas perguntas simples sobre o seu projeto. Recebe um caderno de encargos claro para entregar a quem cria sites, para que cada orçamento parta do mesmo pedido.",
+    "cta": "Começar o caderno de encargos",
+    "factFree": "Gratuito",
+    "factNoAccount": "Sem conta",
+    "factLocal": "As suas respostas ficam no seu navegador"
+  },
+  "how": {
+    "title": "Como funciona",
+    "step1Title": "Descreva o seu projeto",
+    "step1Text": "Atividade, objetivos, páginas, funcionalidades, design, orçamento: perguntas simples, com ajuda em cada ponto técnico.",
+    "step2Title": "Receba um caderno completo",
+    "step2Text": "Um documento cuidado em PDF ou em papel, com secções numeradas e os pontos ainda a decidir com o prestador.",
+    "step3Title": "Entregue-o a quem cria sites",
+    "step3Text": "Ganha tempo e responde com um orçamento adequado, usando as suas próprias ferramentas, preços e prazos."
+  },
+  "privacy": {
+    "title": "Os seus dados ficam consigo",
+    "text": "As suas respostas ficam neste navegador, neste dispositivo. Não são enviadas a ninguém. Num computador partilhado, use «Eliminar os meus dados» no final.",
+    "meta": "Sem conta, sem cookies, sem estatísticas, sem publicidade."
+  },
+  "notFound": {
+    "eyebrow": "Erro 404",
+    "title": "Esta página não existe.",
+    "lead": "A ligação pode estar incompleta ou a página foi movida.",
+    "back": "Voltar ao início"
+  },
+  "nav": {
+    "previous": "Anterior",
+    "next": "Seguinte",
+    "finish": "Terminar"
+  },
+  "questionnaire": {
+    "progress": "Passo {current} de {total}",
+    "choose": "Escolher…",
+    "help": "Ajuda sobre esta pergunta",
+    "unknown": "Não sei",
+    "noMaximum": "Sem orçamento máximo",
+    "addRepeat": "Adicionar um",
+    "removeRepeat": "Remover",
+    "repeatItem": "Elemento {number}",
+    "options": {
+      "contactMethods": {
+        "email": "E-mail",
+        "phone": "Chamada telefónica",
+        "sms": "Mensagem de texto"
+      }
+    }
+  },
+  "validation": {
+    "required": "Este campo é obrigatório.",
+    "email": "Indique um endereço de e-mail válido, como nome@exemplo.pt.",
+    "phone": "Indique um número de telefone válido, com pelo menos 6 algarismos.",
+    "url": "Uma ligação deve começar por http:// ou https://.",
+    "range": "Indique um valor entre o mínimo e o máximo.",
+    "tooLong": "Esta resposta é demasiado longa.",
+    "oneContactRequired": "Deixe um e-mail ou um número de telefone para ser contactado.",
+    "preferredContactMissing": "Preencha o dado de contacto correspondente ao meio escolhido.",
+    "summary": "Algumas respostas precisam da sua atenção.",
+    "loadError": "Não foi possível carregar o questionário. Verifique a ligação e recarregue a página."
+  },
+  "presets": {
+    "range": "Intervalo estimado: de {min} a {max}",
+    "provisionalBadge": "Estimativa provisória",
+    "updatedOn": "Intervalos atualizados em {date}",
+    "warning": "Ordens de grandeza para o mercado francês, com ou sem IVA não especificado. O orçamento do prestador prevalece sempre.",
+    "one-page": {
+      "name": "Site de uma página",
+      "summary": "Uma única página que apresenta o essencial: a atividade, a oferta e o contacto."
+    },
+    "showcase": {
+      "name": "Site de apresentação",
+      "summary": "Várias páginas que apresentam a atividade, os seus serviços e como contactar."
+    },
+    "portfolio": {
+      "name": "Portfólio",
+      "summary": "Uma galeria dos seus trabalhos, com uma página por projeto ou por série."
+    },
+    "blog": {
+      "name": "Blogue",
+      "summary": "Artigos regulares, organizados por data e por tema."
+    },
+    "shop": {
+      "name": "Loja online",
+      "summary": "Um catálogo, um carrinho e pagamento online: o projeto mais exigente."
+    },
+    "booking": {
+      "name": "Site de reservas",
+      "summary": "Um calendário para reservar uma faixa horária, com confirmação e lembretes."
+    },
+    "association": {
+      "name": "Site de associação",
+      "summary": "Apresentar a associação, os seus eventos e os seus membros, e recolher inscrições."
+    }
+  },
+  "steps": {
+    "contact": {
+      "title": "A · Contacto",
+      "intro": "Para que o prestador saiba quem lhe escreve e como o contactar.",
+      "temporaryNotice": "Secção de teste temporária: as verdadeiras perguntas de contacto chegam no passo 4. Exercita os tipos de campo e as regras de validação.",
+      "temporaryName": "Nome (campo de teste)",
+      "temporaryEmail": "E-mail (campo de teste)",
+      "temporaryPhone": "Telefone (campo de teste)",
+      "temporaryPreferred": "Meio de contacto preferido (campo de teste)"
+    },
+    "project": {
+      "title": "B · O seu projeto",
+      "intro": "O que faz, o que quer alcançar e a quem se dirige o site."
+    },
+    "preset": {
+      "title": "C · Tipo de site",
+      "intro": "Escolha um ponto de partida: só preenche as perguntas a que ainda não respondeu.",
+      "custom": "Começar do zero",
+      "customSummary": "Sem ponto de partida: responde a cada pergunta por si."
+    },
+    "pages": {
+      "title": "D · Páginas e funcionalidades",
+      "intro": "O que o site tem de fazer. Acrescente as suas páginas se faltar alguma na lista."
+    },
+    "design": {
+      "title": "E · Design e conteúdo",
+      "intro": "O aspeto do site e quem fornece os textos e as fotografias."
+    },
+    "technical": {
+      "title": "F · Escolhas técnicas",
+      "intro": "Nome de domínio, alojamento, manutenção, posicionamento. Há ajuda em cada ponto."
+    },
+    "budget": {
+      "title": "G · Orçamento e prazos",
+      "intro": "Uma ordem de grandeza e uma data desejada ajudam a obter orçamentos adequados."
+    },
+    "remarks": {
+      "title": "H · Mais alguma coisa",
+      "intro": "Um espaço livre: restrições, ideias, perguntas para o prestador.",
+      "temporaryText": "Mais alguma coisa? (campo de teste)"
+    }
+  },
+  "summary": {
+    "title": "O seu caderno de encargos",
+    "subtitle": "Verifique as respostas e descarregue o documento.",
+    "createdOn": "Criado em {date}",
+    "nonContractual": "Documento de necessidades, não contratual.",
+    "yes": "Sim",
+    "downloadPdf": "Descarregar o PDF",
+    "share": "Partilhar",
+    "print": "Imprimir",
+    "email": "Enviar por e-mail",
+    "copy": "Copiar o texto",
+    "clear": "Eliminar os meus dados",
+    "cleared": "Os seus dados foram eliminados.",
+    "emailNote": "O e-mail não transporta o PDF: descarregue-o e anexe-o à sua mensagem.",
+    "back": "Voltar ao questionário",
+    "edit": "Alterar",
+    "empty": "Ainda não há respostas."
+  },
+  "document": {
+    "title": "Caderno de encargos",
+    "disclaimer": "Documento de necessidades, não contratual.",
+    "createdOn": "Criado em {date}",
+    "tableOfContents": "Índice",
+    "page": "Página {page}",
+    "sections": {
+      "context": {
+        "title": "1. Contexto"
+      },
+      "objectives": {
+        "title": "2. Objetivos"
+      },
+      "audience": {
+        "title": "3. Público-alvo"
+      },
+      "scope": {
+        "title": "4. Âmbito funcional"
+      },
+      "structure": {
+        "title": "5. Estrutura do site"
+      },
+      "design": {
+        "title": "6. Design"
+      },
+      "content": {
+        "title": "7. Conteúdos"
+      },
+      "technical": {
+        "title": "8. Requisitos técnicos"
+      },
+      "budget": {
+        "title": "9. Orçamento"
+      },
+      "schedule": {
+        "title": "10. Calendarização"
+      },
+      "remarks": {
+        "title": "11. Observações"
+      },
+      "openPoints": {
+        "title": "12. Pontos a definir com o prestador"
+      }
+    }
+  },
+  "dialog": {
+    "title": "Eliminar os meus dados",
+    "message": "Todas as suas respostas serão eliminadas. Esta ação é irreversível.",
+    "cancel": "Cancelar",
+    "confirm": "Eliminar"
+  },
+  "footer": {
+    "brand": "BriefMyWebSite",
+    "navLabel": "Informações legais",
+    "privacy": "Privacidade",
+    "legal": "Informações legais",
+    "note": "Um site estático e gratuito. Nenhum dado é enviado a um servidor."
+  }
+}

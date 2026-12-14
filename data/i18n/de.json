@@ -1,0 +1,233 @@
+{
+  "meta": {
+    "selfName": "Deutsch",
+    "title": "BriefMyWebSite — ein vollständiges Lastenheft erhalten",
+    "description": "Beantworten Sie einige einfache Fragen zu Ihrem Projekt und erhalten Sie ein vollständiges, sofort nutzbares Lastenheft als PDF für Ihre Webagentur. Kostenlos, ohne Konto, keine Datenübertragung."
+  },
+  "a11y": {
+    "skipToContent": "Zum Hauptinhalt springen"
+  },
+  "header": {
+    "language": "Sprache der Website",
+    "darkTheme": "Dunkles Design",
+    "themeLight": "Helles Design"
+  },
+  "lang": {
+    "changed": "Sprache der Website: Deutsch"
+  },
+  "hero": {
+    "eyebrow": "Lastenheft · Alles im Browser",
+    "title": "Beschreiben Sie Ihr Projekt und erhalten Sie ein vollständiges Lastenheft.",
+    "lead": "Beantworten Sie einige einfache Fragen zu Ihrem Projekt. Sie erhalten ein klares Lastenheft für Ihre Webagentur, damit jedes Angebot auf derselben Anfrage beruht.",
+    "cta": "Lastenheft starten",
+    "factFree": "Kostenlos",
+    "factNoAccount": "Ohne Konto",
+    "factLocal": "Ihre Antworten bleiben im Browser"
+  },
+  "how": {
+    "title": "So funktioniert es",
+    "step1Title": "Beschreiben Sie Ihr Projekt",
+    "step1Text": "Tätigkeit, Ziele, Seiten, Funktionen, Design, Budget: einfache Fragen, mit Hilfe zu jedem technischen Punkt.",
+    "step2Title": "Erhalten Sie ein vollständiges Lastenheft",
+    "step2Text": "Ein sorgfältiges Dokument als PDF oder auf Papier, mit nummerierten Abschnitten und den noch offenen Punkten für Ihren Dienstleister.",
+    "step3Title": "Geben Sie es Ihrer Webagentur",
+    "step3Text": "Sie spart Zeit und antwortet mit einem passenden Angebot, mit eigenen Werkzeugen, Preisen und Fristen."
+  },
+  "privacy": {
+    "title": "Ihre Daten bleiben bei Ihnen",
+    "text": "Ihre Antworten bleiben in diesem Browser, auf diesem Gerät. Sie werden an niemanden gesendet. Nutzen Sie auf einem gemeinsam genutzten Rechner am Ende „Meine Daten löschen“.",
+    "meta": "Kein Konto, keine Cookies, keine Statistik, keine Werbung."
+  },
+  "notFound": {
+    "eyebrow": "Fehler 404",
+    "title": "Diese Seite gibt es nicht.",
+    "lead": "Vielleicht ist der Link unvollständig oder die Seite wurde verschoben.",
+    "back": "Zurück zur Startseite"
+  },
+  "nav": {
+    "previous": "Zurück",
+    "next": "Weiter",
+    "finish": "Abschließen"
+  },
+  "questionnaire": {
+    "progress": "Schritt {current} von {total}",
+    "choose": "Auswählen…",
+    "help": "Hilfe zu dieser Frage",
+    "unknown": "Ich weiß es nicht",
+    "noMaximum": "Kein Höchstbudget",
+    "addRepeat": "Eins hinzufügen",
+    "removeRepeat": "Entfernen",
+    "repeatItem": "Eintrag {number}",
+    "options": {
+      "contactMethods": {
+        "email": "E-Mail",
+        "phone": "Telefonanruf",
+        "sms": "Textnachricht"
+      }
+    }
+  },
+  "validation": {
+    "required": "Dieses Feld ist erforderlich.",
+    "email": "Geben Sie eine gültige E-Mail-Adresse an, zum Beispiel name@beispiel.de.",
+    "phone": "Geben Sie eine gültige Telefonnummer mit mindestens 6 Ziffern an.",
+    "url": "Ein Link muss mit http:// oder https:// beginnen.",
+    "range": "Geben Sie einen Wert zwischen Minimum und Maximum an.",
+    "tooLong": "Diese Antwort ist zu lang.",
+    "oneContactRequired": "Hinterlassen Sie eine E-Mail-Adresse oder eine Telefonnummer, damit Sie erreichbar sind.",
+    "preferredContactMissing": "Füllen Sie die Kontaktangabe aus, die zum gewählten Weg passt.",
+    "summary": "Einige Antworten brauchen Ihre Aufmerksamkeit.",
+    "loadError": "Der Fragebogen konnte nicht geladen werden. Prüfen Sie Ihre Verbindung und laden Sie die Seite neu."
+  },
+  "presets": {
+    "range": "Geschätzter Spielraum: {min} bis {max}",
+    "provisionalBadge": "Vorläufige Schätzung",
+    "updatedOn": "Spielräume aktualisiert am {date}",
+    "warning": "Größenordnungen für den französischen Markt, mit oder ohne Mehrwertsteuer nicht angegeben. Das Angebot Ihres Dienstleisters gilt immer.",
+    "one-page": {
+      "name": "Ein-Seiten-Website",
+      "summary": "Eine Seite, die das Wesentliche zeigt: Tätigkeit, Angebot und Kontakt."
+    },
+    "showcase": {
+      "name": "Präsentationswebsite",
+      "summary": "Mehrere Seiten, die die Tätigkeit, ihre Leistungen und den Kontakt zeigen."
+    },
+    "portfolio": {
+      "name": "Portfolio",
+      "summary": "Eine Galerie Ihrer Arbeiten, mit einer Seite pro Projekt oder Reihe."
+    },
+    "blog": {
+      "name": "Blog",
+      "summary": "Regelmäßige Beiträge, nach Datum und Thema geordnet."
+    },
+    "shop": {
+      "name": "Onlineshop",
+      "summary": "Katalog, Warenkorb und Onlinezahlung: das anspruchsvollste Projekt."
+    },
+    "booking": {
+      "name": "Buchungsseite",
+      "summary": "Ein Kalender zur Buchung eines Termins, mit Bestätigung und Erinnerungen."
+    },
+    "association": {
+      "name": "Vereinswebsite",
+      "summary": "Den Verein, seine Veranstaltungen und Mitglieder zeigen und Anmeldungen sammeln."
+    }
+  },
+  "steps": {
+    "contact": {
+      "title": "A · Kontakt",
+      "intro": "Damit der Dienstleister weiß, wer schreibt und wie Sie erreichbar sind.",
+      "temporaryNotice": "Vorübergehender Testabschnitt: die echten Kontaktfragen kommen in Schritt 4. Er prüft die Feldtypen und die Validierungsregeln.",
+      "temporaryName": "Name (Testfeld)",
+      "temporaryEmail": "E-Mail (Testfeld)",
+      "temporaryPhone": "Telefon (Testfeld)",
+      "temporaryPreferred": "Bevorzugter Kontaktweg (Testfeld)"
+    },
+    "project": {
+      "title": "B · Ihr Projekt",
+      "intro": "Was Sie tun, was Sie erreichen wollen und an wen sich die Website richtet."
+    },
+    "preset": {
+      "title": "C · Art der Website",
+      "intro": "Wählen Sie einen Ausgangspunkt: er füllt nur Fragen, die Sie noch nicht beantwortet haben.",
+      "custom": "Bei null anfangen",
+      "customSummary": "Kein Ausgangspunkt: Sie beantworten jede Frage selbst."
+    },
+    "pages": {
+      "title": "D · Seiten und Funktionen",
+      "intro": "Was die Website leisten soll. Fügen Sie eigene Seiten hinzu, wenn eine in der Liste fehlt."
+    },
+    "design": {
+      "title": "E · Design und Inhalte",
+      "intro": "Wie die Website aussehen soll und wer Texte und Fotos liefert."
+    },
+    "technical": {
+      "title": "F · Technische Entscheidungen",
+      "intro": "Domainname, Hosting, Wartung, Suchmaschinen. Zu jedem Punkt gibt es Hilfe."
+    },
+    "budget": {
+      "title": "G · Budget und Termine",
+      "intro": "Eine Größenordnung und ein Wunschtermin helfen, passende Angebote zu erhalten."
+    },
+    "remarks": {
+      "title": "H · Sonstiges",
+      "intro": "Freier Platz: Einschränkungen, Ideen, Fragen an Ihren Dienstleister.",
+      "temporaryText": "Sonst noch etwas? (Testfeld)"
+    }
+  },
+  "summary": {
+    "title": "Ihr Lastenheft",
+    "subtitle": "Prüfen Sie die Antworten und laden Sie dann das Dokument herunter.",
+    "createdOn": "Erstellt am {date}",
+    "nonContractual": "Bedarfsdokument, nicht vertraglich bindend.",
+    "yes": "Ja",
+    "downloadPdf": "PDF herunterladen",
+    "share": "Teilen",
+    "print": "Drucken",
+    "email": "Per E-Mail senden",
+    "copy": "Text kopieren",
+    "clear": "Meine Daten löschen",
+    "cleared": "Ihre Daten wurden gelöscht.",
+    "emailNote": "Die E-Mail enthält kein PDF: laden Sie es herunter und hängen Sie es an Ihre Nachricht an.",
+    "back": "Zurück zum Fragebogen",
+    "edit": "Ändern",
+    "empty": "Noch keine Antwort."
+  },
+  "document": {
+    "title": "Lastenheft",
+    "disclaimer": "Bedarfsdokument, nicht vertraglich bindend.",
+    "createdOn": "Erstellt am {date}",
+    "tableOfContents": "Inhalt",
+    "page": "Seite {page}",
+    "sections": {
+      "context": {
+        "title": "1. Ausgangslage"
+      },
+      "objectives": {
+        "title": "2. Ziele"
+      },
+      "audience": {
+        "title": "3. Zielgruppe"
+      },
+      "scope": {
+        "title": "4. Funktionaler Umfang"
+      },
+      "structure": {
+        "title": "5. Seitenstruktur"
+      },
+      "design": {
+        "title": "6. Design"
+      },
+      "content": {
+        "title": "7. Inhalte"
+      },
+      "technical": {
+        "title": "8. Technische Anforderungen"
+      },
+      "budget": {
+        "title": "9. Budget"
+      },
+      "schedule": {
+        "title": "10. Zeitplan"
+      },
+      "remarks": {
+        "title": "11. Anmerkungen"
+      },
+      "openPoints": {
+        "title": "12. Mit dem Dienstleister zu klären"
+      }
+    }
+  },
+  "dialog": {
+    "title": "Meine Daten löschen",
+    "message": "Alle Ihre Antworten werden gelöscht. Das lässt sich nicht rückgängig machen.",
+    "cancel": "Abbrechen",
+    "confirm": "Löschen"
+  },
+  "footer": {
+    "brand": "BriefMyWebSite",
+    "navLabel": "Rechtliche Informationen",
+    "privacy": "Datenschutz",
+    "legal": "Impressum",
+    "note": "Eine kostenlose, statische Website. Es werden keine Daten an einen Server gesendet."
+  }
+}

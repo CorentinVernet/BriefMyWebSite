@@ -1,0 +1,233 @@
+{
+  "meta": {
+    "selfName": "Italiano",
+    "title": "BriefMyWebSite — ottieni un capitolato completo",
+    "description": "Rispondi a qualche semplice domanda sul tuo progetto e ottieni un capitolato completo e pronto all'uso in PDF, da consegnare a chi realizza siti web. Gratuito, senza account, nessun dato inviato."
+  },
+  "a11y": {
+    "skipToContent": "Vai al contenuto principale"
+  },
+  "header": {
+    "language": "Lingua del sito",
+    "darkTheme": "Tema scuro",
+    "themeLight": "Tema chiaro"
+  },
+  "lang": {
+    "changed": "Lingua del sito: italiano"
+  },
+  "hero": {
+    "eyebrow": "Capitolato · Tutto nel browser",
+    "title": "Descrivi il tuo progetto e ottieni un capitolato completo.",
+    "lead": "Rispondi a qualche semplice domanda sul tuo progetto. Ottieni un capitolato chiaro da consegnare a chi realizza siti web, così ogni preventivo parte dalla stessa richiesta.",
+    "cta": "Inizia il capitolato",
+    "factFree": "Gratuito",
+    "factNoAccount": "Senza account",
+    "factLocal": "Le tue risposte restano nel browser"
+  },
+  "how": {
+    "title": "Come funziona",
+    "step1Title": "Descrivi il tuo progetto",
+    "step1Text": "Attività, obiettivi, pagine, funzionalità, design, budget: domande semplici, con un aiuto su ogni punto tecnico.",
+    "step2Title": "Ottieni un capitolato completo",
+    "step2Text": "Un documento curato in PDF o su carta, con sezioni numerate e i punti ancora da definire con il fornitore.",
+    "step3Title": "Consegnalo a chi realizza siti web",
+    "step3Text": "Risparmia tempo e risponde con un preventivo adatto, usando i propri strumenti, prezzi e tempi."
+  },
+  "privacy": {
+    "title": "I tuoi dati restano con te",
+    "text": "Le tue risposte restano in questo browser, su questo dispositivo. Non vengono inviate a nessuno. Su un computer condiviso, usa «Elimina i miei dati» quando hai finito.",
+    "meta": "Nessun account, nessun cookie, nessuna statistica, nessuna pubblicità."
+  },
+  "notFound": {
+    "eyebrow": "Errore 404",
+    "title": "Questa pagina non esiste.",
+    "lead": "Il collegamento potrebbe essere incompleto o la pagina è stata spostata.",
+    "back": "Torna alla home"
+  },
+  "nav": {
+    "previous": "Indietro",
+    "next": "Avanti",
+    "finish": "Termina"
+  },
+  "questionnaire": {
+    "progress": "Passo {current} di {total}",
+    "choose": "Scegli…",
+    "help": "Aiuto su questa domanda",
+    "unknown": "Non lo so",
+    "noMaximum": "Nessun budget massimo",
+    "addRepeat": "Aggiungine uno",
+    "removeRepeat": "Rimuovi",
+    "repeatItem": "Elemento {number}",
+    "options": {
+      "contactMethods": {
+        "email": "E-mail",
+        "phone": "Telefonata",
+        "sms": "SMS"
+      }
+    }
+  },
+  "validation": {
+    "required": "Questo campo è obbligatorio.",
+    "email": "Inserisci un indirizzo e-mail valido, come nome@esempio.it.",
+    "phone": "Inserisci un numero di telefono valido, con almeno 6 cifre.",
+    "url": "Un collegamento deve iniziare con http:// o https://.",
+    "range": "Inserisci un valore compreso tra il minimo e il massimo.",
+    "tooLong": "Questa risposta è troppo lunga.",
+    "oneContactRequired": "Lascia un indirizzo e-mail o un numero di telefono per essere contattato.",
+    "preferredContactMissing": "Compila il dato di contatto che corrisponde al mezzo scelto.",
+    "summary": "Alcune risposte richiedono la tua attenzione.",
+    "loadError": "Non è stato possibile caricare il questionario. Controlla la connessione e ricarica la pagina."
+  },
+  "presets": {
+    "range": "Fascia stimata: da {min} a {max}",
+    "provisionalBadge": "Stima provvisoria",
+    "updatedOn": "Fasce aggiornate il {date}",
+    "warning": "Ordini di grandezza per il mercato francese, IVA inclusa o non specificata. Il preventivo del fornitore prevale sempre.",
+    "one-page": {
+      "name": "Sito a pagina unica",
+      "summary": "Una sola pagina che presenta l'essenziale: l'attività, l'offerta e il contatto."
+    },
+    "showcase": {
+      "name": "Sito vetrina",
+      "summary": "Più pagine che presentano l'attività, i suoi servizi e come contattarla."
+    },
+    "portfolio": {
+      "name": "Portfolio",
+      "summary": "Una galleria dei tuoi lavori, con una pagina per progetto o per serie."
+    },
+    "blog": {
+      "name": "Blog",
+      "summary": "Articoli regolari, organizzati per data e per tema."
+    },
+    "shop": {
+      "name": "Negozio online",
+      "summary": "Un catalogo, un carrello e il pagamento online: il progetto più impegnativo."
+    },
+    "booking": {
+      "name": "Sito di prenotazione",
+      "summary": "Un calendario per prenotare una fascia oraria, con conferma e promemoria."
+    },
+    "association": {
+      "name": "Sito di associazione",
+      "summary": "Presentare l'associazione, i suoi eventi e i suoi membri, e raccogliere iscrizioni."
+    }
+  },
+  "steps": {
+    "contact": {
+      "title": "A · Contatti",
+      "intro": "Perché il fornitore sappia chi gli scrive e come contattarti.",
+      "temporaryNotice": "Sezione di prova temporanea: le vere domande di contatto arrivano al passo 4. Esercita i tipi di campo e le regole di validazione.",
+      "temporaryName": "Nome (campo di prova)",
+      "temporaryEmail": "E-mail (campo di prova)",
+      "temporaryPhone": "Telefono (campo di prova)",
+      "temporaryPreferred": "Mezzo di contatto preferito (campo di prova)"
+    },
+    "project": {
+      "title": "B · Il tuo progetto",
+      "intro": "Cosa fai, cosa vuoi ottenere e a chi si rivolge il sito."
+    },
+    "preset": {
+      "title": "C · Tipo di sito",
+      "intro": "Scegli un punto di partenza: compila solo le domande a cui non hai ancora risposto.",
+      "custom": "Partire da zero",
+      "customSummary": "Nessun punto di partenza: rispondi tu a ogni domanda."
+    },
+    "pages": {
+      "title": "D · Pagine e funzionalità",
+      "intro": "Cosa deve fare il sito. Aggiungi le tue pagine se ne manca una nell'elenco."
+    },
+    "design": {
+      "title": "E · Design e contenuti",
+      "intro": "L'aspetto del sito e chi fornisce i testi e le foto."
+    },
+    "technical": {
+      "title": "F · Scelte tecniche",
+      "intro": "Nome di dominio, hosting, manutenzione, posizionamento. C'è un aiuto su ogni punto."
+    },
+    "budget": {
+      "title": "G · Budget e tempi",
+      "intro": "Un ordine di grandezza e una data desiderata aiutano a ottenere preventivi adatti."
+    },
+    "remarks": {
+      "title": "H · Altro",
+      "intro": "Uno spazio libero: vincoli, idee, domande per il fornitore.",
+      "temporaryText": "Altro? (campo di prova)"
+    }
+  },
+  "summary": {
+    "title": "Il tuo capitolato",
+    "subtitle": "Controlla le risposte, poi scarica il documento.",
+    "createdOn": "Creato il {date}",
+    "nonContractual": "Documento di esigenze, non contrattuale.",
+    "yes": "Sì",
+    "downloadPdf": "Scarica il PDF",
+    "share": "Condividi",
+    "print": "Stampa",
+    "email": "Invia per e-mail",
+    "copy": "Copia il testo",
+    "clear": "Elimina i miei dati",
+    "cleared": "I tuoi dati sono stati eliminati.",
+    "emailNote": "L'e-mail non contiene il PDF: scaricalo e allegalo al tuo messaggio.",
+    "back": "Torna al questionario",
+    "edit": "Modifica",
+    "empty": "Ancora nessuna risposta."
+  },
+  "document": {
+    "title": "Capitolato",
+    "disclaimer": "Documento di esigenze, non contrattuale.",
+    "createdOn": "Creato il {date}",
+    "tableOfContents": "Indice",
+    "page": "Pagina {page}",
+    "sections": {
+      "context": {
+        "title": "1. Contesto"
+      },
+      "objectives": {
+        "title": "2. Obiettivi"
+      },
+      "audience": {
+        "title": "3. Pubblico di riferimento"
+      },
+      "scope": {
+        "title": "4. Perimetro funzionale"
+      },
+      "structure": {
+        "title": "5. Struttura del sito"
+      },
+      "design": {
+        "title": "6. Design"
+      },
+      "content": {
+        "title": "7. Contenuti"
+      },
+      "technical": {
+        "title": "8. Requisiti tecnici"
+      },
+      "budget": {
+        "title": "9. Budget"
+      },
+      "schedule": {
+        "title": "10. Pianificazione"
+      },
+      "remarks": {
+        "title": "11. Osservazioni"
+      },
+      "openPoints": {
+        "title": "12. Punti da definire con il fornitore"
+      }
+    }
+  },
+  "dialog": {
+    "title": "Elimina i miei dati",
+    "message": "Tutte le tue risposte saranno eliminate. L'operazione non può essere annullata.",
+    "cancel": "Annulla",
+    "confirm": "Elimina"
+  },
+  "footer": {
+    "brand": "BriefMyWebSite",
+    "navLabel": "Informazioni legali",
+    "privacy": "Privacy",
+    "legal": "Note legali",
+    "note": "Un sito statico e gratuito. Nessun dato viene inviato a un server."
+  }
+}

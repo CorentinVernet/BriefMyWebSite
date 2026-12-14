@@ -1,0 +1,233 @@
+{
+  "meta": {
+    "selfName": "Español",
+    "title": "BriefMyWebSite — obtén un pliego de condiciones completo",
+    "description": "Responde a unas preguntas sencillas sobre tu proyecto y obtén un pliego de condiciones completo y listo para usar en PDF, para entregar a un creador de páginas web. Gratis, sin cuenta y sin enviar datos."
+  },
+  "a11y": {
+    "skipToContent": "Ir al contenido principal"
+  },
+  "header": {
+    "language": "Idioma del sitio",
+    "darkTheme": "Tema oscuro",
+    "themeLight": "Tema claro"
+  },
+  "lang": {
+    "changed": "Idioma del sitio: español"
+  },
+  "hero": {
+    "eyebrow": "Pliego de condiciones · Todo en tu navegador",
+    "title": "Describe tu proyecto y obtén un pliego de condiciones completo.",
+    "lead": "Responde a unas preguntas sencillas sobre tu proyecto. Obtienes un pliego de condiciones claro para entregar a un creador de páginas web, de modo que cada presupuesto parta de la misma solicitud.",
+    "cta": "Empezar el pliego",
+    "factFree": "Gratis",
+    "factNoAccount": "Sin cuenta",
+    "factLocal": "Tus respuestas se quedan en tu navegador"
+  },
+  "how": {
+    "title": "Cómo funciona",
+    "step1Title": "Describe tu proyecto",
+    "step1Text": "Actividad, objetivos, páginas, funcionalidades, diseño, presupuesto: preguntas sencillas, con ayuda en cada punto técnico.",
+    "step2Title": "Obtén un pliego completo",
+    "step2Text": "Un documento cuidado en PDF o en papel, con secciones numeradas y los puntos que aún debes decidir con tu proveedor.",
+    "step3Title": "Entrégalo a un creador de páginas web",
+    "step3Text": "Gana tiempo y responde con un presupuesto ajustado, con sus propias herramientas, tarifas y plazos."
+  },
+  "privacy": {
+    "title": "Tus datos se quedan contigo",
+    "text": "Tus respuestas se quedan en este navegador, en este dispositivo. No se envían a nadie. En un ordenador compartido, usa «Borrar mis datos» al terminar.",
+    "meta": "Sin cuenta, sin cookies, sin estadísticas, sin publicidad."
+  },
+  "notFound": {
+    "eyebrow": "Error 404",
+    "title": "Esta página no existe.",
+    "lead": "Puede que el enlace esté incompleto o que la página se haya movido.",
+    "back": "Volver al inicio"
+  },
+  "nav": {
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "finish": "Terminar"
+  },
+  "questionnaire": {
+    "progress": "Paso {current} de {total}",
+    "choose": "Elegir…",
+    "help": "Ayuda sobre esta pregunta",
+    "unknown": "No lo sé",
+    "noMaximum": "Sin presupuesto máximo",
+    "addRepeat": "Añadir uno",
+    "removeRepeat": "Quitar",
+    "repeatItem": "Elemento {number}",
+    "options": {
+      "contactMethods": {
+        "email": "Correo electrónico",
+        "phone": "Llamada telefónica",
+        "sms": "Mensaje de texto"
+      }
+    }
+  },
+  "validation": {
+    "required": "Este campo es obligatorio.",
+    "email": "Indica una dirección de correo válida, como nombre@ejemplo.es.",
+    "phone": "Indica un número de teléfono válido, con al menos 6 cifras.",
+    "url": "Un enlace debe empezar por http:// o https://.",
+    "range": "Indica un valor entre el mínimo y el máximo.",
+    "tooLong": "Esta respuesta es demasiado larga.",
+    "oneContactRequired": "Deja un correo electrónico o un número de teléfono para poder contactarte.",
+    "preferredContactMissing": "Rellena el dato de contacto que corresponde al medio elegido.",
+    "summary": "Algunas respuestas necesitan tu atención.",
+    "loadError": "No se ha podido cargar el cuestionario. Comprueba tu conexión y vuelve a cargar la página."
+  },
+  "presets": {
+    "range": "Rango estimado: de {min} a {max}",
+    "provisionalBadge": "Estimación provisional",
+    "updatedOn": "Rangos actualizados el {date}",
+    "warning": "Órdenes de magnitud para el mercado francés, IVA incluido o no especificado. El presupuesto de tu proveedor siempre prevalece.",
+    "one-page": {
+      "name": "Página única",
+      "summary": "Una sola página que presenta lo esencial: la actividad, la oferta y el contacto."
+    },
+    "showcase": {
+      "name": "Sitio de presentación",
+      "summary": "Varias páginas que presentan la actividad, sus servicios y cómo contactar."
+    },
+    "portfolio": {
+      "name": "Portafolio",
+      "summary": "Una galería de tus trabajos, con una página por proyecto o por serie."
+    },
+    "blog": {
+      "name": "Blog",
+      "summary": "Artículos regulares, organizados por fecha y por tema."
+    },
+    "shop": {
+      "name": "Tienda en línea",
+      "summary": "Un catálogo, un carrito y pago en línea: el proyecto más exigente."
+    },
+    "booking": {
+      "name": "Sitio de reservas",
+      "summary": "Un calendario para reservar una franja, con confirmación y recordatorios."
+    },
+    "association": {
+      "name": "Sitio de asociación",
+      "summary": "Presentar la asociación, sus eventos y sus miembros, y recoger inscripciones."
+    }
+  },
+  "steps": {
+    "contact": {
+      "title": "A · Contacto",
+      "intro": "Para que el proveedor sepa quién le escribe y cómo contactarte.",
+      "temporaryNotice": "Sección de prueba temporal: las preguntas reales de contacto llegan en el paso 4. Ejercita los tipos de campo y las reglas de validación.",
+      "temporaryName": "Nombre (campo de prueba)",
+      "temporaryEmail": "Correo electrónico (campo de prueba)",
+      "temporaryPhone": "Teléfono (campo de prueba)",
+      "temporaryPreferred": "Medio de contacto preferido (campo de prueba)"
+    },
+    "project": {
+      "title": "B · Tu proyecto",
+      "intro": "Qué haces, qué quieres conseguir y a quién se dirige el sitio."
+    },
+    "preset": {
+      "title": "C · Tipo de sitio",
+      "intro": "Elige un punto de partida: solo rellena las preguntas que aún no has respondido.",
+      "custom": "Empezar desde cero",
+      "customSummary": "Sin punto de partida: respondes tú mismo a cada pregunta."
+    },
+    "pages": {
+      "title": "D · Páginas y funcionalidades",
+      "intro": "Qué debe hacer el sitio. Añade tus propias páginas si falta alguna en la lista."
+    },
+    "design": {
+      "title": "E · Diseño y contenido",
+      "intro": "El aspecto del sitio y quién aporta los textos y las fotos."
+    },
+    "technical": {
+      "title": "F · Decisiones técnicas",
+      "intro": "Nombre de dominio, alojamiento, mantenimiento, posicionamiento. Hay ayuda disponible en cada punto."
+    },
+    "budget": {
+      "title": "G · Presupuesto y plazos",
+      "intro": "Un orden de magnitud y una fecha deseada ayudan a obtener presupuestos ajustados."
+    },
+    "remarks": {
+      "title": "H · Algo más",
+      "intro": "Un espacio libre: limitaciones, ideas, preguntas para tu proveedor.",
+      "temporaryText": "¿Algo más? (campo de prueba)"
+    }
+  },
+  "summary": {
+    "title": "Tu pliego de condiciones",
+    "subtitle": "Comprueba las respuestas y descarga el documento.",
+    "createdOn": "Creado el {date}",
+    "nonContractual": "Documento de necesidades, no vinculante.",
+    "yes": "Sí",
+    "downloadPdf": "Descargar el PDF",
+    "share": "Compartir",
+    "print": "Imprimir",
+    "email": "Enviar por correo",
+    "copy": "Copiar el texto",
+    "clear": "Borrar mis datos",
+    "cleared": "Tus datos se han borrado.",
+    "emailNote": "El correo no lleva el PDF: descárgalo y adjúntalo a tu mensaje.",
+    "back": "Volver al cuestionario",
+    "edit": "Modificar",
+    "empty": "Todavía no hay respuestas."
+  },
+  "document": {
+    "title": "Pliego de condiciones",
+    "disclaimer": "Documento de necesidades, no vinculante.",
+    "createdOn": "Creado el {date}",
+    "tableOfContents": "Índice",
+    "page": "Página {page}",
+    "sections": {
+      "context": {
+        "title": "1. Contexto"
+      },
+      "objectives": {
+        "title": "2. Objetivos"
+      },
+      "audience": {
+        "title": "3. Público destinatario"
+      },
+      "scope": {
+        "title": "4. Alcance funcional"
+      },
+      "structure": {
+        "title": "5. Estructura del sitio"
+      },
+      "design": {
+        "title": "6. Diseño"
+      },
+      "content": {
+        "title": "7. Contenidos"
+      },
+      "technical": {
+        "title": "8. Requisitos técnicos"
+      },
+      "budget": {
+        "title": "9. Presupuesto"
+      },
+      "schedule": {
+        "title": "10. Calendario"
+      },
+      "remarks": {
+        "title": "11. Observaciones"
+      },
+      "openPoints": {
+        "title": "12. Puntos a definir con el proveedor"
+      }
+    }
+  },
+  "dialog": {
+    "title": "Borrar mis datos",
+    "message": "Todas tus respuestas se borrarán. Esta acción no se puede deshacer.",
+    "cancel": "Cancelar",
+    "confirm": "Borrar"
+  },
+  "footer": {
+    "brand": "BriefMyWebSite",
+    "navLabel": "Información legal",
+    "privacy": "Privacidad",
+    "legal": "Aviso legal",
+    "note": "Un sitio estático y gratuito. No se envía ningún dato a un servidor."
+  }
+}
