@@ -53,6 +53,7 @@
     "progress": "Step {current} of {total}",
     "choose": "Choose…",
     "help": "Help on this question",
+    "learnMore": "Official information",
     "unknown": "I don't know",
     "noMaximum": "No maximum budget",
     "addRepeat": "Add one",
@@ -63,6 +64,220 @@
         "email": "Email",
         "phone": "Phone call",
         "sms": "Text message"
+      },
+      "yesNo": {
+        "yes": "Yes",
+        "no": "No"
+      },
+      "yesNoUnknown": {
+        "yes": "Yes",
+        "no": "No",
+        "unknown": "I don't know"
+      },
+      "yesNoCreate": {
+        "yes": "Yes, I have one",
+        "no": "No, I don't have one",
+        "create": "I would like it to be created"
+      },
+      "goals": {
+        "inform": "Inform about my activity",
+        "sell": "Sell online",
+        "leads": "Get more enquiries",
+        "book": "Take bookings",
+        "recruit": "Recruit",
+        "image": "Build a professional image",
+        "community": "Gather a community",
+        "publish": "Publish content regularly",
+        "other": "Something else"
+      },
+      "pages": {
+        "home": "Home",
+        "about": "About",
+        "services": "Services or offer",
+        "portfolio": "Portfolio or gallery",
+        "blog": "Blog or news",
+        "shop": "Shop",
+        "booking": "Booking",
+        "events": "Events",
+        "members": "Members area",
+        "faq": "Frequently asked questions",
+        "legal": "Legal notice and privacy",
+        "contact": "Contact"
+      },
+      "features": {
+        "form": "A contact form",
+        "booking": "Online booking",
+        "payment": "Online payment",
+        "members": "A members area",
+        "newsletter": "A newsletter",
+        "multilingual": "Several languages",
+        "search": "A search box",
+        "map": "A map",
+        "reviews": "Customer reviews",
+        "social": "Social networks"
+      },
+      "bookingSystems": {
+        "external": "A third-party tool (Calendly, Planity…)",
+        "builtin": "Built into the site",
+        "advice": "I don't know, I need advice"
+      },
+      "paymentTypes": {
+        "online": "Payment online",
+        "onsite": "Payment on site",
+        "none": "No payment"
+      },
+      "memberAccess": {
+        "downloads": "Downloads or documents",
+        "training": "Online training",
+        "community": "A private community",
+        "admin": "A private administration area",
+        "advice": "I don't know yet"
+      },
+      "newsletterTools": {
+        "external": "A newsletter service (Brevo, Mailchimp…)",
+        "builtin": "Built into the site",
+        "advice": "I don't know, I need advice"
+      },
+      "siteLanguages": {
+        "fr": "French",
+        "en": "English",
+        "es": "Spanish",
+        "de": "German",
+        "it": "Italian",
+        "pt": "Portuguese"
+      },
+      "reviewsTools": {
+        "google": "Google reviews",
+        "builtin": "Testimonials written by me",
+        "both": "Both",
+        "advice": "I don't know, I need advice"
+      },
+      "socialNetworks": {
+        "facebook": "Facebook",
+        "instagram": "Instagram",
+        "linkedin": "LinkedIn",
+        "youtube": "YouTube",
+        "tiktok": "TikTok",
+        "x": "X (Twitter)",
+        "pinterest": "Pinterest"
+      },
+      "productCounts": {
+        "1-10": "1 to 10 products",
+        "11-50": "11 to 50 products",
+        "51-200": "51 to 200 products",
+        "200+": "More than 200 products",
+        "unknown": "I don't know yet"
+      },
+      "paymentMethods": {
+        "card": "Credit card",
+        "paypal": "PayPal",
+        "transfer": "Bank transfer",
+        "onsite": "Payment on site or on delivery",
+        "unknown": "I don't know, I need advice"
+      },
+      "shippingMethods": {
+        "pickup": "Pick-up on site",
+        "parcel": "Parcel delivery",
+        "carrier": "Freight carrier",
+        "none": "No shipping (digital goods)",
+        "unknown": "I don't know"
+      },
+      "stockManaged": {
+        "yes": "Yes, stock is tracked",
+        "no": "No, always available",
+        "unknown": "I don't know"
+      },
+      "styles": {
+        "sober": "Sober and classic",
+        "modern": "Modern and colourful",
+        "warm": "Warm and friendly",
+        "minimal": "Minimal and airy",
+        "photo": "Photo-led",
+        "advice": "I don't know, I need advice"
+      },
+      "contentProviders": {
+        "me": "I provide them",
+        "provider": "The provider writes them",
+        "together": "Together, with my input",
+        "unknown": "I don't know yet"
+      },
+      "photoQuality": {
+        "professional": "Professional photos, ready to use",
+        "amateur": "Photos taken by me, to be improved",
+        "none": "No photos for now",
+        "unknown": "I don't know"
+      },
+      "domainStatus": {
+        "yes": "Yes, I own it",
+        "wanted": "No, I want to get one",
+        "unknown": "I don't know"
+      },
+      "hostings": {
+        "provider": "My provider's hosting",
+        "cloudflare": "Cloudflare",
+        "ovh": "OVHcloud",
+        "other": "Another host",
+        "advice": "I don't know, I need advice"
+      },
+      "emailHostings": {
+        "keep": "Keep my current mailboxes",
+        "provider": "Provider mailboxes (@mydomain)",
+        "es": "An external mail service",
+        "advice": "I don't know, I need advice"
+      },
+      "updaters": {
+        "me": "Me, myself",
+        "provider": "My provider, on request",
+        "employee": "Someone in my team",
+        "unknown": "I don't know yet"
+      },
+      "maintenanceLevels": {
+        "none": "None",
+        "security": "Security and backups",
+        "full": "Full maintenance (updates, fixes, small changes)",
+        "advice": "I don't know, I need advice"
+      },
+      "seoLevels": {
+        "necessary": "Make the site findable, that's all",
+        "local": "Local search (nearby customers)",
+        "ambitious": "Ambitious search strategy (content, keywords)",
+        "unknown": "I don't know"
+      },
+      "accessibilityLevels": {
+        "standard": "Good practice as standard (WCAG AA)",
+        "strong": "Strong requirement (public service, association)",
+        "unknown": "I don't know"
+      },
+      "tools": {
+        "analytics": "Audience statistics (privacy-friendly)",
+        "search-console": "Search console",
+        "booking": "A booking tool",
+        "newsletter": "A newsletter service",
+        "payment": "A payment service",
+        "crm": "A customer database (CRM)",
+        "accounting": "Accounting software",
+        "unknown": "None, I don't know"
+      },
+      "monthlyBudgets": {
+        "0-10": "Less than €10 / month",
+        "10-30": "€10 to €30 / month",
+        "30-75": "€30 to €75 / month",
+        "75-150": "€75 to €150 / month",
+        "150+": "More than €150 / month",
+        "unknown": "I don't know"
+      },
+      "flexibility": {
+        "fixed": "Fixed, not one euro more",
+        "little": "Slightly flexible",
+        "flexible": "Flexible if it's worth it",
+        "unknown": "I don't know"
+      },
+      "urgency": {
+        "asap": "As soon as possible",
+        "3months": "Within 3 months",
+        "6months": "Within 6 months",
+        "later": "No particular date",
+        "unknown": "I don't know"
       }
     }
   },
@@ -80,6 +295,8 @@
   },
   "presets": {
     "range": "Estimated range: {min} to {max}",
+    "room": "For a {name}: about {min} to {max}, all included as an order of magnitude.",
+    "chooseFirst": "Choose a site type above to see the matching estimate.",
     "provisionalBadge": "Provisional estimate",
     "updatedOn": "Ranges updated on {date}",
     "warning": "Orders of magnitude for the French market, VAT included or not unspecified. A quote from your provider always prevails.",
@@ -116,42 +333,172 @@
     "contact": {
       "title": "A · Contact",
       "intro": "So the web professional knows who is asking and how to reach you.",
-      "temporaryNotice": "Temporary test section: the real contact questions arrive in step 4. It exercises the field types and the validation rules.",
-      "temporaryName": "Name (test field)",
-      "temporaryEmail": "Email (test field)",
-      "temporaryPhone": "Phone (test field)",
-      "temporaryPreferred": "Preferred contact method (test field)"
+      "notice": "Only the name and one way to reach you are required. Nothing is sent to a server: these details stay in this browser for 30 days, so a returning visit skips this step.",
+      "fullName": "Your name",
+      "structure": "Your organisation (optional)",
+      "email": "Email address",
+      "phone": "Phone number",
+      "preferredContact": "Preferred contact method",
+      "availability": "When can you be reached?",
+      "availabilityHelp": "For example: weekday mornings, or Tuesday and Thursday after 6 pm. The provider will use this to call you back at the right time."
     },
     "project": {
       "title": "B · Your project",
-      "intro": "What you do, what you want to achieve and who the site is for."
+      "intro": "What you do, what you want to achieve and who the site is for.",
+      "sections": {
+        "context": "Your activity",
+        "existing": "Current site and competitors"
+      },
+      "activity": "Your activity, in one sentence",
+      "activityHelp": "For example: \"Neighbourhood bakery in Annecy\" or \"Freelance accountant for small businesses\". The provider needs to understand your business in one line.",
+      "description": "What does your project consist of?",
+      "descriptionHelp": "The story behind the project, what is missing today, what you expect from the site. Two or three sentences are enough; this text is the starting point of the brief.",
+      "goals": "What should the site achieve?",
+      "goalsHelp": "You can tick several. These goals become the \"Objectives\" section of the brief, so the provider knows what to optimise for.",
+      "audience": "Who is the site for?",
+      "audienceHelp": "Age, location, habits, what they expect. A site for local customers and a site for professionals elsewhere are not built the same way.",
+      "isRedesign": "Is this a new site or a redesign?",
+      "currentUrl": "Address of the current site",
+      "currentUrlHelp": "The full address, starting with https://. If you don't have one any more, leave it empty.",
+      "currentProblems": "What is wrong with the current site?",
+      "currentProblemsHelp": "Too slow, not readable on a phone, out of date, impossible to update, no enquiries… Listing the problems avoids reproducing them.",
+      "competitors": "Which competitors do you have in mind?",
+      "competitorsHelp": "Different from the inspiration sites further on: here it is about who you compete with, and what they do better or worse. Two or three names are enough."
     },
     "preset": {
       "title": "C · Type of site",
       "intro": "Pick a starting point: it only fills in the questions you have not answered yet.",
+      "choice": "Which type is closest to your project?",
+      "help": "Choosing a type pre-fills the pages that usually come with it. Nothing is locked: you can change every answer on the following steps.",
       "custom": "Start from scratch",
-      "customSummary": "No starting point: you answer every question yourself."
+      "customSummary": "No starting point: you answer every question yourself.",
+      "budgetReference": "The range shown next to each type is an order of magnitude for the French market. It is a provisional estimate, to be confirmed with a quote."
     },
     "pages": {
       "title": "D · Pages and features",
-      "intro": "What the site has to do. Add your own pages if the list is missing one."
+      "intro": "What the site has to do. Add your own pages if the list is missing one.",
+      "sections": {
+        "structure": "Pages",
+        "features": "Features",
+        "shop": "Online shop"
+      },
+      "pages": "Which pages do you need?",
+      "pagesHelp": "Tick what you need. A site with fewer pages is cheaper and clearer; you can always add one later.",
+      "otherPage": "A page missing from the list?",
+      "otherPageHelp": "Name it here, one page per line if needed. The provider will place it in the structure.",
+      "features": "Which features do you need?",
+      "featuresHelp": "Extra questions appear below for each feature you tick. A feature not ticked is not part of the brief.",
+      "contactForm": "Does the contact form need anything special?",
+      "formFields": "Which fields should the form have?",
+      "formFieldsHelp": "Name, email, message, phone, preferred date… The simpler the form, the more messages you get.",
+      "bookingSystem": "How should the booking work?",
+      "bookingSystemHelp": "A third-party tool (Calendly, Planity, your booking software) is often faster and cheaper than building a calendar from scratch.",
+      "bookingPayment": "Should the booking be paid?",
+      "members": "What should the members area contain?",
+      "membersHelp": "A members area needs an account, a login and a policy for personal data. Describe what members must be able to do.",
+      "newsletterTool": "How should the newsletter work?",
+      "newsletterToolHelp": "A dedicated service (Brevo, Mailchimp, MailerLite) handles consent, sending and unsubscribing, which the law requires.",
+      "languages": "Which languages should the site be available in?",
+      "languagesHelp": "Every extra language is extra content to write and maintain. Most small sites only need French and English.",
+      "reviewsTool": "How should customer reviews appear?",
+      "reviewsToolHelp": "Google reviews update themselves but depend on your Google profile. Written testimonials are fully under your control.",
+      "mapPlace": "Where is your business located?",
+      "mapPlaceHelp": "The address or the town, displayed on a map. A third-party map service means a third-party request: the provider will explain the trade-off.",
+      "socialNetworks": "Which social networks should be linked?",
+      "socialNetworksHelp": "Only the profiles you actually use: an empty or abandoned profile is worse than none.",
+      "shopNotice": "This part only appears because you ticked \"online payment\": it describes the shop you need.",
+      "productCount": "How many products will the shop have?",
+      "productCountHelp": "The number of products changes the work: a small catalogue can be hand-made, a large one needs imports and categories.",
+      "paymentMethods": "How should customers pay?",
+      "paymentMethodsHelp": "Card payment requires a payment provider (Stripe, PayPal…) and a contract with them. Bank transfer and payment on site need less setup.",
+      "shipping": "How are the products delivered?",
+      "shippingHelp": "Delivery rules (rates, areas, deadlines) are part of the quote: they change the checkout and sometimes the back office.",
+      "stock": "Should the shop track stock?",
+      "stockHelp": "Stock tracking avoids selling an item that is no longer available. It makes the back office more complex, and therefore the project bigger.",
+      "shopNotes": "Anything else about the shop?"
     },
     "design": {
       "title": "E · Design and content",
-      "intro": "How the site should look, and who provides the texts and the photos."
+      "intro": "How the site should look, and who provides the texts and the photos.",
+      "sections": {
+        "branding": "Existing brand",
+        "style": "Style",
+        "content": "Texts and photos"
+      },
+      "hasLogo": "Do you already have a logo?",
+      "hasLogoHelp": "A vector logo (SVG, AI, PDF) is ideal. A JPEG found in an email can often be reused, but the provider may have to redraw it.",
+      "hasBranding": "Do you have a graphic charter (colours, fonts)?",
+      "hasBrandingHelp": "A document describing the colours and fonts to use. If you don't have one, a short charter can be part of the project.",
+      "colors": "Which colours do you want, or want to avoid?",
+      "colorsHelp": "For example: \"green and beige, no red\". A precise reference (a palette, a brand colour) helps more than a general impression.",
+      "style": "Which style do you prefer?",
+      "styleHelp": "Sober, modern, warm, minimal, photo-led: this is a direction, not a guarantee. The provider will show you a proposal before building.",
+      "inspirations": "Up to three sites you like",
+      "inspirationsHelp": "Full addresses (https://). Add a short note on what you like: the layout, the colours, the tone. These are references, never to copy directly.",
+      "inspirationUrl": "Site address",
+      "inspirationWhat": "What do you like about it?",
+      "textsBy": "Who writes the texts?",
+      "textsByHelp": "Texts written by the provider are part of the quote; your own texts are usually better for your business, even if they need editing.",
+      "photosBy": "Who provides the photos?",
+      "photosByHelp": "Stock photos are free but look generic. Your own photos, or a photographer, give the site a real face.",
+      "hasPhotos": "Do you have photos ready to use?",
+      "hasPhotosHelp": "Large, sharp photos (at least 1500 px wide) make the difference. Phone photos are fine if they are sharp and well lit."
     },
     "technical": {
       "title": "F · Technical choices",
-      "intro": "Domain name, hosting, maintenance, search engines. Help is available on every point."
+      "intro": "Domain name, hosting, maintenance, search engines. Help is available on every point.",
+      "securityNotice": "Never give a password, an identifier or an API key in this questionnaire, and never send one by email. The provider will tell you how to transfer an access safely when the time comes.",
+      "noSecretsNotice": "Only list the tools you need. Do not paste login details, API keys or bank details here.",
+      "sections": {
+        "domain": "Domain name and hosting",
+        "maintenance": "Updates, maintenance and search engines",
+        "tools": "Tools to connect"
+      },
+      "hasDomain": "Do you already have a domain name?",
+      "hasDomainHelp": "A domain name is your address (for example monsite.fr). It is rented yearly and belongs to you, never to the provider.",
+      "domainName": "Which domain name?",
+      "domainNameHelp": "The name only, without https://. If you don't have one yet, write the name you would like; the provider will check it is available.",
+      "hosting": "Where should the site be hosted?",
+      "hostingHelp": "Hosting is a yearly cost. A provider's or a mainstream host is easier to maintain; a static host is cheap and fast but not every site fits.",
+      "emailHosting": "What about your email addresses?",
+      "emailHostingHelp": "Email is separate from the site. Keeping your current mailboxes is usually the simplest choice; changing provider means migrating every mailbox.",
+      "updatesBy": "Who will update the site?",
+      "updatesByHelp": "Updating means changing a text, adding a news item, publishing a product. A site you cannot update yourself becomes expensive.",
+      "maintenance": "What maintenance do you expect?",
+      "maintenanceHelp": "Security updates and backups are the minimum. Ask what happens if the site breaks or is hacked.",
+      "seoNeeded": "What do you expect about search engines?",
+      "seoNeededHelp": "Appearing in search results depends on the content, on the technical quality and on time. Be realistic: local search is achievable, being first on a broad topic is a long project.",
+      "accessibility": "What about accessibility?",
+      "accessibilityHelp": "An accessible site works for everyone, including keyboard users and people who magnify the screen. It is also a legal requirement for some organisations.",
+      "tools": "Which tools should be connected?",
+      "toolsHelp": "Audience statistics, a booking tool, a newsletter service… Each tool is an account you own, usually paid monthly.",
+      "toolsDetails": "Details of the tools to connect",
+      "toolsDetailsHelp": "Names, current accounts, what the connection should do. Never write a password or an API key here."
     },
     "budget": {
       "title": "G · Budget and schedule",
-      "intro": "An order of magnitude and a target date help you get quotes that fit."
+      "intro": "An order of magnitude and a target date help you get quotes that fit.",
+      "sections": {
+        "money": "Budget",
+        "timing": "Schedule"
+      },
+      "amount": "What budget can you devote to creating the site?",
+      "amountHelp": "Move the cursor or type an amount. If you don't know, tick \"No maximum budget\" and the provider will propose options. Amounts are orders of magnitude, VAT not specified.",
+      "unit": "€",
+      "monthly": "What monthly budget can you devote to hosting and maintenance?",
+      "monthlyHelp": "Hosting and maintenance are paid every month or every year. A site without maintenance is a site that ages badly.",
+      "flexibility": "How flexible is this budget?",
+      "flexibilityHelp": "Being honest helps: a provider can propose phases (a first version now, improvements later) when the budget is tight.",
+      "targetDate": "When would you like the site to be online?",
+      "targetDateHelp": "A month, a season, an event. A precise date helps plan the work, and a provider can tell you right away if it is realistic.",
+      "urgency": "How urgent is it?",
+      "urgencyHelp": "Urgency often means paying more for the same work. A realistic schedule usually gets a better quote."
     },
     "remarks": {
       "title": "H · Anything else",
       "intro": "Free space: constraints, ideas, questions to ask your provider.",
-      "temporaryText": "Anything else? (test field)"
+      "text": "Anything else the provider should know?",
+      "textHelp": "Constraints (a logo imposed by a group, a deadline linked to an event), ideas, questions. It all goes into the last section of the brief."
     }
   },
   "summary": {

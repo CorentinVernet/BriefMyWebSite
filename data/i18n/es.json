@@ -53,6 +53,7 @@
     "progress": "Paso {current} de {total}",
     "choose": "Elegir…",
     "help": "Ayuda sobre esta pregunta",
+    "learnMore": "Información oficial",
     "unknown": "No lo sé",
     "noMaximum": "Sin presupuesto máximo",
     "addRepeat": "Añadir uno",
@@ -63,6 +64,220 @@
         "email": "Correo electrónico",
         "phone": "Llamada telefónica",
         "sms": "Mensaje de texto"
+      },
+      "yesNo": {
+        "yes": "Sí",
+        "no": "No"
+      },
+      "yesNoUnknown": {
+        "yes": "Sí",
+        "no": "No",
+        "unknown": "No lo sé"
+      },
+      "yesNoCreate": {
+        "yes": "Sí, ya tengo uno",
+        "no": "No, no tengo",
+        "create": "Me gustaría que se creara"
+      },
+      "goals": {
+        "inform": "Informar sobre mi actividad",
+        "sell": "Vender en línea",
+        "leads": "Recibir más solicitudes",
+        "book": "Aceptar reservas",
+        "recruit": "Reclutar",
+        "image": "Cuidar mi imagen profesional",
+        "community": "Reunir una comunidad",
+        "publish": "Publicar contenido con regularidad",
+        "other": "Otra cosa"
+      },
+      "pages": {
+        "home": "Inicio",
+        "about": "Quiénes somos",
+        "services": "Servicios u oferta",
+        "portfolio": "Portafolio o galería",
+        "blog": "Blog o noticias",
+        "shop": "Tienda",
+        "booking": "Reservas",
+        "events": "Eventos",
+        "members": "Área de socios",
+        "faq": "Preguntas frecuentes",
+        "legal": "Aviso legal y privacidad",
+        "contact": "Contacto"
+      },
+      "features": {
+        "form": "Un formulario de contacto",
+        "booking": "Reserva en línea",
+        "payment": "Pago en línea",
+        "members": "Un área de socios",
+        "newsletter": "Un boletín",
+        "multilingual": "Varios idiomas",
+        "search": "Un buscador",
+        "map": "Un mapa",
+        "reviews": "Opiniones de clientes",
+        "social": "Redes sociales"
+      },
+      "bookingSystems": {
+        "external": "Una herramienta de terceros (Calendly, Planity…)",
+        "builtin": "Integrada en el sitio",
+        "advice": "No lo sé, necesito asesoramiento"
+      },
+      "paymentTypes": {
+        "online": "Pago en línea",
+        "onsite": "Pago en el lugar",
+        "none": "Sin pago"
+      },
+      "memberAccess": {
+        "downloads": "Descargas o documentos",
+        "training": "Formación en línea",
+        "community": "Una comunidad privada",
+        "admin": "Un área de administración privada",
+        "advice": "Aún no lo sé"
+      },
+      "newsletterTools": {
+        "external": "Un servicio de boletines (Brevo, Mailchimp…)",
+        "builtin": "Integrado en el sitio",
+        "advice": "No lo sé, necesito asesoramiento"
+      },
+      "siteLanguages": {
+        "fr": "Francés",
+        "en": "Inglés",
+        "es": "Español",
+        "de": "Alemán",
+        "it": "Italiano",
+        "pt": "Portugués"
+      },
+      "reviewsTools": {
+        "google": "Opiniones de Google",
+        "builtin": "Testimonios que yo aporto",
+        "both": "Ambos",
+        "advice": "No lo sé, necesito asesoramiento"
+      },
+      "socialNetworks": {
+        "facebook": "Facebook",
+        "instagram": "Instagram",
+        "linkedin": "LinkedIn",
+        "youtube": "YouTube",
+        "tiktok": "TikTok",
+        "x": "X (Twitter)",
+        "pinterest": "Pinterest"
+      },
+      "productCounts": {
+        "1-10": "De 1 a 10 productos",
+        "11-50": "De 11 a 50 productos",
+        "51-200": "De 51 a 200 productos",
+        "200+": "Más de 200 productos",
+        "unknown": "Aún no lo sé"
+      },
+      "paymentMethods": {
+        "card": "Tarjeta bancaria",
+        "paypal": "PayPal",
+        "transfer": "Transferencia bancaria",
+        "onsite": "Pago en el lugar o contra reembolso",
+        "unknown": "No lo sé, necesito asesoramiento"
+      },
+      "shippingMethods": {
+        "pickup": "Recogida en el lugar",
+        "parcel": "Envío por paquete",
+        "carrier": "Transportista",
+        "none": "Sin envío (productos digitales)",
+        "unknown": "No lo sé"
+      },
+      "stockManaged": {
+        "yes": "Sí, se controla el stock",
+        "no": "No, siempre disponible",
+        "unknown": "No lo sé"
+      },
+      "styles": {
+        "sober": "Sobrio y clásico",
+        "modern": "Moderno y colorido",
+        "warm": "Cálido y acogedor",
+        "minimal": "Minimalista y despejado",
+        "photo": "Basado en fotografía",
+        "advice": "No lo sé, necesito asesoramiento"
+      },
+      "contentProviders": {
+        "me": "Los aporto yo",
+        "provider": "Los redacta el proveedor",
+        "together": "Juntos, con mis materiales",
+        "unknown": "Aún no lo sé"
+      },
+      "photoQuality": {
+        "professional": "Fotos profesionales, listas para usar",
+        "amateur": "Fotos hechas por mí, por mejorar",
+        "none": "Ninguna foto por ahora",
+        "unknown": "No lo sé"
+      },
+      "domainStatus": {
+        "yes": "Sí, lo tengo",
+        "wanted": "No, quiero obtener uno",
+        "unknown": "No lo sé"
+      },
+      "hostings": {
+        "provider": "El alojamiento de mi proveedor",
+        "cloudflare": "Cloudflare",
+        "ovh": "OVHcloud",
+        "other": "Otro alojamiento",
+        "advice": "No lo sé, necesito asesoramiento"
+      },
+      "emailHostings": {
+        "keep": "Mantener mis buzones actuales",
+        "provider": "Buzones del proveedor (@midominio)",
+        "es": "Un servicio de correo externo",
+        "advice": "No lo sé, necesito asesoramiento"
+      },
+      "updaters": {
+        "me": "Yo mismo",
+        "provider": "Mi proveedor, a petición",
+        "employee": "Alguien de mi equipo",
+        "unknown": "Aún no lo sé"
+      },
+      "maintenanceLevels": {
+        "none": "Ninguna",
+        "security": "Seguridad y copias de seguridad",
+        "full": "Mantenimiento completo (actualizaciones, correcciones, pequeños cambios)",
+        "advice": "No lo sé, necesito asesoramiento"
+      },
+      "seoLevels": {
+        "necessary": "Que se encuentre el sitio, nada más",
+        "local": "Búsqueda local (clientes cercanos)",
+        "ambitious": "Estrategia de posicionamiento ambiciosa (contenidos, palabras clave)",
+        "unknown": "No lo sé"
+      },
+      "accessibilityLevels": {
+        "standard": "Buenas prácticas por defecto (WCAG AA)",
+        "strong": "Exigencia fuerte (servicio público, asociación)",
+        "unknown": "No lo sé"
+      },
+      "tools": {
+        "analytics": "Estadísticas de audiencia (respetuosas con la privacidad)",
+        "search-console": "Consola de búsqueda",
+        "booking": "Una herramienta de reservas",
+        "newsletter": "Un servicio de boletines",
+        "payment": "Un servicio de pago",
+        "crm": "Una base de clientes (CRM)",
+        "accounting": "Un programa de contabilidad",
+        "unknown": "Ninguna, no lo sé"
+      },
+      "monthlyBudgets": {
+        "0-10": "Menos de 10 € / mes",
+        "10-30": "De 10 a 30 € / mes",
+        "30-75": "De 30 a 75 € / mes",
+        "75-150": "De 75 a 150 € / mes",
+        "150+": "Más de 150 € / mes",
+        "unknown": "No lo sé"
+      },
+      "flexibility": {
+        "fixed": "Fijo, ni un euro más",
+        "little": "Algo flexible",
+        "flexible": "Flexible si vale la pena",
+        "unknown": "No lo sé"
+      },
+      "urgency": {
+        "asap": "Cuanto antes",
+        "3months": "En 3 meses",
+        "6months": "En 6 meses",
+        "later": "Sin fecha concreta",
+        "unknown": "No lo sé"
       }
     }
   },
@@ -80,6 +295,8 @@
   },
   "presets": {
     "range": "Rango estimado: de {min} a {max}",
+    "room": "Para un {name}: unos {min} a {max}, todo incluido como orden de magnitud.",
+    "chooseFirst": "Elige un tipo de sitio arriba para ver la estimación correspondiente.",
     "provisionalBadge": "Estimación provisional",
     "updatedOn": "Rangos actualizados el {date}",
     "warning": "Órdenes de magnitud para el mercado francés, IVA incluido o no especificado. El presupuesto de tu proveedor siempre prevalece.",
@@ -116,42 +333,172 @@
     "contact": {
       "title": "A · Contacto",
       "intro": "Para que el proveedor sepa quién le escribe y cómo contactarte.",
-      "temporaryNotice": "Sección de prueba temporal: las preguntas reales de contacto llegan en el paso 4. Ejercita los tipos de campo y las reglas de validación.",
-      "temporaryName": "Nombre (campo de prueba)",
-      "temporaryEmail": "Correo electrónico (campo de prueba)",
-      "temporaryPhone": "Teléfono (campo de prueba)",
-      "temporaryPreferred": "Medio de contacto preferido (campo de prueba)"
+      "notice": "Solo el nombre y una forma de contactarte son obligatorios. Nada se envía a un servidor: estos datos se quedan en este navegador durante 30 días, para que tu próxima visita salte este paso.",
+      "fullName": "Tu nombre",
+      "structure": "Tu organización (opcional)",
+      "email": "Dirección de correo electrónico",
+      "phone": "Número de teléfono",
+      "preferredContact": "Medio de contacto preferido",
+      "availability": "¿Cuándo se te puede contactar?",
+      "availabilityHelp": "Por ejemplo: por la mañana entre semana, o los martes y jueves después de las 18 h. El proveedor sabrá cuándo llamarte."
     },
     "project": {
       "title": "B · Tu proyecto",
-      "intro": "Qué haces, qué quieres conseguir y a quién se dirige el sitio."
+      "intro": "Qué haces, qué quieres conseguir y a quién se dirige el sitio.",
+      "sections": {
+        "context": "Tu actividad",
+        "existing": "Sitio actual y competidores"
+      },
+      "activity": "Tu actividad, en una frase",
+      "activityHelp": "Por ejemplo: «Panadería de barrio en Annecy» o «Asesor fiscal autónomo para pequeñas empresas». El proveedor debe entender tu negocio en una línea.",
+      "description": "¿En qué consiste tu proyecto?",
+      "descriptionHelp": "La historia del proyecto, lo que falta hoy, lo que esperas del sitio. Dos o tres frases bastan; este texto será el punto de partida del pliego.",
+      "goals": "¿Qué debe permitir el sitio?",
+      "goalsHelp": "Puedes marcar varias. Estos objetivos se convierten en la sección «Objetivos» del pliego, para que el proveedor sepa en qué trabajar.",
+      "audience": "¿A quién se dirige el sitio?",
+      "audienceHelp": "Edad, lugar, hábitos, expectativas. Un sitio para clientes del barrio y un sitio para profesionales de otro lugar no se construyen igual.",
+      "isRedesign": "¿Es un sitio nuevo o una renovación?",
+      "currentUrl": "Dirección del sitio actual",
+      "currentUrlHelp": "La dirección completa, empezando por https://. Si ya no la tienes, déjala vacía.",
+      "currentProblems": "¿Qué va mal en el sitio actual?",
+      "currentProblemsHelp": "Demasiado lento, ilegible en el móvil, desactualizado, imposible de actualizar, sin contactos… Enumerar los problemas evita reproducirlos.",
+      "competitors": "¿Qué competidores tienes en mente?",
+      "competitorsHelp": "Distinto de los sitios de inspiración de más adelante: aquí se trata de saber con quién te comparas y qué hacen mejor o peor. Dos o tres nombres bastan."
     },
     "preset": {
       "title": "C · Tipo de sitio",
       "intro": "Elige un punto de partida: solo rellena las preguntas que aún no has respondido.",
+      "choice": "¿Qué tipo se acerca más a tu proyecto?",
+      "help": "Elegir un tipo prerellena las páginas que suelen ir con él. Nada está bloqueado: puedes cambiar cada respuesta en los pasos siguientes.",
       "custom": "Empezar desde cero",
-      "customSummary": "Sin punto de partida: respondes tú mismo a cada pregunta."
+      "customSummary": "Sin punto de partida: respondes tú mismo a cada pregunta.",
+      "budgetReference": "El rango que aparece junto a cada tipo es un orden de magnitud para el mercado francés. Es una estimación provisional, que debe confirmarse con un presupuesto."
     },
     "pages": {
       "title": "D · Páginas y funcionalidades",
-      "intro": "Qué debe hacer el sitio. Añade tus propias páginas si falta alguna en la lista."
+      "intro": "Qué debe hacer el sitio. Añade tus propias páginas si falta alguna en la lista.",
+      "sections": {
+        "structure": "Páginas",
+        "features": "Funcionalidades",
+        "shop": "Tienda en línea"
+      },
+      "pages": "¿Qué páginas necesitas?",
+      "pagesHelp": "Marca lo que necesitas. Un sitio con menos páginas es más barato y más claro; siempre se puede añadir una después.",
+      "otherPage": "¿Falta una página en la lista?",
+      "otherPageHelp": "Nómbrala aquí, una página por línea si hace falta. El proveedor la colocará en la estructura.",
+      "features": "¿Qué funcionalidades necesitas?",
+      "featuresHelp": "Aparecen preguntas complementarias debajo para cada funcionalidad marcada. Una funcionalidad no marcada no forma parte del pliego.",
+      "contactForm": "¿El formulario de contacto necesita algo especial?",
+      "formFields": "¿Qué campos debe tener el formulario?",
+      "formFieldsHelp": "Nombre, correo, mensaje, teléfono, fecha deseada… Cuanto más simple es el formulario, más mensajes recibes.",
+      "bookingSystem": "¿Cómo debe funcionar la reserva?",
+      "bookingSystemHelp": "Una herramienta de terceros (Calendly, Planity, tu programa de reservas) suele ser más rápida y barata que un calendario hecho a medida.",
+      "bookingPayment": "¿La reserva debe ser de pago?",
+      "members": "¿Qué debe contener el área de socios?",
+      "membersHelp": "Un área de socios implica una cuenta, una contraseña y una política de datos personales. Describe lo que los socios deben poder hacer.",
+      "newsletterTool": "¿Cómo debe funcionar el boletín?",
+      "newsletterToolHelp": "Un servicio dedicado (Brevo, Mailchimp, MailerLite) gestiona el consentimiento, el envío y la baja, que la ley exige.",
+      "languages": "¿En qué idiomas debe estar disponible el sitio?",
+      "languagesHelp": "Cada idioma adicional es contenido que hay que escribir y mantener. La mayoría de los sitios pequeños solo necesitan francés.",
+      "reviewsTool": "¿Cómo deben aparecer las opiniones de los clientes?",
+      "reviewsToolHelp": "Las opiniones de Google se actualizan solas pero dependen de tu ficha de Google. Los testimonios escritos están totalmente bajo tu control.",
+      "mapPlace": "¿Dónde está tu actividad?",
+      "mapPlaceHelp": "La dirección o la ciudad, mostrada en un mapa. Un servicio de mapas de terceros implica una petición a un tercero: el proveedor te explicará el compromiso.",
+      "socialNetworks": "¿Qué redes sociales hay que enlazar?",
+      "socialNetworksHelp": "Solo los perfiles que realmente usas: un perfil vacío o abandonado hace más mal que bien.",
+      "shopNotice": "Esta parte solo aparece porque has marcado «pago en línea»: describe la tienda que necesitas.",
+      "productCount": "¿Cuántos productos tendrá la tienda?",
+      "productCountHelp": "El número de productos cambia el trabajo: un catálogo pequeño puede hacerse a mano, uno grande requiere importaciones y categorías.",
+      "paymentMethods": "¿Cómo deben pagar los clientes?",
+      "paymentMethodsHelp": "El pago con tarjeta exige un proveedor de pagos (Stripe, PayPal…) y un contrato con él. La transferencia y el pago en el lugar requieren menos preparación.",
+      "shipping": "¿Cómo se entregan los productos?",
+      "shippingHelp": "Las reglas de envío (tarifas, zonas, plazos) forman parte del presupuesto: modifican el proceso de compra y a veces la administración.",
+      "stock": "¿La tienda debe gestionar stock?",
+      "stockHelp": "El control de stock evita vender un artículo agotado. Hace la administración más compleja y, por tanto, el proyecto más grande.",
+      "shopNotes": "¿Algo más sobre la tienda?"
     },
     "design": {
       "title": "E · Diseño y contenido",
-      "intro": "El aspecto del sitio y quién aporta los textos y las fotos."
+      "intro": "El aspecto del sitio y quién aporta los textos y las fotos.",
+      "sections": {
+        "branding": "Identidad existente",
+        "style": "Estilo",
+        "content": "Textos y fotos"
+      },
+      "hasLogo": "¿Ya tienes un logotipo?",
+      "hasLogoHelp": "Un logotipo vectorial (SVG, AI, PDF) es lo ideal. Un JPEG encontrado en un correo a menudo se puede reutilizar, pero el proveedor quizá tenga que redibujarlo.",
+      "hasBranding": "¿Tienes una guía de estilo (colores, tipografías)?",
+      "hasBrandingHelp": "Un documento que describe los colores y las tipografías a usar. Si no lo tienes, una guía breve puede formar parte del proyecto.",
+      "colors": "¿Qué colores quieres, o quieres evitar?",
+      "colorsHelp": "Por ejemplo: «verde y beige, sin rojo». Una referencia precisa (una paleta, un color de marca) ayuda más que una impresión general.",
+      "style": "¿Qué estilo prefieres?",
+      "styleHelp": "Sobrio, moderno, cálido, minimalista, basado en fotografía: es una dirección, no una garantía. El proveedor te mostrará una propuesta antes de construir.",
+      "inspirations": "Hasta tres sitios que te gusten",
+      "inspirationsHelp": "Direcciones completas (https://). Añade una nota breve sobre lo que te gusta: la maquetación, los colores, el tono. Son referencias, nunca para copiar directamente.",
+      "inspirationUrl": "Dirección del sitio",
+      "inspirationWhat": "¿Qué te gusta de él?",
+      "textsBy": "¿Quién redacta los textos?",
+      "textsByHelp": "Los textos redactados por el proveedor forman parte del presupuesto; tus propios textos suelen ser mejores para tu negocio, aunque necesiten revisión.",
+      "photosBy": "¿Quién aporta las fotos?",
+      "photosByHelp": "Las fotos de banco son gratuitas pero genéricas. Tus propias fotos, o las de un fotógrafo, dan un rostro real al sitio.",
+      "hasPhotos": "¿Tienes fotos listas para usar?",
+      "hasPhotosHelp": "Las fotos grandes y nítidas (al menos 1500 px de ancho) marcan la diferencia. Las fotos de móvil sirven si son nítidas y están bien iluminadas."
     },
     "technical": {
       "title": "F · Decisiones técnicas",
-      "intro": "Nombre de dominio, alojamiento, mantenimiento, posicionamiento. Hay ayuda disponible en cada punto."
+      "intro": "Nombre de dominio, alojamiento, mantenimiento, posicionamiento. Hay ayuda disponible en cada punto.",
+      "securityNotice": "Nunca des una contraseña, un identificador ni una clave API en este cuestionario, y no los envíes por correo. El proveedor te indicará cómo transferir un acceso de forma segura cuando llegue el momento.",
+      "noSecretsNotice": "Indica solo las herramientas que necesitas. No pegues aquí identificadores, claves API ni datos bancarios.",
+      "sections": {
+        "domain": "Nombre de dominio y alojamiento",
+        "maintenance": "Actualizaciones, mantenimiento y posicionamiento",
+        "tools": "Herramientas a conectar"
+      },
+      "hasDomain": "¿Ya tienes un nombre de dominio?",
+      "hasDomainHelp": "Un nombre de dominio es tu dirección (por ejemplo misitio.es). Se alquila por años y te pertenece, nunca al proveedor.",
+      "domainName": "¿Qué nombre de dominio?",
+      "domainNameHelp": "Solo el nombre, sin https://. Si aún no tienes uno, escribe el que te gustaría; el proveedor comprobará su disponibilidad.",
+      "hosting": "¿Dónde debe alojarse el sitio?",
+      "hostingHelp": "El alojamiento es un coste anual. Un alojamiento del proveedor o de un gran proveedor es más fácil de mantener; un alojamiento estático es barato y rápido, pero no todos los sitios encajan.",
+      "emailHosting": "¿Y tus direcciones de correo?",
+      "emailHostingHelp": "El correo es independiente del sitio. Mantener tus buzones actuales suele ser lo más sencillo; cambiar de proveedor implica migrar todos los buzones.",
+      "updatesBy": "¿Quién actualizará el sitio?",
+      "updatesByHelp": "Actualizar es cambiar un texto, añadir una noticia, publicar un producto. Un sitio que no puedes modificar tú mismo acaba siendo caro.",
+      "maintenance": "¿Qué mantenimiento esperas?",
+      "maintenanceHelp": "Las actualizaciones de seguridad y las copias de seguridad son el mínimo. Pregunta qué pasa si el sitio cae o sufre un ataque.",
+      "seoNeeded": "¿Qué esperas del posicionamiento en buscadores?",
+      "seoNeededHelp": "Aparecer en los resultados depende del contenido, de la calidad técnica y del tiempo. Sé realista: la búsqueda local es alcanzable, ser primero en un tema amplio es un trabajo largo.",
+      "accessibility": "¿Y la accesibilidad?",
+      "accessibilityHelp": "Un sitio accesible funciona para todos, incluidos quienes usan el teclado o amplían la pantalla. También es una obligación legal para algunas organizaciones.",
+      "tools": "¿Qué herramientas hay que conectar?",
+      "toolsHelp": "Estadísticas de audiencia, herramienta de reservas, servicio de boletines… Cada herramienta es una cuenta tuya, normalmente de pago mensual.",
+      "toolsDetails": "Detalles de las herramientas a conectar",
+      "toolsDetailsHelp": "Nombres, cuentas actuales, qué debe permitir la conexión. Nunca escribas aquí una contraseña ni una clave API."
     },
     "budget": {
       "title": "G · Presupuesto y plazos",
-      "intro": "Un orden de magnitud y una fecha deseada ayudan a obtener presupuestos ajustados."
+      "intro": "Un orden de magnitud y una fecha deseada ayudan a obtener presupuestos ajustados.",
+      "sections": {
+        "money": "Presupuesto",
+        "timing": "Plazos"
+      },
+      "amount": "¿Qué presupuesto puedes dedicar a la creación del sitio?",
+      "amountHelp": "Mueve el cursor o escribe un importe. Si no lo sabes, marca «Sin presupuesto máximo» y el proveedor propondrá opciones. Los importes son órdenes de magnitud, IVA no especificado.",
+      "unit": "€",
+      "monthly": "¿Qué presupuesto mensual puedes dedicar al alojamiento y al mantenimiento?",
+      "monthlyHelp": "El alojamiento y el mantenimiento se pagan cada mes o cada año. Un sitio sin mantenimiento envejece mal.",
+      "flexibility": "¿Es flexible este presupuesto?",
+      "flexibilityHelp": "Ser honesto ayuda: un proveedor puede proponer fases (una primera versión ahora, mejoras después) cuando el presupuesto es ajustado.",
+      "targetDate": "¿Para cuándo te gustaría que el sitio estuviera en línea?",
+      "targetDateHelp": "Un mes, una temporada, un evento. Una fecha precisa ayuda a planificar, y un proveedor puede decirte enseguida si es realista.",
+      "urgency": "¿Qué urgencia hay?",
+      "urgencyHelp": "La urgencia suele significar pagar más por el mismo trabajo. Un calendario realista suele obtener un mejor presupuesto."
     },
     "remarks": {
       "title": "H · Algo más",
       "intro": "Un espacio libre: limitaciones, ideas, preguntas para tu proveedor.",
-      "temporaryText": "¿Algo más? (campo de prueba)"
+      "text": "¿Algo más que el proveedor deba saber?",
+      "textHelp": "Limitaciones (un logotipo impuesto por un grupo, una fecha límite ligada a un evento), ideas, preguntas. Todo irá a la última sección del pliego."
     }
   },
   "summary": {

@@ -242,11 +242,45 @@ async function main() {
   }
 
   const fields = mainWindow.document.querySelectorAll("#step-content .field");
-  if (fields.length < 4) {
-    fail(`expected at least 4 rendered fields, found ${fields.length}`);
+  if (fields.length < 5) {
+    fail(`expected at least 5 rendered fields on step A, found ${fields.length}`);
   } else {
-    ok(`${fields.length} fields rendered from data/questionnaire.json`);
+    ok(`${fields.length} fields rendered on step A`);
   }
+
+  if (!mainWindow.document.querySelector("#step-content .notice")) {
+    fail("the contact notice is missing");
+  } else {
+    ok("the contact step carries its information block");
+  }
+
+  // Every step must render its title and its fields from the data file.
+  const expectedTitles = [
+    "A · Contact",
+    "B · Your project",
+    "C · Type of site",
+    "D · Pages and features",
+    "E · Design and content",
+    "F · Technical choices",
+    "G · Budget and schedule",
+    "H · Anything else"
+  ];
+  let allSteps = true;
+  for (let index = 0; index < expectedTitles.length; index += 1) {
+    const stepId = ["contact", "project", "preset", "pages", "design", "technical", "budget", "remarks"][index];
+    await goTo(mainWindow, `#/step/${stepId}`);
+    const title = textOf(mainWindow.document.querySelector("#step-content h1"));
+    if (title !== expectedTitles[index]) {
+      fail(`step ${stepId}: heading "${title}" (expected "${expectedTitles[index]}")`);
+      allSteps = false;
+    }
+  }
+  if (allSteps) {
+    ok("all 8 steps render their heading from data/questionnaire.json");
+  }
+
+  // Back to the first step for the rest of the test.
+  await goTo(mainWindow, "#/step/contact");
 
   /* ---------- 3. Validation ---------- */
   const form = mainWindow.document.getElementById("questionnaire-form");
@@ -300,6 +334,78 @@ async function main() {
     fail(`the current step was not written to sessionStorage: ${JSON.stringify(session?.currentStepId)}`);
   } else {
     ok("the other answers and the current step go to sessionStorage");
+  }
+
+  /* ---------- 4b. Preset and conditional display ---------- */
+  await goTo(mainWindow, "#/step/preset");
+  const showcaseCard = mainWindow.document.querySelector('[data-path="preset.choice.preset"] .preset input[value="showcase"]');
+  if (!showcaseCard) {
+    fail("the preset cards are not rendered");
+  } else {
+    showcaseCard.checked = true;
+    showcaseCard.dispatchEvent(new mainWindow.Event("change", { bubbles: true }));
+    await wait(mainWindow, 150);
+    ok("a preset card can be chosen");
+  }
+
+  await goTo(mainWindow, "#/step/pages");
+  const pageBoxes = ["home", "about", "services", "contact"].map((value) =>
+    mainWindow.document.querySelector(`[data-path="pages.structure.pages"] input[value="${value}"]`)
+  );
+  if (pageBoxes.some((box) => !box)) {
+    fail(`page checkboxes not found: ${pageBoxes.map((box) => Boolean(box)).join(", ")}`);
+  }
+  const presetFilled = ["home", "about", "services", "contact"].every(
+    (value) => mainWindow.document.querySelector(`[data-path="pages.structure.pages"] input[value="${value}"]`)?.checked
+  );
+  if (!presetFilled) {
+    fail("the preset did not fill the pages of step D");
+  } else {
+    ok("the preset fills step D without touching the answers");
+  }
+
+  const shopSelector = '[data-path="pages.shop.productCount"]';
+  const shopField = () => mainWindow.document.querySelector(shopSelector);
+  const shopHidden = () => {
+    const element = shopField();
+    return !element || element.hidden || element.closest(".section-wrapper")?.hidden === true;
+  };
+
+  if (!shopHidden()) {
+    fail("the shop questions are visible although online payment is not ticked");
+  } else {
+    ok("the shop questions stay hidden until online payment is ticked");
+  }
+
+  const paymentBox = mainWindow.document.querySelector('[data-path="pages.features.features"] input[value="payment"]');
+  if (!paymentBox) {
+    fail("the online payment checkbox was not found on step D");
+  } else {
+    paymentBox.checked = true;
+    paymentBox.dispatchEvent(new mainWindow.Event("change", { bubbles: true }));
+    await wait(mainWindow, 150);
+    if (shopHidden()) {
+      fail("the shop questions did not appear after ticking online payment");
+    } else {
+      ok("ticking online payment reveals the shop questions");
+    }
+
+    paymentBox.checked = false;
+    paymentBox.dispatchEvent(new mainWindow.Event("change", { bubbles: true }));
+    await wait(mainWindow, 150);
+    if (!shopHidden()) {
+      fail("the shop questions are still visible after unticking online payment");
+    } else {
+      ok("unticking online payment hides the shop questions again");
+    }
+  }
+  // Back to the first step before the language checks.
+  await goTo(mainWindow, "#/step/contact");
+  const storedName = mainWindow.document.querySelector('[data-path="contact.identity.fullName"] input')?.value;
+  if (storedName !== "Corentin VERNET") {
+    fail(`the contact answers were not restored: "${storedName}"`);
+  } else {
+    ok("coming back to step A restores its answers");
   }
 
   /* ---------- 5. Previous ---------- */

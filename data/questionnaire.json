@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "steps": [
     {
       "id": "contact",
@@ -12,23 +12,31 @@
           "requireOneOf": ["email", "phone"],
           "fields": [
             {
-              "id": "noticeTemporary",
+              "id": "notice",
               "type": "notice",
-              "textKey": "steps.contact.temporaryNotice"
+              "textKey": "steps.contact.notice"
             },
             {
               "id": "fullName",
               "type": "text",
-              "labelKey": "steps.contact.temporaryName",
+              "labelKey": "steps.contact.fullName",
               "required": true,
               "unknownAllowed": false,
               "maxLength": 80,
               "autocomplete": "name"
             },
             {
+              "id": "structure",
+              "type": "text",
+              "labelKey": "steps.contact.structure",
+              "maxLength": 120,
+              "autocomplete": "organization",
+              "unknownAllowed": false
+            },
+            {
               "id": "email",
               "type": "email",
-              "labelKey": "steps.contact.temporaryEmail",
+              "labelKey": "steps.contact.email",
               "maxLength": 120,
               "autocomplete": "email",
               "unknownAllowed": false
@@ -36,7 +44,7 @@
             {
               "id": "phone",
               "type": "tel",
-              "labelKey": "steps.contact.temporaryPhone",
+              "labelKey": "steps.contact.phone",
               "maxLength": 30,
               "autocomplete": "tel",
               "unknownAllowed": false
@@ -44,8 +52,16 @@
             {
               "id": "preferredContact",
               "type": "radio",
-              "labelKey": "steps.contact.temporaryPreferred",
+              "labelKey": "steps.contact.preferredContact",
               "optionsKey": "questionnaire.options.contactMethods",
+              "unknownAllowed": false
+            },
+            {
+              "id": "availability",
+              "type": "text",
+              "labelKey": "steps.contact.availability",
+              "helpKey": "steps.contact.availabilityHelp",
+              "maxLength": 120,
               "unknownAllowed": false
             }
           ],
@@ -65,37 +81,564 @@
       "id": "project",
       "titleKey": "steps.project.title",
       "introKey": "steps.project.intro",
-      "sections": []
+      "sections": [
+        {
+          "id": "context",
+          "titleKey": "steps.project.sections.context",
+          "fields": [
+            {
+              "id": "activity",
+              "type": "text",
+              "labelKey": "steps.project.activity",
+              "helpKey": "steps.project.activityHelp",
+              "required": true,
+              "unknownAllowed": false,
+              "maxLength": 160
+            },
+            {
+              "id": "description",
+              "type": "textarea",
+              "labelKey": "steps.project.description",
+              "helpKey": "steps.project.descriptionHelp",
+              "maxLength": 1000,
+              "rows": 5,
+              "unknownAllowed": false
+            },
+            {
+              "id": "goals",
+              "type": "checkbox-group",
+              "labelKey": "steps.project.goals",
+              "helpKey": "steps.project.goalsHelp",
+              "optionsKey": "questionnaire.options.goals",
+              "unknownAllowed": true
+            },
+            {
+              "id": "audience",
+              "type": "textarea",
+              "labelKey": "steps.project.audience",
+              "helpKey": "steps.project.audienceHelp",
+              "maxLength": 600,
+              "rows": 4,
+              "unknownAllowed": false
+            }
+          ]
+        },
+        {
+          "id": "existing",
+          "titleKey": "steps.project.sections.existing",
+          "fields": [
+            {
+              "id": "isRedesign",
+              "type": "radio",
+              "labelKey": "steps.project.isRedesign",
+              "optionsKey": "questionnaire.options.yesNo",
+              "required": true,
+              "unknownAllowed": false
+            },
+            {
+              "id": "currentUrl",
+              "type": "url",
+              "labelKey": "steps.project.currentUrl",
+              "helpKey": "steps.project.currentUrlHelp",
+              "maxLength": 300,
+              "showIf": { "any": [{ "field": "isRedesign", "in": ["yes"] }] },
+              "unknownAllowed": false
+            },
+            {
+              "id": "currentProblems",
+              "type": "textarea",
+              "labelKey": "steps.project.currentProblems",
+              "helpKey": "steps.project.currentProblemsHelp",
+              "maxLength": 800,
+              "rows": 4,
+              "showIf": { "any": [{ "field": "isRedesign", "in": ["yes"] }] },
+              "unknownAllowed": false
+            },
+            {
+              "id": "competitors",
+              "type": "textarea",
+              "labelKey": "steps.project.competitors",
+              "helpKey": "steps.project.competitorsHelp",
+              "maxLength": 600,
+              "rows": 4,
+              "unknownAllowed": false
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "preset",
       "titleKey": "steps.preset.title",
       "introKey": "steps.preset.intro",
-      "sections": []
+      "sections": [
+        {
+          "id": "choice",
+          "fields": [
+            {
+              "id": "preset",
+              "type": "preset",
+              "labelKey": "steps.preset.choice",
+              "helpKey": "steps.preset.help",
+              "required": true,
+              "applyToStep": "pages",
+              "allowCustom": true,
+              "unknownAllowed": false
+            }
+          ]
+        },
+        {
+          "id": "estimate",
+          "fields": [
+            {
+              "id": "budgetReference",
+              "type": "notice",
+              "textKey": "steps.preset.budgetReference"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "pages",
       "titleKey": "steps.pages.title",
       "introKey": "steps.pages.intro",
-      "sections": []
+      "sections": [
+        {
+          "id": "structure",
+          "titleKey": "steps.pages.sections.structure",
+          "fields": [
+            {
+              "id": "pages",
+              "type": "checkbox-group",
+              "labelKey": "steps.pages.pages",
+              "helpKey": "steps.pages.pagesHelp",
+              "optionsKey": "questionnaire.options.pages",
+              "unknownAllowed": false
+            },
+            {
+              "id": "otherPage",
+              "type": "text",
+              "labelKey": "steps.pages.otherPage",
+              "helpKey": "steps.pages.otherPageHelp",
+              "maxLength": 160,
+              "unknownAllowed": false
+            }
+          ]
+        },
+        {
+          "id": "features",
+          "titleKey": "steps.pages.sections.features",
+          "fields": [
+            {
+              "id": "features",
+              "type": "checkbox-group",
+              "labelKey": "steps.pages.features",
+              "helpKey": "steps.pages.featuresHelp",
+              "optionsKey": "questionnaire.options.features",
+              "unknownAllowed": false
+            },
+            {
+              "id": "contactForm",
+              "type": "radio",
+              "labelKey": "steps.pages.contactForm",
+              "optionsKey": "questionnaire.options.yesNoUnknown",
+              "showIf": { "any": [{ "field": "features", "containsAny": ["form"] }] }
+            },
+            {
+              "id": "formFields",
+              "type": "textarea",
+              "labelKey": "steps.pages.formFields",
+              "helpKey": "steps.pages.formFieldsHelp",
+              "maxLength": 400,
+              "rows": 3,
+              "showIf": { "any": [{ "field": "features", "containsAny": ["form"] }] },
+              "unknownAllowed": false
+            },
+            {
+              "id": "bookingSystem",
+              "type": "radio",
+              "labelKey": "steps.pages.bookingSystem",
+              "helpKey": "steps.pages.bookingSystemHelp",
+              "optionsKey": "questionnaire.options.bookingSystems",
+              "showIf": { "any": [{ "field": "features", "containsAny": ["booking"] }] }
+            },
+            {
+              "id": "bookingPayment",
+              "type": "radio",
+              "labelKey": "steps.pages.bookingPayment",
+              "optionsKey": "questionnaire.options.paymentTypes",
+              "showIf": { "any": [{ "field": "features", "containsAny": ["booking"] }] }
+            },
+            {
+              "id": "members",
+              "type": "radio",
+              "labelKey": "steps.pages.members",
+              "helpKey": "steps.pages.membersHelp",
+              "optionsKey": "questionnaire.options.memberAccess",
+              "showIf": { "any": [{ "field": "features", "containsAny": ["members"] }] }
+            },
+            {
+              "id": "newsletterTool",
+              "type": "radio",
+              "labelKey": "steps.pages.newsletterTool",
+              "helpKey": "steps.pages.newsletterToolHelp",
+              "optionsKey": "questionnaire.options.newsletterTools",
+              "showIf": { "any": [{ "field": "features", "containsAny": ["newsletter"] }] }
+            },
+            {
+              "id": "languages",
+              "type": "checkbox-group",
+              "labelKey": "steps.pages.languages",
+              "helpKey": "steps.pages.languagesHelp",
+              "optionsKey": "questionnaire.options.siteLanguages",
+              "showIf": { "any": [{ "field": "features", "containsAny": ["multilingual"] }] }
+            },
+            {
+              "id": "reviewsTool",
+              "type": "radio",
+              "labelKey": "steps.pages.reviewsTool",
+              "helpKey": "steps.pages.reviewsToolHelp",
+              "optionsKey": "questionnaire.options.reviewsTools",
+              "showIf": { "any": [{ "field": "features", "containsAny": ["reviews"] }] }
+            },
+            {
+              "id": "mapPlace",
+              "type": "text",
+              "labelKey": "steps.pages.mapPlace",
+              "helpKey": "steps.pages.mapPlaceHelp",
+              "maxLength": 160,
+              "showIf": { "any": [{ "field": "features", "containsAny": ["map"] }] },
+              "unknownAllowed": false
+            },
+            {
+              "id": "socialNetworks",
+              "type": "checkbox-group",
+              "labelKey": "steps.pages.socialNetworks",
+              "helpKey": "steps.pages.socialNetworksHelp",
+              "optionsKey": "questionnaire.options.socialNetworks",
+              "showIf": { "any": [{ "field": "features", "containsAny": ["social"] }] }
+            }
+          ]
+        },
+        {
+          "id": "shop",
+          "titleKey": "steps.pages.sections.shop",
+          "noticeKey": "steps.pages.shopNotice",
+          "fields": [
+            {
+              "id": "productCount",
+              "type": "radio",
+              "labelKey": "steps.pages.productCount",
+              "helpKey": "steps.pages.productCountHelp",
+              "optionsKey": "questionnaire.options.productCounts",
+              "required": true
+            },
+            {
+              "id": "paymentMethods",
+              "type": "checkbox-group",
+              "labelKey": "steps.pages.paymentMethods",
+              "helpKey": "steps.pages.paymentMethodsHelp",
+              "optionsKey": "questionnaire.options.paymentMethods",
+              "required": true
+            },
+            {
+              "id": "shipping",
+              "type": "checkbox-group",
+              "labelKey": "steps.pages.shipping",
+              "helpKey": "steps.pages.shippingHelp",
+              "optionsKey": "questionnaire.options.shippingMethods"
+            },
+            {
+              "id": "stock",
+              "type": "radio",
+              "labelKey": "steps.pages.stock",
+              "helpKey": "steps.pages.stockHelp",
+              "optionsKey": "questionnaire.options.stockManaged"
+            },
+            {
+              "id": "shopNotes",
+              "type": "textarea",
+              "labelKey": "steps.pages.shopNotes",
+              "maxLength": 500,
+              "rows": 3,
+              "unknownAllowed": false
+            }
+          ],
+          "showIf": { "field": "pages.features.features", "includes": ["payment"] }
+        }
+      ]
     },
     {
       "id": "design",
       "titleKey": "steps.design.title",
       "introKey": "steps.design.intro",
-      "sections": []
+      "sections": [
+        {
+          "id": "branding",
+          "titleKey": "steps.design.sections.branding",
+          "fields": [
+            {
+              "id": "hasLogo",
+              "type": "radio",
+              "labelKey": "steps.design.hasLogo",
+              "helpKey": "steps.design.hasLogoHelp",
+              "optionsKey": "questionnaire.options.yesNoCreate",
+              "unknownAllowed": false
+            },
+            {
+              "id": "hasBranding",
+              "type": "radio",
+              "labelKey": "steps.design.hasBranding",
+              "helpKey": "steps.design.hasBrandingHelp",
+              "optionsKey": "questionnaire.options.yesNo",
+              "unknownAllowed": false
+            },
+            {
+              "id": "colors",
+              "type": "text",
+              "labelKey": "steps.design.colors",
+              "helpKey": "steps.design.colorsHelp",
+              "maxLength": 200,
+              "unknownAllowed": false
+            }
+          ]
+        },
+        {
+          "id": "style",
+          "titleKey": "steps.design.sections.style",
+          "fields": [
+            {
+              "id": "style",
+              "type": "radio",
+              "labelKey": "steps.design.style",
+              "helpKey": "steps.design.styleHelp",
+              "optionsKey": "questionnaire.options.styles"
+            },
+            {
+              "id": "inspirations",
+              "type": "repeat",
+              "labelKey": "steps.design.inspirations",
+              "helpKey": "steps.design.inspirationsHelp",
+              "min": 0,
+              "max": 3,
+              "unknownAllowed": false,
+              "fields": [
+                {
+                  "id": "url",
+                  "type": "url",
+                  "labelKey": "steps.design.inspirationUrl",
+                  "maxLength": 300,
+                  "required": true
+                },
+                {
+                  "id": "what",
+                  "type": "text",
+                  "labelKey": "steps.design.inspirationWhat",
+                  "maxLength": 200
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "content",
+          "titleKey": "steps.design.sections.content",
+          "fields": [
+            {
+              "id": "textsBy",
+              "type": "radio",
+              "labelKey": "steps.design.textsBy",
+              "helpKey": "steps.design.textsByHelp",
+              "optionsKey": "questionnaire.options.contentProviders",
+              "unknownAllowed": false
+            },
+            {
+              "id": "photosBy",
+              "type": "radio",
+              "labelKey": "steps.design.photosBy",
+              "helpKey": "steps.design.photosByHelp",
+              "optionsKey": "questionnaire.options.contentProviders",
+              "unknownAllowed": false
+            },
+            {
+              "id": "hasPhotos",
+              "type": "radio",
+              "labelKey": "steps.design.hasPhotos",
+              "helpKey": "steps.design.hasPhotosHelp",
+              "optionsKey": "questionnaire.options.photoQuality",
+              "unknownAllowed": false
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "technical",
       "titleKey": "steps.technical.title",
       "introKey": "steps.technical.intro",
-      "sections": []
+      "sections": [
+        {
+          "id": "domain",
+          "titleKey": "steps.technical.sections.domain",
+          "noticeKey": "steps.technical.securityNotice",
+          "fields": [
+            {
+              "id": "hasDomain",
+              "type": "radio",
+              "labelKey": "steps.technical.hasDomain",
+              "helpKey": "steps.technical.hasDomainHelp",
+              "helpLink": {
+                "href": "https://www.afnic.fr/"
+              },
+              "optionsKey": "questionnaire.options.domainStatus",
+              "required": true
+            },
+            {
+              "id": "domainName",
+              "type": "text",
+              "labelKey": "steps.technical.domainName",
+              "helpKey": "steps.technical.domainNameHelp",
+              "maxLength": 120,
+              "showIf": { "any": [{ "field": "hasDomain", "in": ["yes", "wanted"] }] },
+              "unknownAllowed": false
+            },
+            {
+              "id": "hosting",
+              "type": "radio",
+              "labelKey": "steps.technical.hosting",
+              "helpKey": "steps.technical.hostingHelp",
+              "optionsKey": "questionnaire.options.hostings"
+            },
+            {
+              "id": "emailHosting",
+              "type": "radio",
+              "labelKey": "steps.technical.emailHosting",
+              "helpKey": "steps.technical.emailHostingHelp",
+              "optionsKey": "questionnaire.options.emailHostings"
+            }
+          ]
+        },
+        {
+          "id": "maintenance",
+          "titleKey": "steps.technical.sections.maintenance",
+          "fields": [
+            {
+              "id": "updatesBy",
+              "type": "radio",
+              "labelKey": "steps.technical.updatesBy",
+              "helpKey": "steps.technical.updatesByHelp",
+              "optionsKey": "questionnaire.options.updaters"
+            },
+            {
+              "id": "maintenance",
+              "type": "radio",
+              "labelKey": "steps.technical.maintenance",
+              "helpKey": "steps.technical.maintenanceHelp",
+              "optionsKey": "questionnaire.options.maintenanceLevels"
+            },
+            {
+              "id": "seoNeeded",
+              "type": "radio",
+              "labelKey": "steps.technical.seoNeeded",
+              "helpKey": "steps.technical.seoNeededHelp",
+              "helpLink": {
+                "href": "https://www.francenum.gouv.fr/"
+              },
+              "optionsKey": "questionnaire.options.seoLevels"
+            },
+            {
+              "id": "accessibility",
+              "type": "radio",
+              "labelKey": "steps.technical.accessibility",
+              "helpKey": "steps.technical.accessibilityHelp",
+              "optionsKey": "questionnaire.options.accessibilityLevels"
+            }
+          ]
+        },
+        {
+          "id": "tools",
+          "titleKey": "steps.technical.sections.tools",
+          "noticeKey": "steps.technical.noSecretsNotice",
+          "fields": [
+            {
+              "id": "tools",
+              "type": "checkbox-group",
+              "labelKey": "steps.technical.tools",
+              "helpKey": "steps.technical.toolsHelp",
+              "optionsKey": "questionnaire.options.tools",
+              "unknownAllowed": false
+            },
+            {
+              "id": "toolsDetails",
+              "type": "textarea",
+              "labelKey": "steps.technical.toolsDetails",
+              "helpKey": "steps.technical.toolsDetailsHelp",
+              "maxLength": 600,
+              "rows": 3,
+              "unknownAllowed": false
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "budget",
       "titleKey": "steps.budget.title",
       "introKey": "steps.budget.intro",
-      "sections": []
+      "sections": [
+        {
+          "id": "money",
+          "titleKey": "steps.budget.sections.money",
+          "fields": [
+            {
+              "id": "amount",
+              "type": "slider",
+              "labelKey": "steps.budget.amount",
+              "helpKey": "steps.budget.amountHelp",
+              "min": 0,
+              "max": 15000,
+              "step": 250,
+              "allowNoMaximum": true,
+              "unitKey": "steps.budget.unit"
+            },
+            {
+              "id": "monthly",
+              "type": "radio",
+              "labelKey": "steps.budget.monthly",
+              "helpKey": "steps.budget.monthlyHelp",
+              "optionsKey": "questionnaire.options.monthlyBudgets"
+            },
+            {
+              "id": "flexibility",
+              "type": "radio",
+              "labelKey": "steps.budget.flexibility",
+              "helpKey": "steps.budget.flexibilityHelp",
+              "optionsKey": "questionnaire.options.flexibility"
+            }
+          ]
+        },
+        {
+          "id": "timing",
+          "titleKey": "steps.budget.sections.timing",
+          "fields": [
+            {
+              "id": "targetDate",
+              "type": "text",
+              "labelKey": "steps.budget.targetDate",
+              "helpKey": "steps.budget.targetDateHelp",
+              "maxLength": 120,
+              "unknownAllowed": false
+            },
+            {
+              "id": "urgency",
+              "type": "radio",
+              "labelKey": "steps.budget.urgency",
+              "optionsKey": "questionnaire.options.urgency"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "remarks",
@@ -108,9 +651,10 @@
             {
               "id": "text",
               "type": "textarea",
-              "labelKey": "steps.remarks.temporaryText",
-              "maxLength": 1000,
-              "rows": 5,
+              "labelKey": "steps.remarks.text",
+              "helpKey": "steps.remarks.textHelp",
+              "maxLength": 1500,
+              "rows": 7,
               "unknownAllowed": false
             }
           ]

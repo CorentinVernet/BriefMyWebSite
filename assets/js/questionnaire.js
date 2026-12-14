@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Questionnaire engine.
  *
  * Everything is driven by data/questionnaire.json: steps, sections, fields and
@@ -37,6 +37,8 @@ const dom = {};
 let saveTimer = 0;
 /** @type {Array<{ field: object, path: string, section: object, step: object, wrapper: HTMLElement }>} */
 let renderedFields = [];
+/** @type {Array<{ section: object, step: object, wrapper: HTMLElement }>} */
+let renderedSections = [];
 /** Name of the view currently on screen: "landing", "questionnaire" or "summary". */
 let currentView = "landing";
 
@@ -82,43 +84,82 @@ function isVisible(field, step, section) {
     return true;
   }
 
+  if (Array.isArray(condition.all)) {
+    return condition.all.every((clause) => matchesClause(clause, step, section));
+  }
+
   const clauses = Array.isArray(condition.any) ? condition.any : [condition];
-
-  return clauses.some((clause) => {
-    const value = getAnswer(`${step.id}.${section.id}.${clause.field}`).value;
-
-    if ("not" in clause) {
-      return value !== clause.not;
-    }
-    if ("equals" in clause) {
-      return value === clause.equals;
-    }
-    if (Array.isArray(value)) {
-      if (Array.isArray(clause.containsAny)) {
-        return clause.containsAny.some((item) => value.includes(item));
-      }
-      if (Array.isArray(clause.in)) {
-        return value.some((item) => clause.in.includes(item));
-      }
-      return false;
-    }
-    if (Array.isArray(clause.in)) {
-      return clause.in.includes(value);
-    }
-    if (Array.isArray(clause.containsAny)) {
-      return clause.containsAny.includes(value);
-    }
-    return false;
-  });
+  return clauses.some((clause) => matchesClause(clause, step, section));
 }
 
-/** Hides or shows the fields whose condition changed, without re-rendering. */
-function refreshVisibility() {
-  for (const rendered of renderedFields) {
-    if (!rendered.field.showIf) {
-      continue;
+/**
+ * A string condition written on a section ("the visitor ticked the shop
+ * feature") is evaluated against the same field of that section.
+ * @returns {boolean}
+ */
+function sectionVisible(section) {
+  if (!section.showIf) {
+    return true;
+  }
+
+  // A section is shown when `showIf` names a full answer path whose value is
+  // truthy, or when the answer at a full path contains one of `includes`
+  // (a checkbox group). Both are written with the complete path on purpose:
+  // the engine never has to guess where the field lives.
+  if (typeof section.showIf === "string") {
+    return Boolean(getAnswer(section.showIf).value);
+  }
+
+  if (Array.isArray(section.showIf.includes)) {
+    const answer = getAnswer(section.showIf.field).value;
+    if (!Array.isArray(answer)) {
+      return false;
     }
-    const visible = isVisible(rendered.field, rendered.step, rendered.section);
+    return section.showIf.includes.some((value) => answer.includes(value));
+  }
+
+  return true;
+}
+/**
+ * Evaluates one clause. `clause.field` is either a field id of the current
+ * section, or a full answer path ("pages.features.features") when the answer
+ * lives in another step.
+ */
+function matchesClause(clause, step, section) {
+  const path = clause.field.includes(".") ? clause.field : `${step.id}.${section.id}.${clause.field}`;
+  const value = getAnswer(path).value;
+
+  if ("not" in clause) {
+    return value !== clause.not;
+  }
+  if ("equals" in clause) {
+    return value === clause.equals;
+  }
+  if (Array.isArray(value)) {
+    if (Array.isArray(clause.containsAny)) {
+      return clause.containsAny.some((item) => value.includes(item));
+    }
+    if (Array.isArray(clause.in)) {
+      return value.some((item) => clause.in.includes(item));
+    }
+    return false;
+  }
+  if (Array.isArray(clause.in)) {
+    return clause.in.includes(value);
+  }
+  if (Array.isArray(clause.containsAny)) {
+    return clause.containsAny.includes(value);
+  }
+  return false;
+}
+
+/** Hides or shows the sections and fields whose condition changed. */
+function refreshVisibility() {
+  for (const rendered of renderedSections) {
+    rendered.wrapper.hidden = !sectionVisible(rendered.section);
+  }
+  for (const rendered of renderedFields) {
+    const visible = fieldVisible(rendered.field, rendered.step, rendered.section);
     if (rendered.wrapper.hidden === visible) {
       rendered.wrapper.hidden = !visible;
       if (!visible) {
@@ -128,31 +169,89 @@ function refreshVisibility() {
   }
 }
 
+/** The step that owns a rendered section. */
+function sectionStepId(section) {
+  const rendered = renderedSections.find((item) => item.section === section);
+  return rendered?.step?.id ?? "";
+}
+
+/** A field is visible only when its section and its own condition allow it. */
+function fieldVisible(field, step, section) {
+  return sectionVisible(section) && isVisible(field, step, section);
+}
+
+/**
+ * Text of an information block. A block whose `textKey` names a preset range
+ * (`presets.<id>.range`) shows the range of the preset chosen on the spot, so
+ * the visitor reads the estimate without leaving the step.
+ * @param {string} textKey
+ * @returns {string}
+ */
+function noticeText(textKey) {
+  const match = /^presets\.(.+)\.range$/.exec(textKey ?? "");
+  if (match) {
+    const chosen = String(getAnswer("preset.choice.preset").value ?? "");
+    const preset = state.presets.find((item) => item.id === chosen);
+    if (!preset) {
+      return t("presets.chooseFirst");
+    }
+    return t("presets.room", {
+      name: t(preset.nameKey),
+      min: formatCurrency(preset.budgetMin),
+      max: formatCurrency(preset.budgetMax)
+    });
+  }
+  return t(textKey);
+}
+
 /**
  * Copies a preset into the target step, only where the visitor has not answered
  * yet: changing a preset never overwrites a deliberate choice.
  */
-function applyPreset(presetId, targetStepId) {
-  if (!targetStepId) {
-    return;
-  }
+/**
+ * Copies a preset into the target steps, only where the visitor has not
+ * answered yet: changing a preset never overwrites a deliberate choice.
+ * Field ids are matched inside the target steps; a value that names an option
+ * the visitor did not tick is added to a checkbox group, never replaces it.
+ * @param {string} presetId
+ * @param {string[]} targetStepIds
+ */
+function applyPreset(presetId, targetStepIds) {
   const preset = state.presets.find((item) => item.id === presetId);
-  const step = state.steps.find((item) => item.id === targetStepId);
-  if (!preset || !step) {
+  if (!preset || !Array.isArray(targetStepIds)) {
     return;
   }
 
-  for (const section of step.sections ?? []) {
-    for (const field of section.fields ?? []) {
-      const value = preset.values?.[field.id];
-      if (value === undefined) {
-        continue;
-      }
-      const path = `${step.id}.${section.id}.${field.id}`;
-      const existing = getAnswer(path);
-      const untouched = existing.value === undefined || existing.value === "" || existing.unknown === true;
-      if (untouched) {
-        setAnswer(path, { value, unknown: false });
+  for (const targetStepId of targetStepIds) {
+    const step = state.steps.find((item) => item.id === targetStepId);
+    if (!step) {
+      continue;
+    }
+
+    for (const section of step.sections ?? []) {
+      for (const field of section.fields ?? []) {
+        const value = preset.values?.[field.id];
+        if (value === undefined) {
+          continue;
+        }
+        const path = `${step.id}.${section.id}.${field.id}`;
+        const existing = getAnswer(path);
+        const untouched =
+          existing.value === undefined || existing.value === "" || existing.unknown === true ||
+          (Array.isArray(existing.value) && existing.value.length === 0);
+
+        if (!untouched) {
+          continue;
+        }
+
+        if (field.type === "checkbox-group" && Array.isArray(value)) {
+          // Never remove a ticked option: add the preset's options to it.
+          const current = Array.isArray(existing.value) ? existing.value : [];
+          const merged = [...new Set([...current, ...value])];
+          setAnswer(path, { value: merged, unknown: false });
+        } else {
+          setAnswer(path, { value, unknown: false });
+        }
       }
     }
   }
@@ -322,6 +421,7 @@ function renderStep(index, { focus = true, scroll = true } = {}) {
 
   state.currentStepId = step.id;
   renderedFields = [];
+  renderedSections = [];
   dom.content.replaceChildren();
 
   const heading = createElement("h1", {
@@ -348,7 +448,7 @@ function renderStep(index, { focus = true, scroll = true } = {}) {
     }
 
     if (section.noticeKey) {
-      sectionEl.append(createElement("p", { class: "notice", text: t(section.noticeKey) }));
+      sectionEl.append(createElement("p", { class: "notice", text: noticeText(section.noticeKey) }));
     }
 
     for (const field of section.fields ?? []) {
@@ -358,13 +458,17 @@ function renderStep(index, { focus = true, scroll = true } = {}) {
         presets: state.presets,
         presetsUpdatedAt: state.presetsUpdatedAt,
         presetsProvisional: state.presetsProvisional,
-        onPresetChosen: (presetId) => applyPreset(presetId, field.applyToStep)
+        resolveText: noticeText,
+        onPresetChosen: (presetId) => applyPreset(presetId, field.applyToSteps ?? (field.applyToStep ? [field.applyToStep] : []))
       });
       sectionEl.append(wrapper);
       renderedFields.push({ field, path, section, step, wrapper });
     }
 
-    dom.content.append(sectionEl);
+    const sectionWrapper = createElement("div", { class: "section-wrapper" }, [sectionEl]);
+    sectionWrapper.hidden = !sectionVisible(section);
+    renderedSections.push({ section, step, wrapper: sectionWrapper });
+    dom.content.append(sectionWrapper);
   }
 
   refreshVisibility();
@@ -466,7 +570,7 @@ function collectRows() {
     const rows = [];
     for (const section of step.sections ?? []) {
       for (const field of section.fields ?? []) {
-        if (field.type === "notice" || !isVisible(field, step, section)) {
+        if (field.type === "notice" || !fieldVisible(field, step, section)) {
           continue;
         }
         const text = answerText(field, getAnswer(`${step.id}.${section.id}.${field.id}`));

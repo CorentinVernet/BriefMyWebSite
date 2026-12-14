@@ -561,7 +561,8 @@ function presetControl(field, path, api, options) {
 export function renderField(field, path, api, options = {}) {
   // Notice blocks are plain information, not answers.
   if (field.type === "notice") {
-    return createElement("p", { class: "notice", text: t(field.textKey) });
+    const text = typeof options.resolveText === "function" ? options.resolveText(field.textKey) : t(field.textKey);
+    return createElement("p", { class: "notice", text });
   }
 
   const inputId = idFromPath(path);
@@ -607,7 +608,7 @@ export function renderField(field, path, api, options = {}) {
                 href: field.helpLink.href,
                 target: "_blank",
                 rel: "noopener noreferrer",
-                text: t(field.helpLink.labelKey)
+                text: t(field.helpLink.labelKey || "questionnaire.learnMore")
               }),
               createElement("span", { class: "help__external", "aria-hidden": "true", text: " ↗" })
             ])

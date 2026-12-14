@@ -210,8 +210,31 @@ Two extra mechanisms:
   the step named by `applyToStep`, **only where the visitor has not answered
   yet**: a deliberate choice is never overwritten.
 
-The recap and the document actions arrive in step 5; the content of steps A to H
-arrives in step 4.
+## Questionnaire content
+
+The content covers steps A to H of the project brief: contact details, project,
+site type (presets), pages and features, design and content, technical choices,
+budget and schedule, and free remarks. All copy and help texts live in the six
+translation files (412 keys each).
+
+Conditional questions follow the ticked features of step D: the online-shop
+block (product count, payment methods, shipping, stock) only appears when
+"online payment" is ticked; the same mechanism covers booking, members area,
+newsletter, multilingual, map, reviews and social networks. A hidden field is
+never validated and never exported.
+
+## Presets and budget ranges
+
+`data/presets.json` holds seven starting points (one page, showcase, portfolio,
+blog, shop, booking, association) with an indicative range for the creation and
+three monthly ranges for hosting and maintenance. The values come from France Num
+("one-page", "showcase", "shop") or are project estimates (the others), and the
+file carries `"provisional": true` and `"estimated": true`.
+
+While the flag is true, each range shows a **"Provisional estimate"** badge and
+is described as an order of magnitude to confirm with a quote; setting the flag
+to `false` swaps the badge for the "last updated" date. The values only ever
+change in this file, never in the code or the translations.
 
 ## Budget estimates
 
@@ -268,7 +291,7 @@ manually with `npx wrangler deploy`. The step-by-step guide is in
 - [x] Step 1 — Repository and skeleton, security headers
 - [x] Step 2 — Internationalisation (English base + French)
 - [x] Step 3 — Questionnaire engine
-- [ ] Step 4 — Content A to H and presets
+- [x] Step 4 — Content A to H and presets
 - [ ] Step 5 — Brief and exports (PDF, print, email, copy, share, erase)
 - [ ] Step 6 — Privacy and legal pages
 - [ ] Step 7 — Security review
