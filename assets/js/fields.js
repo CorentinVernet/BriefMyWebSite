@@ -598,8 +598,8 @@ export function renderField(field, path, api, options = {}) {
     wrapper.append(
       createElement("details", { class: "help" }, [
         createElement("summary", { class: "help__summary" }, [
-          createElement("span", { class: "help__icon", "aria-hidden": "true", text: "?" }),
-          createElement("span", { text: t("questionnaire.help") })
+          createElement("span", { text: t("questionnaire.help") }),
+          createElement("span", { class: "help__chevron", "aria-hidden": "true", text: "\u25BE" })
         ]),
         createElement("p", { class: "help__text", id: helpId, text: t(field.helpKey) }),
         field.helpLink

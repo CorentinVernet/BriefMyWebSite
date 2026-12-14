@@ -217,10 +217,21 @@ select.field__control {
   min-height: 2.75rem;
   display: flex;
   align-items: center;
+  gap: var(--space-2);
   cursor: pointer;
   font-size: var(--text-sm);
   font-weight: var(--weight-medium);
   color: var(--color-text-muted);
+}
+
+.help__chevron {
+  display: inline-block;
+  font-size: 0.75em;
+  transition: transform var(--transition-fast);
+}
+
+.help[open] .help__chevron {
+  transform: rotate(180deg);
 }
 
 .help__summary:hover {

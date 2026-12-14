@@ -52,7 +52,7 @@
   "questionnaire": {
     "progress": "Step {current} of {total}",
     "choose": "Choose…",
-    "help": "Help on this question",
+    "help": "Help and tips",
     "learnMore": "Official information",
     "unknown": "I don't know",
     "noMaximum": "No maximum budget",
