@@ -37,7 +37,7 @@
           <option value="en" data-language-option="en">English</option>
         </select>
 
-        <button class="theme-toggle" type="button" id="theme-toggle">
+        <button class="theme-toggle" type="button" id="theme-toggle" data-i18n-attr="aria-label:header.darkTheme">
           <svg class="theme-toggle__icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
             <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
             <path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7"
@@ -54,6 +54,7 @@
     <h1 class="hero__title" data-i18n="notFound.title">This page does not exist.</h1>
     <p class="hero__lead" data-i18n="notFound.lead">The link may be incomplete, or the page has moved.</p>
     <p><a class="button button--primary" href="/" data-i18n="notFound.back">Back to the home page</a></p>
+    <p id="language-announcer" class="visually-hidden" aria-live="polite"></p>
   </main>
 </body>
 </html>

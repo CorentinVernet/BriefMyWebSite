@@ -103,6 +103,49 @@ the vendored pdf-lib.
   one intent per commit.
 - Main branch: `main`. No force push, never a secret in the repository.
 
+## Internationalisation
+
+**English is the base language**: the HTML carries the English text marked with
+`data-i18n`, replaced as soon as the page loads with the visitor's language.
+French is a translation like any other (`data/i18n/fr.json`); the four other
+languages arrive in step 8.
+
+Language is chosen in this order:
+
+1. `?lang=xx` in the URL (shareable link);
+2. the choice remembered in the browser;
+3. the browser language when it is supported;
+4. English.
+
+Guaranteed behaviour:
+
+- the switch applies the translations **without reloading the page** and
+  dispatches a `briefmywebsite:languagechange` event, so views built by
+  JavaScript can rebuild their text without losing the answers;
+- the chosen language goes into the address bar as `?lang=xx` (no history entry)
+  and is remembered in `localStorage`;
+- if a translation file is missing or fails to load, the page stays in English
+  with no visible error (a console warning only);
+- the `lang` attribute of `<html>` follows the applied language;
+- `<noscript>` is English: it cannot be translated without JavaScript.
+
+**No flash of English.** Two classic scripts loaded in `<head>`
+(`theme-boot.js`, `language-boot.js`) run before the first paint and pick the
+language. For a visitor who needs another language, the page is hidden
+(`html[data-i18n-pending]`) until the translation is applied; a JS timer and a
+pure-CSS animation both reveal it after a few seconds if anything goes wrong, so
+the page is never blank. No inline script: the CSP stays intact.
+
+Adding a language:
+
+1. create `data/i18n/xx.json` with exactly the keys of `en.json`;
+2. add `"xx"` to `SUPPORTED_LANGUAGES`, in both `assets/js/i18n.js` and
+   `assets/js/language-boot.js` (the two lists must stay identical);
+3. add `{ "code": "xx", "name": "…" }` to `data/i18n/languages.json`;
+4. add the native name to `LANGUAGE_NAMES` in `assets/js/i18n.js` (the selector
+   must work even when a translation is unavailable);
+5. run `node tools/check-i18n.mjs`: it checks the keys and the code lists.
+
 ## Budget estimates
 
 `data/presets.json` shows **orders of magnitude**, in euros, for the French
@@ -156,7 +199,7 @@ manually with `npx wrangler deploy`. The step-by-step guide is in
 
 - [x] Step 0 — Scope and decisions (local notes, never pushed)
 - [x] Step 1 — Repository and skeleton, security headers
-- [ ] Step 2 — Internationalisation (English base + French)
+- [x] Step 2 — Internationalisation (English base + French)
 - [ ] Step 3 — Questionnaire engine
 - [ ] Step 4 — Content A to H and presets
 - [ ] Step 5 — Brief and exports (PDF, print, email, copy, share, erase)

@@ -2,13 +2,13 @@
    data-i18n; this module replaces it with the visitor's language.
 
    English is the base language: it is never downloaded, it is already in the
-   page. The other five languages live in data/i18n/<code>.json and are loaded
-   lazily. If a file is missing or fails to load, the page stays in English and a
-   warning is logged — no error is ever shown to the visitor.
+   page. The other languages live in data/i18n/<code>.json and are loaded
+   lazily. If a file is missing or fails to load, the page stays in English and
+   a warning is logged — no error is ever shown to the visitor.
 
-   At this stage the module resolves the language, prepares the bundle, applies
-   the static text and reveals the page. Re-rendering a view that JavaScript has
-   already built (the questionnaire and the summary) arrives with those views. */
+   Changing the language never reloads the page: the bundles are applied again
+   and a `briefmywebsite:languagechange` event is dispatched, so views built by
+   JavaScript can rebuild their text without losing anything the visitor typed. */
 
 const STORAGE_KEY = "briefmywebsite.lang";
 const SUPPORTED_LANGUAGES = ["en", "fr", "es", "de", "it", "pt"];
@@ -16,6 +16,7 @@ const FALLBACK_LANGUAGE = "en";
 const BASE_PATH = "/data/i18n";
 const PENDING_ATTRIBUTE = "data-i18n-pending";
 const SAFETY_REVEAL_MS = 1200;
+export const LANGUAGE_CHANGE_EVENT = "briefmywebsite:languagechange";
 
 /* Native names of the languages, shown in the selector. They deliberately do
    not depend on a translation file: the selector must work even when the
@@ -31,6 +32,52 @@ const LANGUAGE_NAMES = {
 
 const bundles = new Map();
 let activeLanguage = FALLBACK_LANGUAGE;
+
+/* The English base text of every marked element, captured before the first
+   translation. It is what "back to English" restores, since English has no
+   bundle file. Captured once: the value never changes afterwards. */
+const baseText = new WeakMap();
+const baseAttributes = new WeakMap();
+let baseCaptured = false;
+let translatedSinceBoot = false;
+
+function captureBaseText(root) {
+  if (baseCaptured) {
+    return;
+  }
+  for (const element of root.querySelectorAll("[data-i18n]")) {
+    baseText.set(element, element.textContent);
+  }
+  for (const element of root.querySelectorAll("[data-i18n-attr]")) {
+    const attributes = new Map();
+    for (const pair of element.getAttribute("data-i18n-attr").split(";")) {
+      const [attribute] = pair.split(":").map((part) => part.trim());
+      if (attribute && element.hasAttribute(attribute)) {
+        attributes.set(attribute, element.getAttribute(attribute));
+      }
+    }
+    baseAttributes.set(element, attributes);
+  }
+  baseCaptured = true;
+}
+
+function restoreBaseText(root) {
+  for (const element of root.querySelectorAll("[data-i18n]")) {
+    const original = baseText.get(element);
+    if (typeof original === "string") {
+      element.textContent = original;
+    }
+  }
+  for (const element of root.querySelectorAll("[data-i18n-attr]")) {
+    const attributes = baseAttributes.get(element);
+    if (!attributes) {
+      continue;
+    }
+    for (const [attribute, value] of attributes) {
+      element.setAttribute(attribute, value);
+    }
+  }
+}
 
 function isSupported(code) {
   return SUPPORTED_LANGUAGES.indexOf(code) !== -1;
@@ -146,10 +193,19 @@ export function t(key, variables = {}) {
  * @param {ParentNode} root
  */
 export function applyTranslations(root = document) {
+  captureBaseText(root);
+
   const bundle = bundles.get(activeLanguage);
   if (!bundle) {
+    // English: the markup already carries it. Restore it in case another
+    // language was applied before.
+    if (translatedSinceBoot) {
+      restoreBaseText(root);
+    }
     return;
   }
+
+  translatedSinceBoot = true;
 
   for (const element of root.querySelectorAll("[data-i18n]")) {
     const key = element.getAttribute("data-i18n");
@@ -186,6 +242,25 @@ function reveal() {
 }
 
 /**
+ * Keeps the address bar shareable: the chosen language becomes ?lang=xx, without
+ * adding an entry to the browser history.
+ * @param {string} language
+ */
+function updateUrl(language) {
+  try {
+    const url = new URL(window.location.href);
+    if (language === FALLBACK_LANGUAGE) {
+      url.searchParams.delete("lang");
+    } else {
+      url.searchParams.set("lang", language);
+    }
+    window.history.replaceState(null, "", url);
+  } catch (error) {
+    // History unavailable (file://, sandboxed iframe): the language still applies.
+  }
+}
+
+/**
  * Fills the language selector from SUPPORTED_LANGUAGES, without touching the
  * markup: the HTML already carries one option, so the control works even if
  * this module never runs.
@@ -213,8 +288,38 @@ function fillLanguageSelector(select) {
 }
 
 /**
- * Resolves the language, applies the bundle, fills the selector and reveals
- * the page.
+ * Applies a language to the whole page, without reloading it.
+ * @param {string} language a supported language code
+ * @returns {Promise<string>} the language actually applied (English on failure)
+ */
+export async function setLanguage(language) {
+  const target = isSupported(language) ? language : FALLBACK_LANGUAGE;
+  const previous = activeLanguage;
+
+  document.documentElement.setAttribute("lang", target);
+  const bundle = await loadBundle(target);
+  const applied = bundle === null ? FALLBACK_LANGUAGE : target;
+
+  activeLanguage = applied;
+  remember(applied);
+  updateUrl(applied);
+  applyTranslations(document);
+
+  const select = document.getElementById("language-select");
+  if (select) {
+    select.value = applied;
+  }
+
+  document.dispatchEvent(
+    new CustomEvent(LANGUAGE_CHANGE_EVENT, { detail: { language: applied, previous } })
+  );
+
+  return applied;
+}
+
+/**
+ * Resolves the language, applies the bundle, fills the selector, connects the
+ * selector and reveals the page.
  * @returns {Promise<string>} the language actually applied.
  */
 export async function initI18n() {
@@ -225,7 +330,14 @@ export async function initI18n() {
 
   await loadBundle(language);
   applyTranslations(document);
-  fillLanguageSelector(document.getElementById("language-select"));
+
+  const select = document.getElementById("language-select");
+  fillLanguageSelector(select);
+  if (select) {
+    select.addEventListener("change", () => {
+      setLanguage(select.value);
+    });
+  }
 
   reveal();
   window.setTimeout(reveal, SAFETY_REVEAL_MS);
@@ -240,4 +352,19 @@ export function getActiveLanguage() {
 /** @returns {string[]} the supported language codes, in display order. */
 export function getSupportedLanguages() {
   return SUPPORTED_LANGUAGES.slice();
+}
+
+/**
+ * Announces the change to screen readers and short-lived visual users.
+ * @param {(key: string) => string} translate
+ */
+export function announceLanguageChange(translate) {
+  const region = document.getElementById("language-announcer");
+  if (!region) {
+    return;
+  }
+  region.textContent = translate("lang.changed");
+  window.setTimeout(() => {
+    region.textContent = "";
+  }, 4000);
 }

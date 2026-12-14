@@ -9,7 +9,11 @@
   },
   "header": {
     "language": "Site language",
-    "darkTheme": "Dark theme"
+    "darkTheme": "Dark theme",
+    "themeLight": "Light theme"
+  },
+  "lang": {
+    "changed": "Site language: English"
   },
   "hero": {
     "eyebrow": "Website brief · All in your browser",
@@ -47,35 +51,35 @@
   },
   "steps": {
     "contact": {
-      "title": "1 · You and your project owner",
+      "title": "A · Contact",
       "intro": "So the web professional knows who is asking and how to reach you."
     },
     "project": {
-      "title": "2 · The project",
+      "title": "B · Your project",
       "intro": "What you do, what you want to achieve and who the site is for."
     },
     "preset": {
-      "title": "3 · Type of site",
+      "title": "C · Type of site",
       "intro": "Pick a starting point: it only fills in the questions you have not answered yet."
     },
     "pages": {
-      "title": "4 · Pages and features",
+      "title": "D · Pages and features",
       "intro": "What the site has to do. Add your own pages if the list is missing one."
     },
     "design": {
-      "title": "5 · Design and content",
+      "title": "E · Design and content",
       "intro": "How the site should look, and who provides the texts and the photos."
     },
     "technical": {
-      "title": "6 · Technical choices",
+      "title": "F · Technical choices",
       "intro": "Domain name, hosting, maintenance, search engines. Help is available on every point."
     },
     "budget": {
-      "title": "7 · Budget and schedule",
+      "title": "G · Budget and schedule",
       "intro": "An order of magnitude and a target date help you get quotes that fit."
     },
     "remarks": {
-      "title": "8 · Anything else",
+      "title": "H · Anything else",
       "intro": "Free space: constraints, ideas, questions to ask your provider."
     }
   },

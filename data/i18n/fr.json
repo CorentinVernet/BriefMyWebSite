@@ -1,0 +1,158 @@
+{
+  "meta": {
+    "selfName": "Français",
+    "title": "BriefMyWebSite — obtenez un cahier des charges complet",
+    "description": "Répondez à quelques questions simples sur votre projet et obtenez un cahier des charges complet et prêt à l'emploi, en PDF, à remettre à un créateur de site web. Gratuit, sans compte, aucune donnée transmise."
+  },
+  "a11y": {
+    "skipToContent": "Aller au contenu principal"
+  },
+  "header": {
+    "language": "Langue du site",
+    "darkTheme": "Thème sombre",
+    "themeLight": "Thème clair"
+  },
+  "lang": {
+    "changed": "Langue du site : français"
+  },
+  "hero": {
+    "eyebrow": "Cahier des charges · Tout se passe dans votre navigateur",
+    "title": "Décrivez votre projet, obtenez un cahier des charges complet.",
+    "lead": "Répondez à quelques questions simples sur votre projet. Vous obtenez un cahier des charges clair à remettre à un créateur de site web, pour que chaque devis repose sur la même demande.",
+    "cta": "Commencer le cahier des charges",
+    "factFree": "Gratuit",
+    "factNoAccount": "Sans compte",
+    "factLocal": "Vos réponses restent dans votre navigateur"
+  },
+  "how": {
+    "title": "Comment ça marche",
+    "step1Title": "Décrivez votre projet",
+    "step1Text": "Activité, objectifs, pages, fonctionnalités, design, budget : des questions simples, avec une aide sur chaque point technique.",
+    "step2Title": "Obtenez un cahier des charges complet",
+    "step2Text": "Un document soigné, en PDF ou sur papier, avec des sections numérotées et les points à trancher avec votre prestataire.",
+    "step3Title": "Remettez-le à un créateur de site web",
+    "step3Text": "Il gagne du temps et répond avec un devis adapté, à partir de ses propres outils, tarifs et délais."
+  },
+  "privacy": {
+    "title": "Vos données restent avec vous",
+    "text": "Vos réponses restent dans ce navigateur, sur cet appareil. Elles ne sont transmises à personne. Sur un ordinateur partagé, pensez à « Effacer mes données » quand vous avez terminé.",
+    "meta": "Ni compte, ni cookie, ni statistique, ni publicité."
+  },
+  "notFound": {
+    "eyebrow": "Erreur 404",
+    "title": "Cette page n'existe pas.",
+    "lead": "Le lien est peut-être incomplet, ou la page a été déplacée.",
+    "back": "Retour à l'accueil"
+  },
+  "nav": {
+    "previous": "Précédent",
+    "next": "Suivant",
+    "finish": "Terminer"
+  },
+  "steps": {
+    "contact": {
+      "title": "A · Contact",
+      "intro": "Pour que le prestataire sache qui lui écrit et comment vous joindre."
+    },
+    "project": {
+      "title": "B · Votre projet",
+      "intro": "Ce que vous faites, ce que vous voulez obtenir et à qui le site s'adresse."
+    },
+    "preset": {
+      "title": "C · Type de site",
+      "intro": "Choisissez un point de départ : il ne remplit que les questions auxquelles vous n'avez pas encore répondu."
+    },
+    "pages": {
+      "title": "D · Pages et fonctionnalités",
+      "intro": "Ce que le site doit faire. Ajoutez vos propres pages si la liste en oublie une."
+    },
+    "design": {
+      "title": "E · Design et contenu",
+      "intro": "L'allure du site, et qui fournit les textes et les photos."
+    },
+    "technical": {
+      "title": "F · Choix techniques",
+      "intro": "Nom de domaine, hébergement, maintenance, référencement. Une aide est disponible sur chaque point."
+    },
+    "budget": {
+      "title": "G · Budget et délais",
+      "intro": "Un ordre de grandeur et une date souhaitée aident à obtenir des devis adaptés."
+    },
+    "remarks": {
+      "title": "H · Autre chose",
+      "intro": "Un espace libre : contraintes, idées, questions à poser au prestataire."
+    }
+  },
+  "summary": {
+    "title": "Votre cahier des charges",
+    "subtitle": "Vérifiez les réponses, puis téléchargez le document.",
+    "downloadPdf": "Télécharger le PDF",
+    "share": "Partager",
+    "print": "Imprimer",
+    "email": "Envoyer par e-mail",
+    "copy": "Copier le texte",
+    "clear": "Effacer mes données",
+    "emailNote": "L'e-mail ne transporte pas le PDF : téléchargez-le, puis joignez-le à votre message.",
+    "back": "Revenir au questionnaire",
+    "edit": "Modifier",
+    "empty": "Aucune réponse pour l'instant."
+  },
+  "document": {
+    "title": "Cahier des charges",
+    "disclaimer": "Document de besoins, non contractuel.",
+    "createdOn": "Créé le {date}",
+    "tableOfContents": "Sommaire",
+    "page": "Page {page}",
+    "sections": {
+      "context": {
+        "title": "1. Contexte"
+      },
+      "objectives": {
+        "title": "2. Objectifs"
+      },
+      "audience": {
+        "title": "3. Public visé"
+      },
+      "scope": {
+        "title": "4. Périmètre fonctionnel"
+      },
+      "structure": {
+        "title": "5. Arborescence du site"
+      },
+      "design": {
+        "title": "6. Design"
+      },
+      "content": {
+        "title": "7. Contenus"
+      },
+      "technical": {
+        "title": "8. Contraintes techniques"
+      },
+      "budget": {
+        "title": "9. Budget"
+      },
+      "schedule": {
+        "title": "10. Planning"
+      },
+      "remarks": {
+        "title": "11. Remarques"
+      },
+      "openPoints": {
+        "title": "12. Points à définir avec le prestataire"
+      }
+    }
+  },
+  "dialog": {
+    "title": "Effacer mes données",
+    "message": "Toutes vos réponses seront effacées. Cette action est irréversible.",
+    "cancel": "Annuler",
+    "confirm": "Effacer"
+  },
+  "footer": {
+    "brand": "BriefMyWebSite",
+    "navLabel": "Informations légales",
+    "privacy": "Confidentialité",
+    "legal": "Mentions légales",
+    "note": "Un site statique et gratuit. Aucune donnée n'est envoyée à un serveur."
+  }
+}

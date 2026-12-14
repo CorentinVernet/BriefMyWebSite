@@ -1,6 +1,6 @@
 /* Light/dark theme: system preference by default, explicit choice remembered.
-   The label of the switch is part of the interface text, so it is translated
-   by the i18n layer through `data-i18n`; this module only manages the state. */
+   The label of the switch is interface text, so it is translated by the i18n
+   layer: this module keeps the state and asks for a label through a callback. */
 
 const STORAGE_KEY = "briefmywebsite.theme";
 const DARK_QUERY = "(prefers-color-scheme: dark)";
@@ -38,17 +38,25 @@ function applyTheme(theme) {
 }
 
 /**
- * Wires the switch: reflects the current theme and toggles it on click.
+ * Wires the switch: reflects the current theme, toggles it on click, follows
+ * the system preference until the visitor makes an explicit choice.
  * @param {HTMLButtonElement} button
+ * @param {() => string} labelFor returns the translated label for a state
+ * @returns {() => void} a function that refreshes the translated label
  */
-export function initThemeToggle(button) {
+export function initThemeToggle(button, labelFor) {
   if (!button) {
-    return;
+    return () => {};
   }
+
+  const label = button.querySelector("[data-theme-label]");
 
   const sync = () => {
     const active = getActiveTheme();
     button.setAttribute("aria-pressed", active === "dark" ? "true" : "false");
+    if (label) {
+      label.textContent = labelFor();
+    }
   };
 
   button.addEventListener("click", () => {
@@ -66,5 +74,5 @@ export function initThemeToggle(button) {
   });
 
   sync();
+  return sync;
 }
-

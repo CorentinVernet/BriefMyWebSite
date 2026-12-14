@@ -153,9 +153,13 @@ async function main() {
 
   // 2. The modules.
   const runModule = createModuleRunner(window);
+  let appModule = null;
   for (const script of window.document.querySelectorAll('script[type="module"][src]')) {
     try {
-      runModule(script.getAttribute("src"));
+      const result = runModule(script.getAttribute("src"));
+      if (script.getAttribute("src").endsWith("app.js")) {
+        appModule = result;
+      }
     } catch (error) {
       fail(`${script.getAttribute("src")} threw: ${error.message}\n${error.stack}`);
     }
@@ -207,6 +211,66 @@ async function main() {
     fail("the confirmation dialog is missing");
   } else {
     ok("confirmation dialog present");
+  }
+
+  // 4. Language switch, without a reload and without losing the page state.
+  const heroTitle = () => window.document.querySelector('[data-i18n="hero.title"]').textContent.trim();
+  const englishTitle = heroTitle();
+  if (!englishTitle.startsWith("Describe your project")) {
+    fail(`unexpected English hero title: "${englishTitle}"`);
+  }
+
+  const languageSelect = window.document.getElementById("language-select");
+  languageSelect.value = "fr";
+  languageSelect.dispatchEvent(new window.Event("change", { bubbles: true }));
+  await new Promise((resolve) => window.setTimeout(resolve, 120));
+
+  if (window.document.documentElement.getAttribute("lang") !== "fr") {
+    fail(`after switching, expected lang="fr", found "${window.document.documentElement.getAttribute("lang")}"`);
+  } else {
+    ok("switching language updates <html lang>");
+  }
+
+  if (heroTitle() !== "Décrivez votre projet, obtenez un cahier des charges complet.") {
+    fail(`unexpected French hero title: "${heroTitle()}"`);
+  } else {
+    ok("the visible text is translated in place (no reload)");
+  }
+
+  if (window.document.querySelector('[data-i18n="a11y.skipToContent"]').textContent.trim() !== "Aller au contenu principal") {
+    fail("the skip link is not translated");
+  } else {
+    ok("translated attributes and text are applied together");
+  }
+
+  try {
+    if (window.localStorage.getItem("briefmywebsite.lang") !== "fr") {
+      fail("the chosen language is not remembered");
+    } else {
+      ok("the chosen language is remembered");
+    }
+  } catch (error) {
+    fail(`storage unavailable: ${error.message}`);
+  }
+
+  if (!window.location.search.includes("lang=fr")) {
+    fail(`the address bar does not carry the language: "${window.location.search}"`);
+  } else {
+    ok("the address bar carries ?lang=fr");
+  }
+
+  // Back to English: the switch is not a one-way street.
+  languageSelect.value = "en";
+  languageSelect.dispatchEvent(new window.Event("change", { bubbles: true }));
+  await new Promise((resolve) => window.setTimeout(resolve, 120));
+  if (heroTitle() !== englishTitle) {
+    fail(`switching back to English did not restore the text: "${heroTitle()}"`);
+  } else {
+    ok("switching back to English restores the text");
+  }
+
+  if (appModule) {
+    ok("the application module exposes its entry points");
   }
 
   window.close();
