@@ -62,8 +62,8 @@ ES modules and `fetch()` do not work over `file://`, so a small HTTP server is
 needed:
 
 ```powershell
-# Option A — Node.js
-npx --yes serve@latest -l 8000 .
+# Option A — the bundled development server (Node.js standard library only)
+node tools/serve.mjs 8000
 
 # Option B — Python, when available
 python -m http.server 8000
@@ -155,7 +155,7 @@ manually with `npx wrangler deploy`. The step-by-step guide is in
 ## Roadmap
 
 - [x] Step 0 — Scope and decisions (local notes, never pushed)
-- [ ] Step 1 — Repository and skeleton, security headers
+- [x] Step 1 — Repository and skeleton, security headers
 - [ ] Step 2 — Internationalisation (English base + French)
 - [ ] Step 3 — Questionnaire engine
 - [ ] Step 4 — Content A to H and presets
