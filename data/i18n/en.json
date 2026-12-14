@@ -1,0 +1,154 @@
+{
+  "meta": {
+    "selfName": "English",
+    "title": "BriefMyWebSite — get a complete website brief",
+    "description": "Answer a few simple questions about your project and get a complete, ready-to-use website brief in PDF, to hand to a web professional. Free, no account, no data sent."
+  },
+  "a11y": {
+    "skipToContent": "Skip to main content"
+  },
+  "header": {
+    "language": "Site language",
+    "darkTheme": "Dark theme"
+  },
+  "hero": {
+    "eyebrow": "Website brief · All in your browser",
+    "title": "Describe your project, get a complete website brief.",
+    "lead": "Answer a few simple questions about your project. You get a clear brief to hand to a web professional, so every quote is based on the same request.",
+    "cta": "Start the brief",
+    "factFree": "Free",
+    "factNoAccount": "No account",
+    "factLocal": "Your answers stay in your browser"
+  },
+  "how": {
+    "title": "How it works",
+    "step1Title": "Describe your project",
+    "step1Text": "Activity, goals, pages, features, design, budget: plain questions, with help on every technical point.",
+    "step2Title": "Get a complete brief",
+    "step2Text": "A tidy document in PDF or on paper, with numbered sections and the points still to decide with your provider.",
+    "step3Title": "Hand it to a web professional",
+    "step3Text": "They save time and come back with a quote that fits, using their own tools, prices and lead times."
+  },
+  "privacy": {
+    "title": "Your data stays with you",
+    "text": "Your answers stay in this browser, on this device. They are not sent to anyone. On a shared computer, use \"Delete my data\" when you are done.",
+    "meta": "No account, no cookies, no analytics, no advertising."
+  },
+  "notFound": {
+    "eyebrow": "Error 404",
+    "title": "This page does not exist.",
+    "lead": "The link may be incomplete, or the page has moved.",
+    "back": "Back to the home page"
+  },
+  "nav": {
+    "previous": "Previous",
+    "next": "Next",
+    "finish": "Finish"
+  },
+  "steps": {
+    "contact": {
+      "title": "1 · You and your project owner",
+      "intro": "So the web professional knows who is asking and how to reach you."
+    },
+    "project": {
+      "title": "2 · The project",
+      "intro": "What you do, what you want to achieve and who the site is for."
+    },
+    "preset": {
+      "title": "3 · Type of site",
+      "intro": "Pick a starting point: it only fills in the questions you have not answered yet."
+    },
+    "pages": {
+      "title": "4 · Pages and features",
+      "intro": "What the site has to do. Add your own pages if the list is missing one."
+    },
+    "design": {
+      "title": "5 · Design and content",
+      "intro": "How the site should look, and who provides the texts and the photos."
+    },
+    "technical": {
+      "title": "6 · Technical choices",
+      "intro": "Domain name, hosting, maintenance, search engines. Help is available on every point."
+    },
+    "budget": {
+      "title": "7 · Budget and schedule",
+      "intro": "An order of magnitude and a target date help you get quotes that fit."
+    },
+    "remarks": {
+      "title": "8 · Anything else",
+      "intro": "Free space: constraints, ideas, questions to ask your provider."
+    }
+  },
+  "summary": {
+    "title": "Your brief",
+    "subtitle": "Check the answers, then download the document.",
+    "downloadPdf": "Download the PDF",
+    "share": "Share",
+    "print": "Print",
+    "email": "Send by email",
+    "copy": "Copy the text",
+    "clear": "Delete my data",
+    "emailNote": "Email does not carry the PDF: download it, then attach it to your message.",
+    "back": "Back to the questionnaire",
+    "edit": "Edit",
+    "empty": "No answer yet."
+  },
+  "document": {
+    "title": "Website brief",
+    "disclaimer": "Document of requirements, not a contract.",
+    "createdOn": "Created on {date}",
+    "tableOfContents": "Contents",
+    "page": "Page {page}",
+    "sections": {
+      "context": {
+        "title": "1. Context"
+      },
+      "objectives": {
+        "title": "2. Objectives"
+      },
+      "audience": {
+        "title": "3. Target audience"
+      },
+      "scope": {
+        "title": "4. Functional scope"
+      },
+      "structure": {
+        "title": "5. Site structure"
+      },
+      "design": {
+        "title": "6. Design"
+      },
+      "content": {
+        "title": "7. Content"
+      },
+      "technical": {
+        "title": "8. Technical requirements"
+      },
+      "budget": {
+        "title": "9. Budget"
+      },
+      "schedule": {
+        "title": "10. Schedule"
+      },
+      "remarks": {
+        "title": "11. Remarks"
+      },
+      "openPoints": {
+        "title": "12. Points to define with the provider"
+      }
+    }
+  },
+  "dialog": {
+    "title": "Delete my data",
+    "message": "All your answers will be erased. This cannot be undone.",
+    "cancel": "Cancel",
+    "confirm": "Delete"
+  },
+  "footer": {
+    "brand": "BriefMyWebSite",
+    "navLabel": "Legal information",
+    "privacy": "Privacy",
+    "legal": "Legal notice",
+    "note": "A free, static site. No data is sent to a server."
+  }
+}

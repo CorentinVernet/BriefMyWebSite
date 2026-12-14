@@ -1,0 +1,9 @@
+# Normalise line endings so the repository stays consistent across machines.
+* text=auto eol=lf
+
+# Binary assets: never touch them.
+*.png binary
+*.jpg binary
+*.webp binary
+*.ico binary
+

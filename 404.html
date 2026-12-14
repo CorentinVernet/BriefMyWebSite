@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" class="should-defer">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="notFound.title">This page does not exist.</title>
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#4338CA">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+
+  <script src="/assets/js/theme-boot.js"></script>
+  <script src="/assets/js/language-boot.js"></script>
+  <script type="module" src="/assets/js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="a11y.skipToContent">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="/">
+        <svg class="brand__mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false">
+          <rect x="1" y="1" width="30" height="30" rx="8" fill="currentColor"></rect>
+          <path d="M12 9h6a5 5 0 0 1 0 10h-6z" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round"></path>
+          <path d="M12 19v4" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"></path>
+        </svg>
+        <span class="brand__name">BriefMyWebSite</span>
+      </a>
+
+      <div class="site-header__controls">
+        <label class="visually-hidden" for="language-select" data-i18n="header.language">Site language</label>
+        <select class="language-select" id="language-select" autocomplete="off">
+          <option value="en" data-language-option="en">English</option>
+        </select>
+
+        <button class="theme-toggle" type="button" id="theme-toggle">
+          <svg class="theme-toggle__icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+            <path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7"
+                  fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+          </svg>
+          <span class="theme-toggle__label" data-i18n="header.darkTheme">Dark theme</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container not-found">
+    <p class="hero__eyebrow" data-i18n="notFound.eyebrow">Error 404</p>
+    <h1 class="hero__title" data-i18n="notFound.title">This page does not exist.</h1>
+    <p class="hero__lead" data-i18n="notFound.lead">The link may be incomplete, or the page has moved.</p>
+    <p><a class="button button--primary" href="/" data-i18n="notFound.back">Back to the home page</a></p>
+  </main>
+</body>
+</html>

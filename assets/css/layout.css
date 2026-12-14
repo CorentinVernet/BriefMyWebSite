@@ -1,0 +1,192 @@
+/* Layout: page frame, header, sections, footer. Mobile-first. */
+
+.container {
+  width: 100%;
+  max-width: var(--content-width);
+  margin-inline: auto;
+  padding-inline: var(--space-4);
+}
+
+@media (min-width: 48rem) {
+  .container {
+    padding-inline: var(--space-6);
+  }
+}
+
+/* Header */
+
+.site-header {
+  border-bottom: 1px solid var(--color-border);
+  background-color: var(--color-bg);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 4rem;
+  padding-block: var(--space-3);
+}
+
+.site-footer__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-block: var(--space-6);
+}
+
+@media (min-width: 48rem) {
+  .site-footer__inner {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-5);
+  }
+}
+
+/* Very narrow screens (320 px class devices): the header wraps instead of
+   overflowing, and the controls stay aligned on their own line. */
+@media (max-width: 26rem) {
+  .site-header__inner {
+    flex-wrap: wrap;
+  }
+
+  .site-header__controls {
+    width: 100%;
+    justify-content: flex-end;
+    margin-inline-start: auto;
+  }
+
+  .language-select {
+    max-width: 7rem;
+  }
+}
+
+/* Hero */
+
+.hero {
+  padding-block: var(--space-7) var(--space-6);
+}
+
+@media (min-width: 48rem) {
+  .hero {
+    padding-block: var(--space-8) var(--space-7);
+  }
+}
+
+.hero__title {
+  font-size: var(--text-3xl);
+  max-width: 24ch;
+  margin-block: var(--space-3) var(--space-4);
+}
+
+@media (min-width: 48rem) {
+  .hero__title {
+    font-size: var(--text-4xl);
+  }
+}
+
+.hero__lead {
+  max-width: 58ch;
+  font-size: var(--text-lg);
+  color: var(--color-text-muted);
+}
+
+.hero__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-block-start: var(--space-5);
+}
+
+@media (min-width: 40rem) {
+  .hero__actions {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-4);
+  }
+}
+
+.hero__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin-block-start: var(--space-5);
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.hero__facts li::before {
+  content: "\2713";
+  margin-inline-end: var(--space-2);
+  color: var(--color-accent);
+  font-weight: var(--weight-bold);
+}
+
+/* Sections */
+
+.section {
+  padding-block: var(--space-6);
+}
+
+.section--tinted {
+  background-color: var(--color-surface);
+  border-block: 1px solid var(--color-border);
+}
+
+.section__title {
+  font-size: var(--text-2xl);
+  margin-block-end: var(--space-5);
+}
+
+/* Card grid */
+
+.cards {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (min-width: 48rem) {
+  .cards {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-5);
+  }
+}
+
+/* Footer */
+
+.site-footer {
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.site-footer__brand {
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+}
+
+.site-footer__text {
+  max-width: 60ch;
+}
+
+.site-footer__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  font-size: var(--text-sm);
+}
+
+.site-footer__nav a[aria-current="page"] {
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+}
+
+/* 404 */
+
+.not-found {
+  padding-block: var(--space-8);
+}

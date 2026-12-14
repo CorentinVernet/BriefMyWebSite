@@ -1,0 +1,70 @@
+/* Print stylesheet: A4, black on white, page breaks that keep the brief
+   readable. Loaded with media="print", so it never touches the screen view. */
+
+@page {
+  size: A4;
+  margin: 18mm 16mm 20mm;
+}
+
+:root {
+  color-scheme: light;
+  --color-bg: #FFFFFF;
+  --color-surface: #FFFFFF;
+  --color-surface-raised: #FFFFFF;
+  --color-text: #000000;
+  --color-text-muted: #333333;
+  --color-border: #BBBBBB;
+  --color-accent: #000000;
+  --color-accent-hover: #000000;
+  --color-on-accent: #FFFFFF;
+  --color-secondary: #000000;
+  --color-error: #000000;
+}
+
+body {
+  background: #FFFFFF;
+  color: #000000;
+  font-size: 11pt;
+}
+
+/* Interface elements that make no sense on paper. */
+.site-header,
+.site-footer,
+.skip-link,
+.noscript-note,
+.summary__actions,
+.summary__note,
+.summary__back,
+.summary__edit,
+.confirm,
+[data-print-hidden] {
+  display: none !important;
+}
+
+/* The printed document itself. */
+.brief {
+  max-width: none;
+}
+
+.brief__section {
+  break-inside: avoid;
+}
+
+.brief__section-title {
+  break-after: avoid;
+}
+
+.brief__title {
+  font-size: 20pt;
+}
+
+a {
+  color: #000000;
+  text-decoration: none;
+}
+
+a[href^="http"]::after {
+  content: " (" attr(href) ")";
+  font-size: 9pt;
+  color: #333333;
+}

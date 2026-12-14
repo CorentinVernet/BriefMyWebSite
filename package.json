@@ -1,0 +1,14 @@
+{
+  "name": "briefmywebsite",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "BriefMyWebSite - a static site that turns a short questionnaire into a complete website brief. Development tooling only: the site itself is served as plain files.",
+  "scripts": {
+    "check": "node tools/check-i18n.mjs && node tools/check-security.mjs && node tools/check-a11y.mjs && node tools/check-document.mjs",
+    "test": "node tools/check-navigation.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "^31.0.1"
+  }
+}

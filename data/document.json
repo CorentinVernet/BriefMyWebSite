@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "titleKey": "document.title",
+  "disclaimerKey": "document.disclaimer",
+  "sections": [
+    {
+      "id": "context",
+      "number": 1,
+      "titleKey": "document.sections.context.title",
+      "sources": ["contact", "project"]
+    },
+    {
+      "id": "objectives",
+      "number": 2,
+      "titleKey": "document.sections.objectives.title",
+      "sources": ["project"]
+    },
+    {
+      "id": "audience",
+      "number": 3,
+      "titleKey": "document.sections.audience.title",
+      "sources": ["project"]
+    },
+    {
+      "id": "scope",
+      "number": 4,
+      "titleKey": "document.sections.scope.title",
+      "sources": ["preset", "pages"]
+    },
+    {
+      "id": "structure",
+      "number": 5,
+      "titleKey": "document.sections.structure.title",
+      "sources": ["pages"]
+    },
+    {
+      "id": "design",
+      "number": 6,
+      "titleKey": "document.sections.design.title",
+      "sources": ["design"]
+    },
+    {
+      "id": "content",
+      "number": 7,
+      "titleKey": "document.sections.content.title",
+      "sources": ["design"]
+    },
+    {
+      "id": "technical",
+      "number": 8,
+      "titleKey": "document.sections.technical.title",
+      "sources": ["technical"]
+    },
+    {
+      "id": "budget",
+      "number": 9,
+      "titleKey": "document.sections.budget.title",
+      "sources": ["budget"]
+    },
+    {
+      "id": "schedule",
+      "number": 10,
+      "titleKey": "document.sections.schedule.title",
+      "sources": ["budget"]
+    },
+    {
+      "id": "remarks",
+      "number": 11,
+      "titleKey": "document.sections.remarks.title",
+      "sources": ["remarks"]
+    },
+    {
+      "id": "open-points",
+      "number": 12,
+      "titleKey": "document.sections.openPoints.title",
+      "sources": ["technical", "budget", "preset"]
+    }
+  ],
+  "excludeSteps": []
+}

@@ -1,0 +1,136 @@
+/* Summary view: one block per section, an "Edit" link per block, and the
+   export actions underneath. The printed brief has its own stylesheet. */
+
+.summary {
+  padding-block: var(--space-6);
+}
+
+.summary__head {
+  margin-block-end: var(--space-5);
+}
+
+.summary__title {
+  font-size: var(--text-2xl);
+}
+
+.summary__meta {
+  margin-block-start: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.summary__section {
+  margin-block-end: var(--space-5);
+  padding-block-end: var(--space-5);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.summary__section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  margin-block-end: var(--space-3);
+}
+
+.summary__section-title {
+  font-size: var(--text-xl);
+}
+
+.summary__edit {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+
+.summary__list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.summary__row {
+  display: grid;
+  gap: var(--space-1);
+}
+
+@media (min-width: 40rem) {
+  .summary__row {
+    grid-template-columns: minmax(10rem, 16rem) 1fr;
+    gap: var(--space-4);
+  }
+}
+
+.summary__label {
+  color: var(--color-text-muted);
+}
+
+.summary__value {
+  overflow-wrap: anywhere;
+}
+
+.summary__empty {
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+/* Exports */
+
+.summary__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-block: var(--space-5);
+}
+
+.summary__note,
+.summary__back {
+  margin-block: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+/* The brief itself: a print-like document on screen too */
+
+.brief {
+  max-width: var(--measure);
+}
+
+.brief__title {
+  font-size: var(--text-2xl);
+  margin-block-end: var(--space-2);
+}
+
+.brief__disclaimer {
+  margin-block-end: var(--space-5);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-secondary);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  font-size: var(--text-sm);
+}
+
+.brief__section {
+  margin-block-end: var(--space-6);
+}
+
+.brief__section-title {
+  font-size: var(--text-xl);
+  margin-block-end: var(--space-3);
+}
+
+.brief__text {
+  margin-block-end: var(--space-3);
+}
+
+.brief__list {
+  margin-block: var(--space-2);
+}
+
+.brief__list li {
+  margin-block-end: var(--space-2);
+}
+
+.brief__label {
+  font-weight: var(--weight-semibold);
+}

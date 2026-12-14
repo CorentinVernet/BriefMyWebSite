@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "steps": [
+    {
+      "id": "contact",
+      "persistent": true,
+      "titleKey": "steps.contact.title",
+      "introKey": "steps.contact.intro",
+      "sections": []
+    },
+    {
+      "id": "project",
+      "titleKey": "steps.project.title",
+      "introKey": "steps.project.intro",
+      "sections": []
+    },
+    {
+      "id": "preset",
+      "titleKey": "steps.preset.title",
+      "introKey": "steps.preset.intro",
+      "sections": []
+    },
+    {
+      "id": "pages",
+      "titleKey": "steps.pages.title",
+      "introKey": "steps.pages.intro",
+      "sections": []
+    },
+    {
+      "id": "design",
+      "titleKey": "steps.design.title",
+      "introKey": "steps.design.intro",
+      "sections": []
+    },
+    {
+      "id": "technical",
+      "titleKey": "steps.technical.title",
+      "introKey": "steps.technical.intro",
+      "sections": []
+    },
+    {
+      "id": "budget",
+      "titleKey": "steps.budget.title",
+      "introKey": "steps.budget.intro",
+      "sections": []
+    },
+    {
+      "id": "remarks",
+      "titleKey": "steps.remarks.title",
+      "introKey": "steps.remarks.intro",
+      "sections": []
+    }
+  ]
+}

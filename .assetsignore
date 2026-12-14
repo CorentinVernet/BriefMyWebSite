@@ -1,0 +1,22 @@
+# Files that must never be published with the site.
+# Wrangler reads this file when uploading the static assets.
+#
+# Published: *.html, robots.txt, sitemap.xml, _headers, assets/, data/
+# Hidden:    notes, tooling, dependencies, repository metadata.
+
+docs/
+tools/
+node_modules/
+
+.git/
+.gitignore
+.gitattributes
+.dsh/
+
+README.md
+LICENSE
+package.json
+package-lock.json
+wrangler.jsonc
+.assetsignore
+

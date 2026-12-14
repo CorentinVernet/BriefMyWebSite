@@ -1,0 +1,25 @@
+# Operating system junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Local tooling and logs
+node_modules/
+*.log
+.env
+.env.*
+
+# Local static server caches
+.cache/
+
+# Local assistant/tooling state (never part of the project)
+.dsh/
+
+# Local working notes: never pushed, never translated.
+docs/scoping.md
+

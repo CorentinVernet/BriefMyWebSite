@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://briefmywebsite.corentin-informatique89.workers.dev/sitemap.xml
+
