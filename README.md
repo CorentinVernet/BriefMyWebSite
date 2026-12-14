@@ -146,6 +146,73 @@ Adding a language:
    must work even when a translation is unavailable);
 5. run `node tools/check-i18n.mjs`: it checks the keys and the code lists.
 
+## Questionnaire engine
+
+All the content lives in `data/questionnaire.json`: the engine knows no label. A
+step holds sections, a section holds fields.
+
+```json
+{
+  "id": "contact",
+  "titleKey": "steps.contact.title",
+  "persistent": true,
+  "sections": [
+    {
+      "id": "identity",
+      "requireOneOf": ["email", "phone"],
+      "fields": [
+        { "id": "email", "type": "email", "labelKey": "…", "maxLength": 120 }
+      ]
+    }
+  ]
+}
+```
+
+Available field types: `text`, `email`, `tel`, `url`, `number`, `textarea`,
+`radio`, `checkbox-group`, `select`, `slider`, `repeat`, `boolean`, `preset` and
+`notice` (an information block, not an answer).
+
+General rules:
+
+- `required: true` makes the field mandatory; `unknownAllowed: false` removes the
+  "I don't know" option (kept for the technical choices only);
+- `helpKey` adds a disclosure help panel that works with the keyboard
+  (`<details>`), instead of a tooltip that disappears on touch; `helpLink` opens
+  an external source with `rel="noopener noreferrer"`;
+- `requireOneOf` demands at least one filled field among a list (email or phone);
+- `requireTogether` ties a choice to a detail (choosing "email" as the preferred
+  contact method requires an email address);
+- `maxLength`, `min`/`max` and the email/phone/URL formats are checked in the
+  browser, with translated messages.
+
+Behaviour:
+
+- **Routes:** `#/` home, `#/questionnaire` resumes where the visitor stopped,
+  `#/step/<id>` opens one step, `#/summary` shows the recap. The browser Back
+  button works.
+- **Progress:** contact details in `localStorage` for up to 30 days; every other
+  answer in `sessionStorage`, therefore erased when the tab closes.
+- **"I don't know"** is a real answer: the field is disabled and the step can be
+  validated.
+- **Validation:** errors appear under the field, `aria-invalid` is set on the
+  control, focus moves to the first invalid field and an `aria-live` message
+  announces the problem.
+- **Nothing is sent:** `fetch` only reads `data/*.json`, on the same origin.
+
+Two extra mechanisms:
+
+- **Conditional display:** a field can carry
+  `"showIf": { "any": [{ "field": "features", "containsAny": ["shop"] }] }`.
+  Supported clauses: `in`, `equals`, `not`, `containsAny`. A hidden field is
+  neither validated nor exported, and a stale error is cleared.
+- **Presets:** the `preset` field shows the profiles from `data/presets.json`
+  (`nameKey`, `summaryKey`, range, `values`). Choosing one fills the answers of
+  the step named by `applyToStep`, **only where the visitor has not answered
+  yet**: a deliberate choice is never overwritten.
+
+The recap and the document actions arrive in step 5; the content of steps A to H
+arrives in step 4.
+
 ## Budget estimates
 
 `data/presets.json` shows **orders of magnitude**, in euros, for the French
@@ -200,7 +267,7 @@ manually with `npx wrangler deploy`. The step-by-step guide is in
 - [x] Step 0 — Scope and decisions (local notes, never pushed)
 - [x] Step 1 — Repository and skeleton, security headers
 - [x] Step 2 — Internationalisation (English base + French)
-- [ ] Step 3 — Questionnaire engine
+- [x] Step 3 — Questionnaire engine
 - [ ] Step 4 — Content A to H and presets
 - [ ] Step 5 — Brief and exports (PDF, print, email, copy, share, erase)
 - [ ] Step 6 — Privacy and legal pages

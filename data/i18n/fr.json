@@ -49,10 +49,78 @@
     "next": "Suivant",
     "finish": "Terminer"
   },
+  "questionnaire": {
+    "progress": "Étape {current} sur {total}",
+    "choose": "Choisir…",
+    "help": "Aide sur cette question",
+    "unknown": "Je ne sais pas",
+    "noMaximum": "Pas de budget maximum",
+    "addRepeat": "En ajouter un",
+    "removeRepeat": "Retirer",
+    "repeatItem": "Élément {number}",
+    "options": {
+      "contactMethods": {
+        "email": "E-mail",
+        "phone": "Appel téléphonique",
+        "sms": "SMS"
+      }
+    }
+  },
+  "validation": {
+    "required": "Ce champ est obligatoire.",
+    "email": "Indiquez une adresse e-mail valide, du type nom@exemple.fr.",
+    "phone": "Indiquez un numéro de téléphone valide, avec au moins 6 chiffres.",
+    "url": "Un lien doit commencer par http:// ou https://.",
+    "range": "Indiquez une valeur comprise entre le minimum et le maximum.",
+    "tooLong": "Cette réponse est trop longue.",
+    "oneContactRequired": "Laissez une adresse e-mail ou un numéro de téléphone pour être joint.",
+    "preferredContactMissing": "Remplissez le moyen de contact choisi (e-mail ou téléphone).",
+    "summary": "Certaines réponses demandent votre attention.",
+    "loadError": "Le questionnaire n'a pas pu être chargé. Vérifiez votre connexion, puis rechargez la page."
+  },
+  "presets": {
+    "range": "Fourchette estimée : de {min} à {max}",
+    "provisionalBadge": "Estimation provisoire",
+    "updatedOn": "Fourchettes mises à jour le {date}",
+    "warning": "Ordres de grandeur pour le marché français, HT ou TTC non précisé. Le devis du prestataire fait toujours foi.",
+    "one-page": {
+      "name": "Site d'une page",
+      "summary": "Une seule page qui présente l'essentiel : l'activité, l'offre et le contact."
+    },
+    "showcase": {
+      "name": "Site vitrine",
+      "summary": "Plusieurs pages qui présentent l'activité, ses services et comment la joindre."
+    },
+    "portfolio": {
+      "name": "Portfolio",
+      "summary": "Une galerie de vos réalisations, avec une page par projet ou par série."
+    },
+    "blog": {
+      "name": "Blog",
+      "summary": "Des articles réguliers, organisés par date et par thème."
+    },
+    "shop": {
+      "name": "Boutique en ligne",
+      "summary": "Un catalogue, un panier et un paiement en ligne : le projet le plus exigeant."
+    },
+    "booking": {
+      "name": "Site de réservation",
+      "summary": "Un calendrier pour réserver un créneau, avec confirmation et rappels."
+    },
+    "association": {
+      "name": "Site d'association",
+      "summary": "Présenter l'association, ses événements et ses membres, et recueillir les inscriptions."
+    }
+  },
   "steps": {
     "contact": {
       "title": "A · Contact",
-      "intro": "Pour que le prestataire sache qui lui écrit et comment vous joindre."
+      "intro": "Pour que le prestataire sache qui lui écrit et comment vous joindre.",
+      "temporaryNotice": "Section de test temporaire : les vraies questions de contact arrivent à l'étape 4. Elle exerce les types de champs et les règles de validation.",
+      "temporaryName": "Nom (champ de test)",
+      "temporaryEmail": "E-mail (champ de test)",
+      "temporaryPhone": "Téléphone (champ de test)",
+      "temporaryPreferred": "Moyen de contact préféré (champ de test)"
     },
     "project": {
       "title": "B · Votre projet",
@@ -60,7 +128,9 @@
     },
     "preset": {
       "title": "C · Type de site",
-      "intro": "Choisissez un point de départ : il ne remplit que les questions auxquelles vous n'avez pas encore répondu."
+      "intro": "Choisissez un point de départ : il ne remplit que les questions auxquelles vous n'avez pas encore répondu.",
+      "custom": "Partir de zéro",
+      "customSummary": "Aucun point de départ : vous répondez à chaque question vous-même."
     },
     "pages": {
       "title": "D · Pages et fonctionnalités",
@@ -80,18 +150,23 @@
     },
     "remarks": {
       "title": "H · Autre chose",
-      "intro": "Un espace libre : contraintes, idées, questions à poser au prestataire."
+      "intro": "Un espace libre : contraintes, idées, questions à poser au prestataire.",
+      "temporaryText": "Autre chose ? (champ de test)"
     }
   },
   "summary": {
     "title": "Votre cahier des charges",
     "subtitle": "Vérifiez les réponses, puis téléchargez le document.",
+    "createdOn": "Créé le {date}",
+    "nonContractual": "Document de besoins, non contractuel.",
+    "yes": "Oui",
     "downloadPdf": "Télécharger le PDF",
     "share": "Partager",
     "print": "Imprimer",
     "email": "Envoyer par e-mail",
     "copy": "Copier le texte",
     "clear": "Effacer mes données",
+    "cleared": "Vos données ont été effacées.",
     "emailNote": "L'e-mail ne transporte pas le PDF : téléchargez-le, puis joignez-le à votre message.",
     "back": "Revenir au questionnaire",
     "edit": "Modifier",

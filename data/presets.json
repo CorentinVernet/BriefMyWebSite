@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-14",
+  "provisional": true,
+  "estimated": true,
+  "note": "Orders of magnitude for the French market, in euros, VAT inclusive or exclusive not specified. A quote is always required. Values are provisional until a web professional validates them.",
+  "presets": [
+    {
+      "id": "one-page",
+      "nameKey": "presets.one-page.name",
+      "summaryKey": "presets.one-page.summary",
+      "budgetMin": 500,
+      "budgetMax": 2000,
+      "budgetSource": "France Num",
+      "values": {
+        "pages": ["home"]
+      }
+    },
+    {
+      "id": "showcase",
+      "nameKey": "presets.showcase.name",
+      "summaryKey": "presets.showcase.summary",
+      "budgetMin": 900,
+      "budgetMax": 5000,
+      "budgetSource": "France Num",
+      "values": {
+        "pages": ["home", "about", "services", "contact"]
+      }
+    },
+    {
+      "id": "portfolio",
+      "nameKey": "presets.portfolio.name",
+      "summaryKey": "presets.portfolio.summary",
+      "budgetMin": 500,
+      "budgetMax": 3000,
+      "budgetSource": "estimate",
+      "values": {
+        "pages": ["home", "portfolio", "about", "contact"]
+      }
+    },
+    {
+      "id": "blog",
+      "nameKey": "presets.blog.name",
+      "summaryKey": "presets.blog.summary",
+      "budgetMin": 500,
+      "budgetMax": 3000,
+      "budgetSource": "estimate",
+      "values": {
+        "pages": ["home", "blog", "about", "contact"]
+      }
+    },
+    {
+      "id": "shop",
+      "nameKey": "presets.shop.name",
+      "summaryKey": "presets.shop.summary",
+      "budgetMin": 3000,
+      "budgetMax": 10000,
+      "budgetSource": "France Num",
+      "values": {
+        "features": ["payment"],
+        "pages": ["home", "shop", "about", "contact"]
+      }
+    },
+    {
+      "id": "booking",
+      "nameKey": "presets.booking.name",
+      "summaryKey": "presets.booking.summary",
+      "budgetMin": 1500,
+      "budgetMax": 5000,
+      "budgetSource": "estimate",
+      "values": {
+        "features": ["booking"],
+        "pages": ["home", "booking", "about", "contact"]
+      }
+    },
+    {
+      "id": "association",
+      "nameKey": "presets.association.name",
+      "summaryKey": "presets.association.summary",
+      "budgetMin": 500,
+      "budgetMax": 3000,
+      "budgetSource": "estimate",
+      "values": {
+        "pages": ["home", "about", "events", "contact"]
+      }
+    }
+  ],
+  "monthly": [
+    {
+      "id": "simple-site",
+      "budgetMin": 10,
+      "budgetMax": 75,
+      "budgetSource": "estimate"
+    },
+    {
+      "id": "with-booking",
+      "budgetMin": 20,
+      "budgetMax": 100,
+      "budgetSource": "estimate"
+    },
+    {
+      "id": "shop",
+      "budgetMin": 30,
+      "budgetMax": 300,
+      "budgetSource": "estimate"
+    }
+  ]
+}

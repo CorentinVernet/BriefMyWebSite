@@ -39,7 +39,6 @@ let activeLanguage = FALLBACK_LANGUAGE;
 const baseText = new WeakMap();
 const baseAttributes = new WeakMap();
 let baseCaptured = false;
-let translatedSinceBoot = false;
 
 function captureBaseText(root) {
   if (baseCaptured) {
@@ -138,7 +137,22 @@ export async function loadBundle(language) {
     return null;
   }
   if (language === FALLBACK_LANGUAGE) {
-    return FALLBACK_LANGUAGE;
+    // The English text is in the page, but the engine also needs the keys as
+    // data (option lists, labels in JavaScript-built views): read the file once.
+    if (bundles.has(FALLBACK_LANGUAGE)) {
+      return bundles.get(FALLBACK_LANGUAGE);
+    }
+    try {
+      const response = await fetch(`${BASE_PATH}/${FALLBACK_LANGUAGE}.json`, { cache: "no-cache" });
+      if (!response.ok) {
+        return FALLBACK_LANGUAGE;
+      }
+      const bundle = await response.json();
+      bundles.set(FALLBACK_LANGUAGE, bundle);
+      return bundle;
+    } catch {
+      return FALLBACK_LANGUAGE;
+    }
   }
   if (bundles.has(language)) {
     return bundles.get(language);
@@ -186,6 +200,57 @@ export function t(key, variables = {}) {
 }
 
 /**
+ * Reads a raw value of the active bundle: an option list (`optionsKey`) is an
+ * object, not a sentence, so it cannot go through `t()`.
+ * @param {string} key
+ * @returns {unknown} the value, or undefined when the bundle has no such key.
+ */
+export function tRaw(key) {
+  const bundle = bundles.get(activeLanguage);
+  return bundle ? lookup(bundle, key) : undefined;
+}
+
+/**
+ * Locale used by Intl. The active language is always a supported code, so it is
+ * a valid BCP 47 tag; `pt` also covers `pt-BR` browsers.
+ * @returns {string}
+ */
+function locale() {
+  return activeLanguage;
+}
+
+/** Formatted number in the active language. */
+export function formatNumber(value, options = {}) {
+  try {
+    return new Intl.NumberFormat(locale(), options).format(value);
+  } catch {
+    return String(value);
+  }
+}
+
+/** Formatted date in the active language. */
+export function formatDate(value, options = { dateStyle: "long" }) {
+  const date = value instanceof Date ? value : new Date(value);
+  if (Number.isNaN(date.getTime())) {
+    return "";
+  }
+  try {
+    return new Intl.DateTimeFormat(locale(), options).format(date);
+  } catch {
+    return date.toISOString().slice(0, 10);
+  }
+}
+
+/** Formatted amount in euros, without decimals by default. */
+export function formatCurrency(value, currency = "EUR", options = { maximumFractionDigits: 0 }) {
+  try {
+    return new Intl.NumberFormat(locale(), { style: "currency", currency, ...options }).format(value);
+  } catch {
+    return `${value} ${currency}`;
+  }
+}
+
+/**
  * Applies the translations to the static markup:
  * - `data-i18n="key"` replaces the text of the element;
  * - `data-i18n-attr="attribute:key;other:key"` replaces attributes.
@@ -197,15 +262,12 @@ export function applyTranslations(root = document) {
 
   const bundle = bundles.get(activeLanguage);
   if (!bundle) {
-    // English: the markup already carries it. Restore it in case another
-    // language was applied before.
-    if (translatedSinceBoot) {
+    // No bundle for this language: the markup already carries the base text.
+    if (activeLanguage === FALLBACK_LANGUAGE) {
       restoreBaseText(root);
     }
     return;
   }
-
-  translatedSinceBoot = true;
 
   for (const element of root.querySelectorAll("[data-i18n]")) {
     const key = element.getAttribute("data-i18n");

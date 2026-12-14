@@ -1,17 +1,27 @@
 #!/usr/bin/env node
 /**
- * Development helper (never deployed): navigation test in a simulated browser.
+ * Development helper (never deployed): navigation and engine test in a
+ * simulated browser.
  *
  *   npm install      (once: jsdom is a development dependency)
  *   node tools/check-navigation.mjs
  *
  * jsdom does not run ES modules, so each module is read, its static imports are
  * turned into a synchronous lookup, and it is evaluated inside the jsdom window.
- * `fetch` is replaced by a local file reader and `matchMedia` by a deterministic
- * stub: no network and no real browser are needed.
+ * `fetch` is replaced by a local file reader, `matchMedia` by a deterministic
+ * stub, and the layout/dialog APIs jsdom does not implement are stubbed too, so
+ * the test exercises the site's logic and not jsdom's gaps.
  *
- * At this stage the test covers the skeleton: the page boots with no error,
- * exactly one of the three views is visible, and it is the landing page.
+ * Covers, on the real files:
+ * - one visible view per route, and the landing page at boot;
+ * - a step renders its heading, its fields and its progress;
+ * - validation blocks an empty required field and accepts a valid form;
+ * - "Previous" and "Next" move through the steps;
+ * - the answers reach the right storage (contact on the device, the rest per tab);
+ * - changing the language re-renders the visible step without losing the answers;
+ * - the summary lists the answers, with an "Edit" link per section;
+ * - erasing asks for confirmation, empties both storages and returns home;
+ * - a new tab resumes on the saved step.
  */
 
 import { readFileSync } from "node:fs";
@@ -22,12 +32,12 @@ const ROOT = process.cwd();
 const problems = [];
 
 function fail(message) {
-  console.error(`âœ— ${message}`);
+  console.error(`✗ ${message}`);
   problems.push(message);
 }
 
 function ok(message) {
-  console.log(`âœ“ ${message}`);
+  console.log(`✓ ${message}`);
 }
 
 function readLocal(relative) {
@@ -45,91 +55,64 @@ function localFetch(input) {
       text: () => Promise.resolve(body)
     });
   } catch {
-    return Promise.resolve({
-      ok: false,
-      status: 404,
-      json: () => Promise.resolve(null),
-      text: () => Promise.resolve("")
-    });
+    return Promise.resolve({ ok: false, status: 404, json: () => Promise.resolve(null), text: () => Promise.resolve("") });
   }
 }
 
 /**
- * Turns a module into a classic function body: static imports become a top-level
- * namespace lookup, and the exported names are returned at the end.
+ * Turns a module into a classic function body with synchronous imports.
+ * Exported functions and constants are listed so the caller can expose them.
+ * @param {string} source
+ * @returns {{ code: string, exported: string[] }}
  */
 function toClassicModule(source) {
+  const exported = [];
+
   let output = source.replace(
     /^\s*import\s*\{([\s\S]*?)\}\s*from\s*["']([^"']+)["'];?$/gm,
     (_match, names, specifier) => {
       const bindings = [];
       for (const raw of names.split(",")) {
         const pieces = raw.trim().split(/\s+as\s+/);
-        const imported = pieces[0].trim();
-        if (!imported) {
+        if (!pieces[0].trim()) {
           continue;
         }
-        const local = (pieces[1] ?? pieces[0]).trim();
-        bindings.push(local);
+        bindings.push((pieces[1] ?? pieces[0]).trim());
       }
       return `const { ${bindings.join(", ")} } = __require(${JSON.stringify(specifier)});`;
     }
   );
   output = output.replace(/^\s*import\s+[^;]+;?$/gm, "");
-  output = output.replace(/^\s*export\s+(async\s+)?(function|const|let|class)\s+([A-Za-z0-9_$]+)/gm, "$1$2 $3");
+  output = output.replace(
+    /^\s*export\s+(async\s+)?(function|const|let|class)\s+([A-Za-z0-9_$]+)/gm,
+    (_match, asyncKeyword, kind, name) => {
+      exported.push(name);
+      return `${asyncKeyword ?? ""}${kind} ${name}`;
+    }
+  );
   output = output.replace(/^\s*export\s*\{([\s\S]*?)\};?$/gm, "");
-  const exported = [...output.matchAll(/^\s*(?:async\s+)?function\s+([A-Za-z0-9_$]+)/gm)].map((match) => match[1]);
+
   return { code: output, exported };
 }
 
-/** Runs a module graph (app.js and its imports) inside the jsdom window. */
-function createModuleRunner(window) {
-  const cache = new Map();
-
-  function run(relativePath) {
-    const normalized = path.posix.normalize(relativePath.replace(/^\.\//, ""));
-    if (cache.has(normalized)) {
-      return cache.get(normalized);
-    }
-
-    const { code, exported } = toClassicModule(readLocal(normalized));
-    const namespace = {};
-    cache.set(normalized, namespace);
-
-    const requireShim = (specifier) => {
-      const target = path.posix.normalize(path.posix.join(path.posix.dirname(normalized), specifier));
-      return run(target);
-    };
-
-    const factory = new window.Function("__require", "window", "document", "fetch", `${code}\nreturn { ${exported.join(", ")} };`);
-    try {
-      Object.assign(namespace, factory(requireShim, window, window.document, window.fetch));
-    } catch (error) {
-      fail(`module ${normalized} failed: ${error.message}`);
-    }
-    return namespace;
-  }
-
-  return run;
-}
-
-async function main() {
-  const html = readLocal("index.html");
-
+/**
+ * Boots one simulated page: the classic scripts first, then the module graph.
+ * @param {{ url?: string, storage?: Record<string, string> }} [options]
+ * @returns {Promise<{ window: object, close: () => void }>}
+ */
+async function bootPage(options = {}) {
   const virtualConsole = new VirtualConsole();
   virtualConsole.on("jsdomError", (error) => fail(`jsdom error: ${error.message}`));
   virtualConsole.on("error", (message) => fail(`console.error: ${message}`));
 
-  const dom = new JSDOM(html, {
-    url: "http://localhost:8000/",
+  const dom = new JSDOM(readLocal("index.html"), {
+    url: options.url ?? "http://localhost:8000/",
     runScripts: "outside-only",
     pretendToBeVisual: true,
     virtualConsole
   });
-
   const { window } = dom;
 
-  // Deterministic environment: no stored choice, light theme, English browser.
   window.matchMedia = (query) => ({
     matches: false,
     media: query,
@@ -140,140 +123,301 @@ async function main() {
   });
   window.fetch = localFetch;
 
-  // 1. The classic boot scripts, in document order (module scripts are skipped
-  //    here: they cannot be evaluated as classic scripts).
+  // jsdom does not implement the layout APIs or the native dialogs: stub the
+  // ones the site calls.
+  window.scrollTo = () => {};
+  window.HTMLElement.prototype.scrollIntoView = () => {};
+  window.confirm = () => true;
+
+  if (options.storage) {
+    for (const [key, value] of Object.entries(options.storage)) {
+      window.sessionStorage.setItem(key, value);
+    }
+  }
+
   for (const script of window.document.querySelectorAll("script[src]:not([type])")) {
-    const source = readLocal(script.getAttribute("src"));
     try {
-      window.eval(source);
+      window.eval(readLocal(script.getAttribute("src")));
     } catch (error) {
       fail(`${script.getAttribute("src")} threw: ${error.message}`);
     }
   }
 
-  // 2. The modules.
-  const runModule = createModuleRunner(window);
-  let appModule = null;
-  for (const script of window.document.querySelectorAll('script[type="module"][src]')) {
-    try {
-      const result = runModule(script.getAttribute("src"));
-      if (script.getAttribute("src").endsWith("app.js")) {
-        appModule = result;
-      }
-    } catch (error) {
-      fail(`${script.getAttribute("src")} threw: ${error.message}\n${error.stack}`);
+  const cache = new Map();
+  const runModule = (relativePath) => {
+    const normalized = path.posix.normalize(relativePath.replace(/^\.\//, ""));
+    if (cache.has(normalized)) {
+      return cache.get(normalized);
     }
+    const { code, exported } = toClassicModule(readLocal(normalized));
+    const namespace = {};
+    cache.set(normalized, namespace);
+    const requireShim = (specifier) =>
+      runModule(path.posix.normalize(path.posix.join(path.posix.dirname(normalized), specifier)));
+    const factory = new window.Function(
+      "__require",
+      "window",
+      "document",
+      "fetch",
+      `${code}\nreturn { ${exported.join(", ")} };`
+    );
+    try {
+      Object.assign(namespace, factory(requireShim, window, window.document, window.fetch));
+    } catch (error) {
+      fail(`module ${normalized} failed: ${error.message}`);
+    }
+    return namespace;
+  };
+
+  for (const script of window.document.querySelectorAll('script[type="module"][src]')) {
+    runModule(script.getAttribute("src"));
   }
 
-  await new Promise((resolve) => window.setTimeout(resolve, 80));
+  await new Promise((resolve) => window.setTimeout(resolve, 150));
+  return { window, close: () => window.close() };
+}
 
-  // 3. What a visitor sees: exactly one view.
-  const views = [...window.document.querySelectorAll("#view-landing, #view-questionnaire, #view-summary")];
-  const visible = views.filter((view) => !view.hasAttribute("hidden"));
-  if (views.length !== 3) {
-    fail(`expected 3 views, found ${views.length}`);
-  } else if (visible.length !== 1) {
-    fail(`expected exactly 1 visible view, found ${visible.length}`);
-  } else if (visible[0].id !== "view-landing") {
-    fail(`expected the landing view, found "${visible[0].id}"`);
+const visibleViewIds = (window) =>
+  [...window.document.querySelectorAll("#view-landing, #view-questionnaire, #view-summary")]
+    .filter((view) => !view.hasAttribute("hidden"))
+    .map((view) => view.id);
+
+const wait = (window, ms = 80) => new Promise((resolve) => window.setTimeout(resolve, ms));
+
+/** Normalises the text of an element: whitespace and line breaks. */
+const textOf = (element) => (element ? element.textContent.replace(/\s+/g, " ").trim() : "");
+
+const goTo = async (window, hash) => {
+  window.location.hash = hash;
+  window.dispatchEvent(new window.HashChangeEvent("hashchange"));
+  await wait(window);
+};
+
+async function main() {
+  /* ---------- 1. Landing page ---------- */
+  const page = await bootPage();
+  const mainWindow = page.window;
+
+  const shown = visibleViewIds(mainWindow);
+  if (shown.length !== 1 || shown[0] !== "view-landing") {
+    fail(`expected only the landing view, found [${shown.join(", ")}]`);
   } else {
-    ok("exactly one view visible: the landing page");
+    ok("exactly one view visible at boot: the landing page");
   }
 
-  if (window.document.documentElement.hasAttribute("data-i18n-pending")) {
+  if (mainWindow.document.documentElement.hasAttribute("data-i18n-pending")) {
     fail("the page is still hidden by data-i18n-pending after boot");
   } else {
     ok("the page is revealed after boot");
   }
 
-  const lang = window.document.documentElement.getAttribute("lang");
-  if (lang !== "en") {
-    fail(`expected lang="en", found "${lang}"`);
+  /* ---------- 2. First step ---------- */
+  await goTo(mainWindow, "#/questionnaire");
+
+  const stepShown = visibleViewIds(mainWindow);
+  if (stepShown.length !== 1 || stepShown[0] !== "view-questionnaire") {
+    fail(`expected only the questionnaire view, found [${stepShown.join(", ")}]`);
   } else {
-    ok("language applied to <html>");
+    ok("the questionnaire route shows only the questionnaire view");
   }
 
-  const select = window.document.getElementById("language-select");
-  if (!select || select.options.length < 1) {
-    fail("the language selector is empty");
+  const heading = mainWindow.document.querySelector("#step-content h1");
+  if (textOf(heading) !== "A · Contact") {
+    fail(`unexpected step heading: "${textOf(heading)}"`);
   } else {
-    ok(`language selector carries ${select.options.length} option(s)`);
+    ok('the first step renders its heading "A · Contact"');
   }
 
-  const toggle = window.document.getElementById("theme-toggle");
-  if (!toggle || !toggle.hasAttribute("aria-pressed")) {
-    fail("the theme switch is not initialised");
+  const progressText = textOf(mainWindow.document.getElementById("progress-text"));
+  if (progressText !== "Step 1 of 8") {
+    fail(`unexpected progress text: "${progressText}"`);
   } else {
-    ok("theme switch initialised");
+    ok("the progress text counts the steps");
   }
 
-  if (!window.document.getElementById("confirm-dialog")) {
-    fail("the confirmation dialog is missing");
+  if (!mainWindow.location.hash.startsWith("#/step/contact")) {
+    fail(`the route was not replaced by the step: "${mainWindow.location.hash}"`);
   } else {
-    ok("confirmation dialog present");
+    ok("the route points at the first step");
   }
 
-  // 4. Language switch, without a reload and without losing the page state.
-  const heroTitle = () => window.document.querySelector('[data-i18n="hero.title"]').textContent.trim();
-  const englishTitle = heroTitle();
-  if (!englishTitle.startsWith("Describe your project")) {
-    fail(`unexpected English hero title: "${englishTitle}"`);
-  }
-
-  const languageSelect = window.document.getElementById("language-select");
-  languageSelect.value = "fr";
-  languageSelect.dispatchEvent(new window.Event("change", { bubbles: true }));
-  await new Promise((resolve) => window.setTimeout(resolve, 120));
-
-  if (window.document.documentElement.getAttribute("lang") !== "fr") {
-    fail(`after switching, expected lang="fr", found "${window.document.documentElement.getAttribute("lang")}"`);
+  const fields = mainWindow.document.querySelectorAll("#step-content .field");
+  if (fields.length < 4) {
+    fail(`expected at least 4 rendered fields, found ${fields.length}`);
   } else {
-    ok("switching language updates <html lang>");
+    ok(`${fields.length} fields rendered from data/questionnaire.json`);
   }
 
-  if (heroTitle() !== "Décrivez votre projet, obtenez un cahier des charges complet.") {
-    fail(`unexpected French hero title: "${heroTitle()}"`);
+  /* ---------- 3. Validation ---------- */
+  const form = mainWindow.document.getElementById("questionnaire-form");
+  const submit = () => form.dispatchEvent(new mainWindow.Event("submit", { bubbles: true, cancelable: true }));
+
+  submit();
+  await wait(mainWindow);
+  const error = mainWindow.document.querySelector('[data-path="contact.identity.fullName"] .field__error');
+  if (!error || error.hidden || textOf(error) === "") {
+    fail("submitting an empty required field did not show an error");
   } else {
-    ok("the visible text is translated in place (no reload)");
+    ok(`a required field blocks the step with a translated message ("${textOf(error)}")`);
+  }
+  if (mainWindow.location.hash !== "#/step/contact") {
+    fail(`the step changed despite the error: "${mainWindow.location.hash}"`);
   }
 
-  if (window.document.querySelector('[data-i18n="a11y.skipToContent"]').textContent.trim() !== "Aller au contenu principal") {
-    fail("the skip link is not translated");
+  const nameInput = mainWindow.document.querySelector('[data-path="contact.identity.fullName"] input');
+  nameInput.value = "Corentin VERNET";
+  nameInput.dispatchEvent(new mainWindow.Event("input", { bubbles: true }));
+  const emailInput = mainWindow.document.querySelector('[data-path="contact.identity.email"] input');
+  emailInput.value = "corentin.informatique89@gmail.com";
+  emailInput.dispatchEvent(new mainWindow.Event("input", { bubbles: true }));
+  await wait(mainWindow);
+
+  submit();
+  await wait(mainWindow, 400);
+
+  if (mainWindow.location.hash !== "#/step/project") {
+    fail(`a valid form did not advance: "${mainWindow.location.hash}"`);
   } else {
-    ok("translated attributes and text are applied together");
+    ok("a valid form advances to the next step");
   }
 
-  try {
-    if (window.localStorage.getItem("briefmywebsite.lang") !== "fr") {
-      fail("the chosen language is not remembered");
-    } else {
-      ok("the chosen language is remembered");
-    }
-  } catch (error) {
-    fail(`storage unavailable: ${error.message}`);
-  }
-
-  if (!window.location.search.includes("lang=fr")) {
-    fail(`the address bar does not carry the language: "${window.location.search}"`);
+  const secondHeading = mainWindow.document.querySelector("#step-content h1");
+  if (textOf(secondHeading) !== "B · Your project") {
+    fail(`unexpected second step heading: "${textOf(secondHeading)}"`);
   } else {
-    ok("the address bar carries ?lang=fr");
+    ok('the second step renders "B · Your project"');
   }
 
-  // Back to English: the switch is not a one-way street.
-  languageSelect.value = "en";
-  languageSelect.dispatchEvent(new window.Event("change", { bubbles: true }));
-  await new Promise((resolve) => window.setTimeout(resolve, 120));
-  if (heroTitle() !== englishTitle) {
-    fail(`switching back to English did not restore the text: "${heroTitle()}"`);
+  /* ---------- 4. Storage split ---------- */
+  const contact = JSON.parse(mainWindow.localStorage.getItem("briefmywebsite.contact") ?? "null");
+  const session = JSON.parse(mainWindow.sessionStorage.getItem("briefmywebsite.session") ?? "null");
+  if (!contact?.answers?.["contact.identity.fullName"]) {
+    fail("the contact answer was not written to localStorage");
   } else {
-    ok("switching back to English restores the text");
+    ok("the contact answers go to localStorage");
+  }
+  if (!session || session.currentStepId !== "project") {
+    fail(`the current step was not written to sessionStorage: ${JSON.stringify(session?.currentStepId)}`);
+  } else {
+    ok("the other answers and the current step go to sessionStorage");
   }
 
-  if (appModule) {
-    ok("the application module exposes its entry points");
+  /* ---------- 5. Previous ---------- */
+  mainWindow.document.getElementById("btn-prev").click();
+  await wait(mainWindow);
+  if (mainWindow.location.hash !== "#/step/contact") {
+    fail(`"Previous" did not go back: "${mainWindow.location.hash}"`);
+  } else {
+    ok('"Previous" goes back to the first step');
   }
 
-  window.close();
+  /* ---------- 6. Language change on the questionnaire ---------- */
+  const select = mainWindow.document.getElementById("language-select");
+  select.value = "fr";
+  select.dispatchEvent(new mainWindow.Event("change", { bubbles: true }));
+  await wait(mainWindow, 250);
+
+  const frenchProgress = textOf(mainWindow.document.getElementById("progress-text"));
+  if (frenchProgress !== "Étape 1 sur 8") {
+    fail(`the dynamic progress text did not follow the language: "${frenchProgress}"`);
+  } else {
+    ok("the visible step is re-rendered in French (dynamic text included)");
+  }
+
+  const frenchHeading = textOf(mainWindow.document.querySelector("#step-content h1"));
+  if (frenchHeading !== "A · Contact") {
+    fail(`unexpected French heading: "${frenchHeading}"`);
+  } else {
+    ok("the step heading is translated as well");
+  }
+
+  const nameAfter = mainWindow.document.querySelector('[data-path="contact.identity.fullName"] input')?.value;
+  if (nameAfter !== "Corentin VERNET") {
+    fail(`the answer was lost on a language change: "${nameAfter}"`);
+  } else {
+    ok("a language change keeps the answers");
+  }
+
+  select.value = "en";
+  select.dispatchEvent(new mainWindow.Event("change", { bubbles: true }));
+  await wait(mainWindow, 250);
+
+  /* ---------- 7. Summary ---------- */
+  await goTo(mainWindow, "#/summary");
+
+  const summaryShown = visibleViewIds(mainWindow);
+  if (summaryShown.length !== 1 || summaryShown[0] !== "view-summary") {
+    fail(`expected only the summary view, found [${summaryShown.join(", ")}]`);
+  } else {
+    ok("the summary route shows only the summary view");
+  }
+
+  const editLinks = mainWindow.document.querySelectorAll("#summary-content .summary__edit");
+  if (editLinks.length < 1) {
+    fail("the summary has no Edit link");
+  } else {
+    ok(`${editLinks.length} section(s) with an Edit link in the summary`);
+  }
+
+  if (!textOf(mainWindow.document.getElementById("summary-content")).includes("Corentin VERNET")) {
+    fail("the summary does not show the answers");
+  } else {
+    ok("the summary lists the answers");
+  }
+
+  /* ---------- 8. Erasing the data ---------- */
+  // jsdom does not implement the native <dialog> modal API, so the engine falls
+  // back to the native confirm box: the stub answers, and the test checks that
+  // erasing respects the answer.
+  mainWindow.confirm = () => false;
+  mainWindow.document.getElementById("summary-clear").click();
+  await wait(mainWindow, 250);
+
+  if (mainWindow.localStorage.getItem("briefmywebsite.contact") === null) {
+    fail("refusing the confirmation erased the data anyway");
+  } else {
+    ok("refusing the confirmation keeps the data");
+  }
+
+  mainWindow.confirm = () => true;
+  mainWindow.document.getElementById("summary-clear").click();
+  await wait(mainWindow, 250);
+
+  if (mainWindow.localStorage.getItem("briefmywebsite.contact") !== null) {
+    fail("the contact storage still holds data after erasing");
+  } else if (mainWindow.sessionStorage.getItem("briefmywebsite.session") !== null) {
+    fail("the session storage still holds data after erasing");
+  } else {
+    ok("erasing empties both storages");
+  }
+  if (mainWindow.location.hash !== "#/") {
+    fail(`erasing did not return home: "${mainWindow.location.hash}"`);
+  } else {
+    ok("erasing returns to the landing page");
+  }
+
+  page.close();
+
+  /* ---------- 9. A new tab: the saved step is resumed ---------- */
+  const savedSession = JSON.stringify({
+    version: 1,
+    savedAt: new Date().toISOString(),
+    currentStepId: "pages",
+    answers: { "contact.identity.fullName": { value: "Corentin VERNET" } }
+  });
+
+  const second = await bootPage({
+    url: "http://localhost:8000/#/questionnaire",
+    storage: { "briefmywebsite.session": savedSession }
+  });
+
+  const resumedHeading = second.window.document.querySelector("#step-content h1");
+  if (textOf(resumedHeading) !== "D · Pages and features") {
+    fail(`the saved step was not resumed: "${textOf(resumedHeading)}"`);
+  } else {
+    ok("a new tab resumes on the saved step");
+  }
+  second.close();
 }
 
 await main();
@@ -282,5 +426,5 @@ if (problems.length > 0) {
   console.error(`\n${problems.length} navigation problem(s) found.`);
   process.exitCode = 1;
 } else {
-  console.log("\nAll good: the skeleton boots and shows one view.");
+  console.log("\nAll good: routing, rendering, validation, storage and language.");
 }

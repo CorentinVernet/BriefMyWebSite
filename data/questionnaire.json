@@ -6,7 +6,60 @@
       "persistent": true,
       "titleKey": "steps.contact.title",
       "introKey": "steps.contact.intro",
-      "sections": []
+      "sections": [
+        {
+          "id": "identity",
+          "requireOneOf": ["email", "phone"],
+          "fields": [
+            {
+              "id": "noticeTemporary",
+              "type": "notice",
+              "textKey": "steps.contact.temporaryNotice"
+            },
+            {
+              "id": "fullName",
+              "type": "text",
+              "labelKey": "steps.contact.temporaryName",
+              "required": true,
+              "unknownAllowed": false,
+              "maxLength": 80,
+              "autocomplete": "name"
+            },
+            {
+              "id": "email",
+              "type": "email",
+              "labelKey": "steps.contact.temporaryEmail",
+              "maxLength": 120,
+              "autocomplete": "email",
+              "unknownAllowed": false
+            },
+            {
+              "id": "phone",
+              "type": "tel",
+              "labelKey": "steps.contact.temporaryPhone",
+              "maxLength": 30,
+              "autocomplete": "tel",
+              "unknownAllowed": false
+            },
+            {
+              "id": "preferredContact",
+              "type": "radio",
+              "labelKey": "steps.contact.temporaryPreferred",
+              "optionsKey": "questionnaire.options.contactMethods",
+              "unknownAllowed": false
+            }
+          ],
+          "requireTogether": {
+            "field": "preferredContact",
+            "map": {
+              "email": "email",
+              "phone": "phone",
+              "sms": "phone"
+            },
+            "messageKey": "validation.preferredContactMissing"
+          }
+        }
+      ]
     },
     {
       "id": "project",
@@ -48,7 +101,21 @@
       "id": "remarks",
       "titleKey": "steps.remarks.title",
       "introKey": "steps.remarks.intro",
-      "sections": []
+      "sections": [
+        {
+          "id": "remarks",
+          "fields": [
+            {
+              "id": "text",
+              "type": "textarea",
+              "labelKey": "steps.remarks.temporaryText",
+              "maxLength": 1000,
+              "rows": 5,
+              "unknownAllowed": false
+            }
+          ]
+        }
+      ]
     }
   ]
 }

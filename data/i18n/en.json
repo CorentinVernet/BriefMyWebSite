@@ -49,10 +49,78 @@
     "next": "Next",
     "finish": "Finish"
   },
+  "questionnaire": {
+    "progress": "Step {current} of {total}",
+    "choose": "Choose…",
+    "help": "Help on this question",
+    "unknown": "I don't know",
+    "noMaximum": "No maximum budget",
+    "addRepeat": "Add one",
+    "removeRepeat": "Remove",
+    "repeatItem": "Item {number}",
+    "options": {
+      "contactMethods": {
+        "email": "Email",
+        "phone": "Phone call",
+        "sms": "Text message"
+      }
+    }
+  },
+  "validation": {
+    "required": "This field is required.",
+    "email": "Enter a valid email address, like name@example.com.",
+    "phone": "Enter a valid phone number, with at least 6 digits.",
+    "url": "A link must start with http:// or https://.",
+    "range": "Enter a value between the minimum and the maximum.",
+    "tooLong": "This answer is too long.",
+    "oneContactRequired": "Leave an email address or a phone number so you can be reached.",
+    "preferredContactMissing": "Fill in the contact detail that matches the method you chose.",
+    "summary": "Some answers need your attention.",
+    "loadError": "The questionnaire could not be loaded. Check your connection, then reload the page."
+  },
+  "presets": {
+    "range": "Estimated range: {min} to {max}",
+    "provisionalBadge": "Provisional estimate",
+    "updatedOn": "Ranges updated on {date}",
+    "warning": "Orders of magnitude for the French market, VAT included or not unspecified. A quote from your provider always prevails.",
+    "one-page": {
+      "name": "One-page site",
+      "summary": "One page that presents the essentials: activity, offer and contact."
+    },
+    "showcase": {
+      "name": "Showcase site",
+      "summary": "Several pages that present the activity, its services and how to contact it."
+    },
+    "portfolio": {
+      "name": "Portfolio",
+      "summary": "A gallery of your work, with a page per project or per series."
+    },
+    "blog": {
+      "name": "Blog",
+      "summary": "Regular articles, organised by date and by theme."
+    },
+    "shop": {
+      "name": "Online shop",
+      "summary": "A catalogue, a basket and online payment: the most demanding project."
+    },
+    "booking": {
+      "name": "Booking site",
+      "summary": "A calendar to book a slot, with confirmation and reminders."
+    },
+    "association": {
+      "name": "Association site",
+      "summary": "Present the association, its events and its members, and collect sign-ups."
+    }
+  },
   "steps": {
     "contact": {
       "title": "A · Contact",
-      "intro": "So the web professional knows who is asking and how to reach you."
+      "intro": "So the web professional knows who is asking and how to reach you.",
+      "temporaryNotice": "Temporary test section: the real contact questions arrive in step 4. It exercises the field types and the validation rules.",
+      "temporaryName": "Name (test field)",
+      "temporaryEmail": "Email (test field)",
+      "temporaryPhone": "Phone (test field)",
+      "temporaryPreferred": "Preferred contact method (test field)"
     },
     "project": {
       "title": "B · Your project",
@@ -60,7 +128,9 @@
     },
     "preset": {
       "title": "C · Type of site",
-      "intro": "Pick a starting point: it only fills in the questions you have not answered yet."
+      "intro": "Pick a starting point: it only fills in the questions you have not answered yet.",
+      "custom": "Start from scratch",
+      "customSummary": "No starting point: you answer every question yourself."
     },
     "pages": {
       "title": "D · Pages and features",
@@ -80,18 +150,23 @@
     },
     "remarks": {
       "title": "H · Anything else",
-      "intro": "Free space: constraints, ideas, questions to ask your provider."
+      "intro": "Free space: constraints, ideas, questions to ask your provider.",
+      "temporaryText": "Anything else? (test field)"
     }
   },
   "summary": {
     "title": "Your brief",
     "subtitle": "Check the answers, then download the document.",
+    "createdOn": "Created on {date}",
+    "nonContractual": "Document of requirements, not a contract.",
+    "yes": "Yes",
     "downloadPdf": "Download the PDF",
     "share": "Share",
     "print": "Print",
     "email": "Send by email",
     "copy": "Copy the text",
     "clear": "Delete my data",
+    "cleared": "Your data has been erased.",
     "emailNote": "Email does not carry the PDF: download it, then attach it to your message.",
     "back": "Back to the questionnaire",
     "edit": "Edit",

@@ -49,7 +49,12 @@
 
 /* Controls */
 
-.field__control {
+.field__control,
+.field__control--slot input[type="text"],
+.field__control--slot input[type="email"],
+.field__control--slot input[type="tel"],
+.field__control--slot input[type="url"],
+.field__control--slot input[type="number"] {
   width: 100%;
   min-height: 2.75rem;
   padding: var(--space-2) var(--space-3);
@@ -108,9 +113,12 @@ select.field__control {
 
 .option__control {
   flex: 0 0 auto;
+  /* The visual box stays small; the touch target is the whole label row, which
+     is at least 44 px high. The padding grows the clickable area of the input
+     itself without shrinking the row. */
   width: 1.25rem;
   height: 1.25rem;
-  margin-block-start: 0.2rem;
+  margin-block-start: 0.15rem;
   accent-color: var(--color-accent);
 }
 
@@ -263,6 +271,20 @@ select.field__control {
   border-width: 2px;
 }
 
+/* Control slot: the wrapper around a single control */
+
+.field__control-slot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.field__unit {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
 /* Progress */
 
 .questionnaire__head {
@@ -272,7 +294,7 @@ select.field__control {
   margin-block-end: var(--space-5);
 }
 
-.questionnaire__progress {
+.step-progress {
   font-size: var(--text-sm);
   color: var(--color-text-muted);
 }
@@ -285,7 +307,7 @@ select.field__control {
 
 /* Actions */
 
-.questionnaire__actions {
+.step__actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
@@ -312,10 +334,50 @@ select.field__control {
   background-color: var(--color-surface);
 }
 
+.repeat__legend {
+  padding: 0 var(--space-2);
+  font-weight: var(--weight-semibold);
+}
+
 .repeat__remove {
   position: absolute;
   top: var(--space-2);
   right: var(--space-2);
+}
+
+/* Notice blocks: information, never an answer */
+
+.notice {
+  margin-block: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  font-size: var(--text-sm);
+}
+
+.notice--error {
+  border-color: var(--color-error);
+  color: var(--color-error);
+}
+
+/* Presets meta */
+
+.presets__meta,
+.presets__warning {
+  grid-column: 1 / -1;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.presets__warning {
+  margin-block-start: var(--space-2);
+}
+
+.preset__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
 }
 
 /* Slider with its numeric twin */
