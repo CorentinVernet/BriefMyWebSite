@@ -338,7 +338,7 @@ manually with `npx wrangler deploy`. The step-by-step guide is in
 - [x] Step 4 — Content A to H and presets
 - [x] Step 5 — Brief and exports (PDF, print, email, copy, share, erase)
 - [x] Step 6 — Privacy and legal pages
-- [ ] Step 7 — Security review
+- [x] Step 7 — Security review
 - [x] Step 8 — Other languages (es, de, it, pt)
 - [ ] Step 9 — Tests and polishing
 - [ ] Step 10 — Deployment guide

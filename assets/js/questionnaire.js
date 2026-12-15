@@ -295,6 +295,12 @@ function splitAnswers() {
 function scheduleSave() {
   window.clearTimeout(saveTimer);
   saveTimer = window.setTimeout(() => {
+    // Nothing answered (fresh visit, or everything just erased): keep the
+    // storages empty instead of writing empty records.
+    if (Object.keys(state.answers).length === 0) {
+      clearProgress();
+      return;
+    }
     saveProgress({ currentStepId: state.currentStepId, ...splitAnswers() });
   }, SAVE_DELAY_MS);
 }
