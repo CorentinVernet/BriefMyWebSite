@@ -94,11 +94,6 @@
         "yes": "Sí",
         "no": "No"
       },
-      "yesNoUnknown": {
-        "yes": "Sí",
-        "no": "No",
-        "unknown": "No lo sé"
-      },
       "yesNoCreate": {
         "yes": "Sí, ya tengo uno",
         "no": "No, no tengo",
@@ -303,6 +298,16 @@
         "6months": "En 6 meses",
         "later": "Sin fecha concreta",
         "unknown": "No lo sé"
+      },
+      "siteOrigin": {
+        "new": "Un sitio nuevo",
+        "redesign": "La renovación de un sitio existente"
+      },
+      "photoProviders": {
+        "me": "Las aporto yo",
+        "provider": "El proveedor las busca",
+        "together": "Juntos, con mi selección",
+        "unknown": "Aún no lo sé"
       }
     }
   },
@@ -413,7 +418,6 @@
       "otherPageHelp": "Nómbrala aquí, una página por línea si hace falta. El proveedor la colocará en la estructura.",
       "features": "¿Qué funcionalidades necesitas?",
       "featuresHelp": "Aparecen preguntas complementarias debajo para cada funcionalidad marcada. Una funcionalidad no marcada no forma parte del pliego.",
-      "contactForm": "¿El formulario de contacto necesita algo especial?",
       "formFields": "¿Qué campos debe tener el formulario?",
       "formFieldsHelp": "Nombre, correo, mensaje, teléfono, fecha deseada… Cuanto más simple es el formulario, más mensajes recibes.",
       "bookingSystem": "¿Cómo debe funcionar la reserva?",

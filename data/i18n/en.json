@@ -94,11 +94,6 @@
         "yes": "Yes",
         "no": "No"
       },
-      "yesNoUnknown": {
-        "yes": "Yes",
-        "no": "No",
-        "unknown": "I don't know"
-      },
       "yesNoCreate": {
         "yes": "Yes, I have one",
         "no": "No, I don't have one",
@@ -303,6 +298,16 @@
         "6months": "Within 6 months",
         "later": "No particular date",
         "unknown": "I don't know"
+      },
+      "siteOrigin": {
+        "new": "A new site",
+        "redesign": "A redesign of an existing site"
+      },
+      "photoProviders": {
+        "me": "I provide them",
+        "provider": "The provider finds them",
+        "together": "Together, with my selection",
+        "unknown": "I don't know yet"
       }
     }
   },
@@ -413,7 +418,6 @@
       "otherPageHelp": "Name it here, one page per line if needed. The provider will place it in the structure.",
       "features": "Which features do you need?",
       "featuresHelp": "Extra questions appear below for each feature you tick. A feature not ticked is not part of the brief.",
-      "contactForm": "Does the contact form need anything special?",
       "formFields": "Which fields should the form have?",
       "formFieldsHelp": "Name, email, message, phone, preferred date… The simpler the form, the more messages you get.",
       "bookingSystem": "How should the booking work?",

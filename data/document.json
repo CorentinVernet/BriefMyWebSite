@@ -161,11 +161,6 @@
         {
           "step": "pages",
           "section": "features",
-          "id": "contactForm"
-        },
-        {
-          "step": "pages",
-          "section": "features",
           "id": "bookingPayment"
         }
       ]
@@ -421,7 +416,8 @@
         "pages",
         "project"
       ],
-      "openPoints": true
+      "openPoints": true,
+      "fields": []
     }
   ],
   "excludeSteps": []

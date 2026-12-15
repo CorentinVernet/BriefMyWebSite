@@ -94,11 +94,6 @@
         "yes": "Ja",
         "no": "Nein"
       },
-      "yesNoUnknown": {
-        "yes": "Ja",
-        "no": "Nein",
-        "unknown": "Ich weiß es nicht"
-      },
       "yesNoCreate": {
         "yes": "Ja, ich habe eins",
         "no": "Nein, ich habe keins",
@@ -303,6 +298,16 @@
         "6months": "Innerhalb von 6 Monaten",
         "later": "Kein bestimmter Termin",
         "unknown": "Ich weiß es nicht"
+      },
+      "siteOrigin": {
+        "new": "Eine neue Website",
+        "redesign": "Die Überarbeitung einer bestehenden Website"
+      },
+      "photoProviders": {
+        "me": "Ich liefere sie",
+        "provider": "Der Dienstleister sucht sie",
+        "together": "Gemeinsam, mit meiner Auswahl",
+        "unknown": "Ich weiß es noch nicht"
       }
     }
   },
@@ -413,7 +418,6 @@
       "otherPageHelp": "Nennen Sie sie hier, bei Bedarf eine Seite pro Zeile. Der Dienstleister ordnet sie in die Struktur ein.",
       "features": "Welche Funktionen brauchen Sie?",
       "featuresHelp": "Unter jeder angekreuzten Funktion erscheinen Zusatzfragen. Eine nicht angekreuzte Funktion gehört nicht zum Lastenheft.",
-      "contactForm": "Muss das Kontaktformular etwas Besonderes können?",
       "formFields": "Welche Felder soll das Formular haben?",
       "formFieldsHelp": "Name, E-Mail, Nachricht, Telefon, Wunschtermin… Je einfacher das Formular, desto mehr Nachrichten erhalten Sie.",
       "bookingSystem": "Wie soll die Buchung funktionieren?",

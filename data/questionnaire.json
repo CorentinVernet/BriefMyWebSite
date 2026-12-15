@@ -9,7 +9,10 @@
       "sections": [
         {
           "id": "identity",
-          "requireOneOf": ["email", "phone"],
+          "requireOneOf": [
+            "email",
+            "phone"
+          ],
           "fields": [
             {
               "id": "notice",
@@ -131,7 +134,7 @@
               "id": "isRedesign",
               "type": "radio",
               "labelKey": "steps.project.isRedesign",
-              "optionsKey": "questionnaire.options.yesNo",
+              "optionsKey": "questionnaire.options.siteOrigin",
               "required": true,
               "unknownAllowed": false
             },
@@ -141,7 +144,16 @@
               "labelKey": "steps.project.currentUrl",
               "helpKey": "steps.project.currentUrlHelp",
               "maxLength": 300,
-              "showIf": { "any": [{ "field": "isRedesign", "in": ["yes"] }] },
+              "showIf": {
+                "any": [
+                  {
+                    "field": "isRedesign",
+                    "in": [
+                      "redesign"
+                    ]
+                  }
+                ]
+              },
               "unknownAllowed": false
             },
             {
@@ -151,7 +163,16 @@
               "helpKey": "steps.project.currentProblemsHelp",
               "maxLength": 800,
               "rows": 4,
-              "showIf": { "any": [{ "field": "isRedesign", "in": ["yes"] }] },
+              "showIf": {
+                "any": [
+                  {
+                    "field": "isRedesign",
+                    "in": [
+                      "redesign"
+                    ]
+                  }
+                ]
+              },
               "unknownAllowed": false
             },
             {
@@ -239,20 +260,22 @@
               "unknownAllowed": false
             },
             {
-              "id": "contactForm",
-              "type": "radio",
-              "labelKey": "steps.pages.contactForm",
-              "optionsKey": "questionnaire.options.yesNoUnknown",
-              "showIf": { "any": [{ "field": "features", "containsAny": ["form"] }] }
-            },
-            {
               "id": "formFields",
               "type": "textarea",
               "labelKey": "steps.pages.formFields",
               "helpKey": "steps.pages.formFieldsHelp",
               "maxLength": 400,
               "rows": 3,
-              "showIf": { "any": [{ "field": "features", "containsAny": ["form"] }] },
+              "showIf": {
+                "any": [
+                  {
+                    "field": "features",
+                    "containsAny": [
+                      "form"
+                    ]
+                  }
+                ]
+              },
               "unknownAllowed": false
             },
             {
@@ -261,14 +284,32 @@
               "labelKey": "steps.pages.bookingSystem",
               "helpKey": "steps.pages.bookingSystemHelp",
               "optionsKey": "questionnaire.options.bookingSystems",
-              "showIf": { "any": [{ "field": "features", "containsAny": ["booking"] }] }
+              "showIf": {
+                "any": [
+                  {
+                    "field": "features",
+                    "containsAny": [
+                      "booking"
+                    ]
+                  }
+                ]
+              }
             },
             {
               "id": "bookingPayment",
               "type": "radio",
               "labelKey": "steps.pages.bookingPayment",
               "optionsKey": "questionnaire.options.paymentTypes",
-              "showIf": { "any": [{ "field": "features", "containsAny": ["booking"] }] }
+              "showIf": {
+                "any": [
+                  {
+                    "field": "features",
+                    "containsAny": [
+                      "booking"
+                    ]
+                  }
+                ]
+              }
             },
             {
               "id": "members",
@@ -276,7 +317,16 @@
               "labelKey": "steps.pages.members",
               "helpKey": "steps.pages.membersHelp",
               "optionsKey": "questionnaire.options.memberAccess",
-              "showIf": { "any": [{ "field": "features", "containsAny": ["members"] }] }
+              "showIf": {
+                "any": [
+                  {
+                    "field": "features",
+                    "containsAny": [
+                      "members"
+                    ]
+                  }
+                ]
+              }
             },
             {
               "id": "newsletterTool",
@@ -284,7 +334,16 @@
               "labelKey": "steps.pages.newsletterTool",
               "helpKey": "steps.pages.newsletterToolHelp",
               "optionsKey": "questionnaire.options.newsletterTools",
-              "showIf": { "any": [{ "field": "features", "containsAny": ["newsletter"] }] }
+              "showIf": {
+                "any": [
+                  {
+                    "field": "features",
+                    "containsAny": [
+                      "newsletter"
+                    ]
+                  }
+                ]
+              }
             },
             {
               "id": "languages",
@@ -292,7 +351,16 @@
               "labelKey": "steps.pages.languages",
               "helpKey": "steps.pages.languagesHelp",
               "optionsKey": "questionnaire.options.siteLanguages",
-              "showIf": { "any": [{ "field": "features", "containsAny": ["multilingual"] }] }
+              "showIf": {
+                "any": [
+                  {
+                    "field": "features",
+                    "containsAny": [
+                      "multilingual"
+                    ]
+                  }
+                ]
+              }
             },
             {
               "id": "reviewsTool",
@@ -300,7 +368,16 @@
               "labelKey": "steps.pages.reviewsTool",
               "helpKey": "steps.pages.reviewsToolHelp",
               "optionsKey": "questionnaire.options.reviewsTools",
-              "showIf": { "any": [{ "field": "features", "containsAny": ["reviews"] }] }
+              "showIf": {
+                "any": [
+                  {
+                    "field": "features",
+                    "containsAny": [
+                      "reviews"
+                    ]
+                  }
+                ]
+              }
             },
             {
               "id": "mapPlace",
@@ -308,7 +385,16 @@
               "labelKey": "steps.pages.mapPlace",
               "helpKey": "steps.pages.mapPlaceHelp",
               "maxLength": 160,
-              "showIf": { "any": [{ "field": "features", "containsAny": ["map"] }] },
+              "showIf": {
+                "any": [
+                  {
+                    "field": "features",
+                    "containsAny": [
+                      "map"
+                    ]
+                  }
+                ]
+              },
               "unknownAllowed": false
             },
             {
@@ -317,7 +403,16 @@
               "labelKey": "steps.pages.socialNetworks",
               "helpKey": "steps.pages.socialNetworksHelp",
               "optionsKey": "questionnaire.options.socialNetworks",
-              "showIf": { "any": [{ "field": "features", "containsAny": ["social"] }] }
+              "showIf": {
+                "any": [
+                  {
+                    "field": "features",
+                    "containsAny": [
+                      "social"
+                    ]
+                  }
+                ]
+              }
             }
           ]
         },
@@ -365,7 +460,12 @@
               "unknownAllowed": false
             }
           ],
-          "showIf": { "field": "pages.features.features", "includes": ["payment"] }
+          "showIf": {
+            "field": "pages.features.features",
+            "includes": [
+              "payment"
+            ]
+          }
         }
       ]
     },
@@ -458,7 +558,7 @@
               "type": "radio",
               "labelKey": "steps.design.photosBy",
               "helpKey": "steps.design.photosByHelp",
-              "optionsKey": "questionnaire.options.contentProviders",
+              "optionsKey": "questionnaire.options.photoProviders",
               "unknownAllowed": false
             },
             {
@@ -500,7 +600,17 @@
               "labelKey": "steps.technical.domainName",
               "helpKey": "steps.technical.domainNameHelp",
               "maxLength": 120,
-              "showIf": { "any": [{ "field": "hasDomain", "in": ["yes", "wanted"] }] },
+              "showIf": {
+                "any": [
+                  {
+                    "field": "hasDomain",
+                    "in": [
+                      "yes",
+                      "wanted"
+                    ]
+                  }
+                ]
+              },
               "unknownAllowed": false
             },
             {

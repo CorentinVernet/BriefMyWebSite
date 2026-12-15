@@ -94,11 +94,6 @@
         "yes": "Oui",
         "no": "Non"
       },
-      "yesNoUnknown": {
-        "yes": "Oui",
-        "no": "Non",
-        "unknown": "Je ne sais pas"
-      },
       "yesNoCreate": {
         "yes": "Oui, j'en ai un",
         "no": "Non, je n'en ai pas",
@@ -303,6 +298,16 @@
         "6months": "Dans les 6 mois",
         "later": "Pas de date particulière",
         "unknown": "Je ne sais pas"
+      },
+      "siteOrigin": {
+        "new": "Un nouveau site",
+        "redesign": "La refonte d'un site existant"
+      },
+      "photoProviders": {
+        "me": "Je les fournis",
+        "provider": "Le prestataire les trouve",
+        "together": "Ensemble, avec ma sélection",
+        "unknown": "Je ne sais pas encore"
       }
     }
   },
@@ -413,7 +418,6 @@
       "otherPageHelp": "Nommez-la ici, une page par ligne si besoin. Le prestataire la placera dans l'arborescence.",
       "features": "De quelles fonctionnalités avez-vous besoin ?",
       "featuresHelp": "Des questions complémentaires apparaissent en dessous pour chaque fonctionnalité cochée. Une fonctionnalité non cochée ne fait pas partie du cahier des charges.",
-      "contactForm": "Le formulaire de contact doit-il avoir quelque chose de particulier ?",
       "formFields": "Quels champs doit contenir le formulaire ?",
       "formFieldsHelp": "Nom, e-mail, message, téléphone, date souhaitée… Plus le formulaire est simple, plus vous recevez de messages.",
       "bookingSystem": "Comment la réservation doit-elle fonctionner ?",
