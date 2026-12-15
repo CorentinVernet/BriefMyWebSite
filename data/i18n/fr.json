@@ -34,9 +34,34 @@
     "step3Text": "Il gagne du temps et répond avec un devis adapté, à partir de ses propres outils, tarifs et délais."
   },
   "privacy": {
-    "title": "Vos données restent avec vous",
+    "title": "Confidentialité",
     "text": "Vos réponses restent dans ce navigateur, sur cet appareil. Elles ne sont transmises à personne. Sur un ordinateur partagé, pensez à « Effacer mes données » quand vous avez terminé.",
-    "meta": "Ni compte, ni cookie, ni statistique, ni publicité."
+    "meta": "Ni compte, ni cookie, ni statistique, ni publicité.",
+    "metaTitle": "Confidentialité — BriefMyWebSite",
+    "lead": "Ce site conserve vos réponses dans votre navigateur. Rien ne nous est transmis : ni compte, ni cookie, ni statistique.",
+    "storedTitle": "Ce qui est stocké, et où",
+    "storedAnswers": "Vos réponses au questionnaire : dans ce navigateur, sur cet appareil.",
+    "storedContact": "Vos coordonnées (nom, structure, e-mail, téléphone, disponibilités) : dans le stockage local du navigateur, pour ne pas les ressaisir à la prochaine visite.",
+    "storedSession": "Les autres réponses : dans le stockage de session du navigateur, effacé dès que l'onglet est fermé.",
+    "storedPrefs": "Vos choix de thème et de langue : dans le stockage local du navigateur, sans expiration.",
+    "durationTitle": "Pendant combien de temps",
+    "durationContact": "Les coordonnées : 30 jours après la dernière visite, puis suppression automatique.",
+    "durationSession": "Les autres réponses : jusqu'à la fermeture de l'onglet.",
+    "durationExports": "Un PDF exporté ou une page imprimée : le site n'en conserve aucune copie.",
+    "notDoneTitle": "Ce que ce site ne fait jamais",
+    "notAccount": "Aucun compte, aucun mot de passe, aucun formulaire envoyé à un serveur.",
+    "notCookies": "Aucun cookie, aucune publicité, aucune statistique, aucun service tiers.",
+    "notSecrets": "Aucun mot de passe, identifiant, clé API ni donnée bancaire n'est jamais demandé : n'en saisissez jamais dans ce questionnaire.",
+    "briefTitle": "Le cahier des charges que vous exportez",
+    "briefText": "Le PDF est fabriqué dans votre navigateur ; il n'est jamais envoyé. Une fois téléchargé, le fichier vous appartient : il peut contenir votre nom et vos coordonnées, conservez-le comme tout autre document.",
+    "hostingTitle": "Hébergement",
+    "hostingText": "Le site est servi par Cloudflare, Inc. (101 Townsend Street, San Francisco, CA 94107, États-Unis). Comme tout hébergeur, Cloudflare traite les données techniques nécessaires à la livraison d'une page, dont votre adresse IP, et conserve des journaux de connexion.",
+    "hostingTodo": "Durée de conservation des journaux : à confirmer avec l'hébergeur.",
+    "eraseTitle": "Tout effacer",
+    "eraseText": "Utilisez le bouton ci-dessous, ou celui du pied de page de chaque page : les deux stockages sont vidés et vous revenez à l'accueil.",
+    "rightsTitle": "Vos droits",
+    "rightsText": "Les réponses ne quittant jamais votre navigateur, nous ne détenons aucune donnée personnelle vous concernant et il n'y a rien à rectifier, transmettre ou supprimer de notre côté. Vous gardez la main : vider les stockages, comme expliqué ci-dessus, suffit.",
+    "contactText": "Pour toute question sur cette page : corentin.informatique89@gmail.com"
   },
   "notFound": {
     "eyebrow": "Erreur 404",
@@ -590,5 +615,32 @@
     "privacy": "Confidentialité",
     "legal": "Mentions légales",
     "note": "Un site statique et gratuit. Aucune donnée n'est envoyée à un serveur."
+  },
+  "legalPage": {
+    "updated": "Dernière mise à jour : 15 décembre 2026.",
+    "metaTitle": "Confidentialité — BriefMyWebSite",
+    "metaDescription": "Ce que BriefMyWebSite stocke, où, pendant combien de temps, et ce qu'il ne fait jamais. Tout reste dans votre navigateur."
+  },
+  "legal": {
+    "metaTitle": "Mentions légales — BriefMyWebSite",
+    "title": "Mentions légales",
+    "publisherTitle": "Éditeur",
+    "publisherName": "Corentin VERNET, entrepreneur individuel.",
+    "publisherContact": "Contact : corentin.informatique89@gmail.com",
+    "publisherDirector": "Directeur de la publication : Corentin VERNET.",
+    "publisherNoAddress": "Aucune adresse postale n'est publiée : l'adresse de contact ci-dessus suffit pour joindre l'éditeur.",
+    "hostTitle": "Hébergeur",
+    "hostName": "Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis.",
+    "hostRole": "Le site est un ensemble de fichiers statiques servis par Cloudflare Workers. Il n'y a aucun serveur applicatif, aucune base de données et aucun compte.",
+    "dataTitle": "Données personnelles",
+    "dataText": "Les réponses saisies dans le questionnaire restent dans le navigateur du visiteur et ne sont jamais transmises à l'éditeur ni à un tiers. Elles servent uniquement à construire le cahier des charges, dans le navigateur, et à produire le PDF que le visiteur télécharge.",
+    "dataLink": "Comment les données sont stockées, et comment les effacer.",
+    "cookiesTitle": "Cookies et traceurs",
+    "cookiesText": "Aucun cookie, aucun identifiant publicitaire local, aucune statistique et aucune ressource tierce : le site ne charge que ses propres fichiers.",
+    "ipTitle": "Propriété intellectuelle",
+    "ipText": "Le code source de ce site est publié sous licence MIT. Les textes et l'identité visuelle appartiennent à leur auteur. Le cahier des charges produit par un visiteur appartient à ce visiteur.",
+    "liabilityTitle": "Responsabilité",
+    "liabilityText": "Le site est fourni en l'état, gratuitement et sans garantie. Le cahier des charges et les fourchettes de budget sont des ordres de grandeur : seul un devis d'un professionnel fait foi.",
+    "metaDescription": "Éditeur, hébergeur et propriété intellectuelle de BriefMyWebSite."
   }
 }

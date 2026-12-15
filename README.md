@@ -285,6 +285,30 @@ is true, the interface shows a **"Provisional estimate"** badge and the values
 are described as orders of magnitude to confirm with a quote. The values only
 ever change in that file, never in the code or the translations.
 
+## Privacy and legal pages
+
+Two static pages, reachable from the footer of every page:
+
+- **`privacy.html`** — what is stored (answers, contact details, theme,
+  language), where (the browser), for how long (contact details 30 days, the
+  rest until the tab closes), what is *not* done (cookies, analytics,
+  advertising, account, third-party request), what happens to the exported PDF,
+  hosting logs, how to erase everything, rights, contact.
+- **`legal.html`** — publisher, contact, publication director, hosting provider
+  (Cloudflare, Inc.), personal data, cookies, intellectual property, liability.
+
+Both are written in the six languages of the site, like every other page.
+
+**Still to be confirmed by Corentin before publication**, shown as an amber
+dashed block:
+
+| Where | What is needed |
+|---|---|
+| `privacy.html` — hosting logs | retention period to confirm with Cloudflare |
+
+No legal text was invented: the wording is factual (what the site does and does
+not do) and has to be validated by Corentin or by a professional before
+publication.
 ## Security
 
 - Strict CSP in `_headers`: `default-src 'self'`, no `unsafe-inline`, no
@@ -313,7 +337,7 @@ manually with `npx wrangler deploy`. The step-by-step guide is in
 - [x] Step 3 — Questionnaire engine
 - [x] Step 4 — Content A to H and presets
 - [x] Step 5 — Brief and exports (PDF, print, email, copy, share, erase)
-- [ ] Step 6 — Privacy and legal pages
+- [x] Step 6 — Privacy and legal pages
 - [ ] Step 7 — Security review
 - [x] Step 8 — Other languages (es, de, it, pt)
 - [ ] Step 9 — Tests and polishing

@@ -72,7 +72,7 @@ function cacheDom() {
   dom.copy = document.querySelector("#summary-copy");
   dom.footerClear = document.querySelector("#clear-data");
   dom.confirm = document.querySelector("#confirm-dialog");
-  dom.openers = document.querySelectorAll("#clear-data, #summary-clear");
+  dom.openers = document.querySelectorAll("#clear-data, #clear-data-inline, #clear-data-footer, #summary-clear");
 }
 
 function answerPath(step, section, field) {

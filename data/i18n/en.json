@@ -34,9 +34,34 @@
     "step3Text": "They save time and come back with a quote that fits, using their own tools, prices and lead times."
   },
   "privacy": {
-    "title": "Your data stays with you",
+    "title": "Privacy",
     "text": "Your answers stay in this browser, on this device. They are not sent to anyone. On a shared computer, use \"Delete my data\" when you are done.",
-    "meta": "No account, no cookies, no analytics, no advertising."
+    "meta": "No account, no cookies, no analytics, no advertising.",
+    "metaTitle": "Privacy — BriefMyWebSite",
+    "lead": "This site keeps your answers in your browser. Nothing is sent to us, and there is no account, no cookie and no analytics.",
+    "storedTitle": "What is stored, and where",
+    "storedAnswers": "Your answers to the questionnaire: in this browser, on this device.",
+    "storedContact": "Your contact details (name, organisation, email, phone, availability): in the browser's local storage, so a later visit does not have to retype them.",
+    "storedSession": "The other answers: in the browser's session storage, erased as soon as the tab is closed.",
+    "storedPrefs": "Your theme and language choices: in the browser's local storage, with no expiry.",
+    "durationTitle": "For how long",
+    "durationContact": "Contact details: 30 days after the last visit, then deleted automatically.",
+    "durationSession": "Other answers: until the tab is closed.",
+    "durationExports": "An exported PDF or printed page: not kept by the site at all.",
+    "notDoneTitle": "What this site never does",
+    "notAccount": "No account, no password, no form sent to a server.",
+    "notCookies": "No cookie, no advertising, no analytics, no third-party service.",
+    "notSecrets": "No password, identifier, API key or bank detail is ever requested: never type one into this questionnaire.",
+    "briefTitle": "The brief you export",
+    "briefText": "The PDF is built inside your browser; it is never uploaded. Once downloaded, the file is yours: it may contain your name and contact details, so keep it like any other document.",
+    "hostingTitle": "Hosting",
+    "hostingText": "The site is served by Cloudflare, Inc. (101 Townsend Street, San Francisco, CA 94107, United States). Like any web host, Cloudflare processes the technical data needed to deliver a page, including your IP address, and keeps connection logs.",
+    "hostingTodo": "Log retention period: to be confirmed with the host.",
+    "eraseTitle": "Erasing everything",
+    "eraseText": "Use the button below, or the one in the footer of every page: both storages are emptied and you return to the home page.",
+    "rightsTitle": "Your rights",
+    "rightsText": "Since the answers never leave your browser, we hold no personal data about you and there is nothing for us to rectify, port or delete on our side. You keep full control: clearing the storages, as described above, is enough.",
+    "contactText": "For any question about this page: corentin.informatique89@gmail.com"
   },
   "notFound": {
     "eyebrow": "Error 404",
@@ -590,5 +615,32 @@
     "privacy": "Privacy",
     "legal": "Legal notice",
     "note": "A free, static site. No data is sent to a server."
+  },
+  "legalPage": {
+    "updated": "Last updated: 15 December 2026.",
+    "metaTitle": "Privacy — BriefMyWebSite",
+    "metaDescription": "What BriefMyWebSite stores, where, for how long, and what it never does. Everything stays in your browser."
+  },
+  "legal": {
+    "metaTitle": "Legal notice — BriefMyWebSite",
+    "title": "Legal notice",
+    "publisherTitle": "Publisher",
+    "publisherName": "Corentin VERNET, sole trader.",
+    "publisherContact": "Contact: corentin.informatique89@gmail.com",
+    "publisherDirector": "Publication director: Corentin VERNET.",
+    "publisherNoAddress": "No postal address is published: the contact address above is enough to reach the publisher.",
+    "hostTitle": "Hosting provider",
+    "hostName": "Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, United States.",
+    "hostRole": "The site is a set of static files served by Cloudflare Workers. There is no application server, no database and no account.",
+    "dataTitle": "Personal data",
+    "dataText": "Answers typed in the questionnaire stay in the visitor's browser and are never transmitted to the publisher or to a third party. They are only used to build the brief, inside the browser, and to produce the PDF the visitor downloads.",
+    "dataLink": "How the data is stored, and how to erase it.",
+    "cookiesTitle": "Cookies and trackers",
+    "cookiesText": "No cookie, no local advertising identifier, no analytics and no third-party resource: the site loads only its own files.",
+    "ipTitle": "Intellectual property",
+    "ipText": "The source code of this site is published under the MIT licence. The texts and the visual identity belong to their author. The brief produced by a visitor belongs to that visitor.",
+    "liabilityTitle": "Liability",
+    "liabilityText": "The site is provided as is, free of charge and without warranty. The brief and the budget ranges are orders of magnitude: only a quote from a professional is binding.",
+    "metaDescription": "Publisher, hosting provider and intellectual property of BriefMyWebSite."
   }
 }

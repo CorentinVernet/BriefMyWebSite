@@ -1,0 +1,60 @@
+/* Static pages: privacy, legal notice and the 404 page. */
+
+.page {
+  padding-block: var(--space-7);
+  max-width: var(--measure);
+}
+
+.page__title {
+  font-size: var(--text-3xl);
+  margin-block-end: var(--space-3);
+}
+
+.page__lead {
+  font-size: var(--text-lg);
+  color: var(--color-text-muted);
+  margin-block-end: var(--space-6);
+}
+
+.page__section {
+  margin-block-end: var(--space-6);
+}
+
+.page__heading {
+  font-size: var(--text-xl);
+  margin-block-end: var(--space-3);
+}
+
+.page__list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding-inline-start: var(--space-5);
+}
+
+.page__list li {
+  max-width: var(--measure);
+}
+
+.page p {
+  margin-block-end: var(--space-3);
+}
+
+.page a {
+  overflow-wrap: anywhere;
+}
+
+.page__meta {
+  margin-block-start: var(--space-6);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+/* A point that still has to be confirmed by the publisher. */
+.page__todo {
+  padding: var(--space-3) var(--space-4);
+  border: 1px dashed var(--color-secondary);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" class="should-defer">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="legalPage.metaTitle">Privacy — BriefMyWebSite</title>
+  <meta name="description" data-i18n-attr="content:legalPage.metaDescription" content="What BriefMyWebSite stores, where, for how long, and what it never does. Everything stays in your browser.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#4338CA">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://briefmywebsite.corentin-informatique89.workers.dev/privacy.html">
+
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+
+  <script src="assets/js/theme-boot.js"></script>
+  <script src="assets/js/language-boot.js"></script>
+  <script type="module" src="assets/js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="a11y.skipToContent">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="./">
+        <svg class="brand__mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false">
+          <rect x="1" y="1" width="30" height="30" rx="8" fill="currentColor"></rect>
+          <path d="M12 9h6a5 5 0 0 1 0 10h-6z" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round"></path>
+          <path d="M12 19v4" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"></path>
+        </svg>
+        <span class="brand__name">BriefMyWebSite</span>
+      </a>
+
+      <div class="site-header__controls">
+        <label class="visually-hidden" for="language-select" data-i18n="header.language">Site language</label>
+        <select class="language-select" id="language-select" autocomplete="off">
+          <option value="en" data-language-option="en">English</option>
+        </select>
+
+        <button class="theme-toggle" type="button" id="theme-toggle" data-i18n-attr="aria-label:header.darkTheme">
+          <svg class="theme-toggle__icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+            <path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7"
+                  fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+          </svg>
+          <span class="theme-toggle__label" data-i18n="header.darkTheme">Dark theme</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container page">
+    <h1 class="page__title" data-i18n="privacy.title">Privacy</h1>
+    <p class="page__lead" data-i18n="privacy.lead">This site keeps your answers in your browser. Nothing is sent to us, and there is no account, no cookie and no analytics.</p>
+
+    <section class="page__section">
+      <h2 class="page__heading" data-i18n="privacy.storedTitle">What is stored, and where</h2>
+      <ul class="page__list">
+        <li data-i18n="privacy.storedAnswers">Your answers to the questionnaire: in this browser, on this device.</li>
+        <li data-i18n="privacy.storedContact">Your contact details (name, organisation, email, phone, availability): in the browser's local storage, so a later visit does not have to retype them.</li>
+        <li data-i18n="privacy.storedSession">The other answers: in the browser's session storage, erased as soon as the tab is closed.</li>
+        <li data-i18n="privacy.storedPrefs">Your theme and language choices: in the browser's local storage, with no expiry.</li>
+      </ul>
+    </section>
+
+    <section class="page__section">
+      <h2 class="page__heading" data-i18n="privacy.durationTitle">For how long</h2>
+      <ul class="page__list">
+        <li data-i18n="privacy.durationContact">Contact details: 30 days after the last visit, then deleted automatically.</li>
+        <li data-i18n="privacy.durationSession">Other answers: until the tab is closed.</li>
+        <li data-i18n="privacy.durationExports">An exported PDF or printed page: not kept by the site at all.</li>
+      </ul>
+    </section>
+
+    <section class="page__section">
+      <h2 class="page__heading" data-i18n="privacy.notDoneTitle">What this site never does</h2>
+      <ul class="page__list">
+        <li data-i18n="privacy.notAccount">No account, no password, no form sent to a server.</li>
+        <li data-i18n="privacy.notCookies">No cookie, no advertising, no analytics, no third-party service.</li>
+        <li data-i18n="privacy.notSecrets">No password, identifier, API key or bank detail is ever requested: never type one into this questionnaire.</li>
+      </ul>
+    </section>
+
+    <section class="page__section">
+      <h2 class="page__heading" data-i18n="privacy.briefTitle">The brief you export</h2>
+      <p data-i18n="privacy.briefText">The PDF is built inside your browser; it is never uploaded. Once downloaded, the file is yours: it may contain your name and contact details, so keep it like any other document.</p>
+    </section>
+
+    <section class="page__section">
+      <h2 class="page__heading" data-i18n="privacy.hostingTitle">Hosting</h2>
+      <p data-i18n="privacy.hostingText">The site is served by Cloudflare, Inc. (101 Townsend Street, San Francisco, CA 94107, United States). Like any web host, Cloudflare processes the technical data needed to deliver a page, including your IP address, and keeps connection logs.</p>
+      <p class="page__todo" data-i18n="privacy.hostingTodo">Log retention period: to be confirmed with the host.</p>
+    </section>
+
+    <section class="page__section">
+      <h2 class="page__heading" data-i18n="privacy.eraseTitle">Erasing everything</h2>
+      <p data-i18n="privacy.eraseText">Use the button below, or the one in the footer of every page: both storages are emptied and you return to the home page.</p>
+      <p><button class="button button--danger" type="button" id="clear-data-inline" data-i18n="summary.clear">Delete my data</button></p>
+    </section>
+
+    <section class="page__section">
+      <h2 class="page__heading" data-i18n="privacy.rightsTitle">Your rights</h2>
+      <p data-i18n="privacy.rightsText">Since the answers never leave your browser, we hold no personal data about you and there is nothing for us to rectify, port or delete on our side. You keep full control: clearing the storages, as described above, is enough.</p>
+      <p data-i18n="privacy.contactText">For any question about this page: corentin.informatique89@gmail.com</p>
+    </section>
+
+    <p class="page__meta" data-i18n="legalPage.updated">Last updated: 15 December 2026.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p class="site-footer__brand" data-i18n="footer.brand">BriefMyWebSite</p>
+      <nav class="site-footer__nav" aria-label="Legal information" data-i18n-attr="aria-label:footer.navLabel">
+        <a href="privacy.html" aria-current="page" data-i18n="footer.privacy">Privacy</a>
+        <a href="legal.html" data-i18n="footer.legal">Legal notice</a>
+      </nav>
+      <p class="site-footer__text" data-i18n="footer.note">
+        A free, static site. No data is sent to a server.
+      </p>
+      <p><button class="button button--ghost button--small" type="button" id="clear-data" data-i18n="summary.clear">Delete my data</button></p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -34,9 +34,34 @@
     "step3Text": "Sie spart Zeit und antwortet mit einem passenden Angebot, mit eigenen Werkzeugen, Preisen und Fristen."
   },
   "privacy": {
-    "title": "Ihre Daten bleiben bei Ihnen",
+    "title": "Datenschutz",
     "text": "Ihre Antworten bleiben in diesem Browser, auf diesem Gerät. Sie werden an niemanden gesendet. Nutzen Sie auf einem gemeinsam genutzten Rechner am Ende „Meine Daten löschen“.",
-    "meta": "Kein Konto, keine Cookies, keine Statistik, keine Werbung."
+    "meta": "Kein Konto, keine Cookies, keine Statistik, keine Werbung.",
+    "metaTitle": "Datenschutz — BriefMyWebSite",
+    "lead": "Diese Website speichert Ihre Antworten in Ihrem Browser. Uns wird nichts übermittelt: kein Konto, keine Cookies, keine Statistik.",
+    "storedTitle": "Was gespeichert wird und wo",
+    "storedAnswers": "Ihre Antworten im Fragebogen: in diesem Browser, auf diesem Gerät.",
+    "storedContact": "Ihre Kontaktdaten (Name, Organisation, E-Mail, Telefon, Erreichbarkeit): im lokalen Speicher des Browsers, damit Sie sie beim nächsten Besuch nicht erneut eingeben müssen.",
+    "storedSession": "Die übrigen Antworten: im Sitzungsspeicher des Browsers, gelöscht beim Schließen des Tabs.",
+    "storedPrefs": "Ihre Design- und Spracheinstellungen: im lokalen Speicher des Browsers, ohne Ablaufdatum.",
+    "durationTitle": "Wie lange",
+    "durationContact": "Kontaktdaten: 30 Tage nach dem letzten Besuch, danach automatisch gelöscht.",
+    "durationSession": "Übrige Antworten: bis zum Schließen des Tabs.",
+    "durationExports": "Ein exportiertes PDF oder eine gedruckte Seite: die Website behält keine Kopie.",
+    "notDoneTitle": "Was diese Website nie tut",
+    "notAccount": "Kein Konto, kein Passwort, kein an einen Server gesendetes Formular.",
+    "notCookies": "Keine Cookies, keine Werbung, keine Statistik, kein Dienst eines Dritten.",
+    "notSecrets": "Es wird nie ein Passwort, eine Kennung, ein API-Schlüssel oder eine Bankangabe verlangt: geben Sie keine davon in diesen Fragebogen ein.",
+    "briefTitle": "Das Lastenheft, das Sie exportieren",
+    "briefText": "Das PDF wird in Ihrem Browser erstellt und nie hochgeladen. Nach dem Herunterladen gehört die Datei Ihnen: sie kann Ihren Namen und Ihre Kontaktdaten enthalten, bewahren Sie sie wie jedes andere Dokument auf.",
+    "hostingTitle": "Hosting",
+    "hostingText": "Die Website wird von Cloudflare, Inc. (101 Townsend Street, San Francisco, CA 94107, USA) bereitgestellt. Wie jeder Webhoster verarbeitet Cloudflare die technischen Daten, die zur Auslieferung einer Seite nötig sind, einschließlich Ihrer IP-Adresse, und führt Verbindungsprotokolle.",
+    "hostingTodo": "Aufbewahrungsdauer der Protokolle: mit dem Hoster zu klären.",
+    "eraseTitle": "Alles löschen",
+    "eraseText": "Nutzen Sie die Schaltfläche unten oder die im Fuß jeder Seite: beide Speicher werden geleert und Sie kehren zur Startseite zurück.",
+    "rightsTitle": "Ihre Rechte",
+    "rightsText": "Da die Antworten Ihren Browser nie verlassen, liegen uns keine personenbezogenen Daten über Sie vor und es gibt bei uns nichts zu berichtigen, zu übertragen oder zu löschen. Sie behalten die Kontrolle: die Speicher zu leeren, wie oben beschrieben, genügt.",
+    "contactText": "Bei Fragen zu dieser Seite: corentin.informatique89@gmail.com"
   },
   "notFound": {
     "eyebrow": "Fehler 404",
@@ -590,5 +615,32 @@
     "privacy": "Datenschutz",
     "legal": "Impressum",
     "note": "Eine kostenlose, statische Website. Es werden keine Daten an einen Server gesendet."
+  },
+  "legalPage": {
+    "updated": "Zuletzt aktualisiert: 15. Dezember 2026.",
+    "metaTitle": "Datenschutz — BriefMyWebSite",
+    "metaDescription": "Was BriefMyWebSite speichert, wo, wie lange und was es nie tut. Alles bleibt in Ihrem Browser."
+  },
+  "legal": {
+    "metaTitle": "Impressum — BriefMyWebSite",
+    "title": "Impressum",
+    "publisherTitle": "Anbieter",
+    "publisherName": "Corentin VERNET, Einzelunternehmer.",
+    "publisherContact": "Kontakt: corentin.informatique89@gmail.com",
+    "publisherDirector": "Verantwortlich für den Inhalt: Corentin VERNET.",
+    "publisherNoAddress": "Es wird keine Postanschrift veröffentlicht: die Kontaktadresse oben genügt, um den Anbieter zu erreichen.",
+    "hostTitle": "Hosting-Anbieter",
+    "hostName": "Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, USA.",
+    "hostRole": "Die Website besteht aus statischen Dateien, die von Cloudflare Workers ausgeliefert werden. Es gibt keinen Anwendungsserver, keine Datenbank und kein Konto.",
+    "dataTitle": "Personenbezogene Daten",
+    "dataText": "Im Fragebogen eingegebene Antworten bleiben im Browser des Besuchers und werden nie an den Anbieter oder an Dritte übermittelt. Sie dienen nur dazu, das Lastenheft im Browser zu erstellen und das heruntergeladene PDF zu erzeugen.",
+    "dataLink": "Wie die Daten gespeichert und wie sie gelöscht werden.",
+    "cookiesTitle": "Cookies und Tracker",
+    "cookiesText": "Keine Cookies, keine lokale Werbe-Kennung, keine Statistik und keine Ressourcen Dritter: die Website lädt nur ihre eigenen Dateien.",
+    "ipTitle": "Urheberrecht",
+    "ipText": "Der Quellcode dieser Website wird unter der MIT-Lizenz veröffentlicht. Texte und visuelle Identität gehören ihrem Autor. Das von einem Besucher erstellte Lastenheft gehört diesem Besucher.",
+    "liabilityTitle": "Haftung",
+    "liabilityText": "Die Website wird unentgeltlich und ohne Gewähr bereitgestellt. Lastenheft und Budgetspielräume sind Größenordnungen: verbindlich ist nur ein Angebot eines Fachbetriebs.",
+    "metaDescription": "Anbieter, Hosting und Urheberrecht von BriefMyWebSite."
   }
 }

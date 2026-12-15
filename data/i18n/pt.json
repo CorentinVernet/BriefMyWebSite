@@ -34,9 +34,34 @@
     "step3Text": "Ganha tempo e responde com um orçamento adequado, usando as suas próprias ferramentas, preços e prazos."
   },
   "privacy": {
-    "title": "Os seus dados ficam consigo",
+    "title": "Privacidade",
     "text": "As suas respostas ficam neste navegador, neste dispositivo. Não são enviadas a ninguém. Num computador partilhado, use «Eliminar os meus dados» no final.",
-    "meta": "Sem conta, sem cookies, sem estatísticas, sem publicidade."
+    "meta": "Sem conta, sem cookies, sem estatísticas, sem publicidade.",
+    "metaTitle": "Privacidade — BriefMyWebSite",
+    "lead": "Este site guarda as suas respostas no seu navegador. Nada nos é transmitido: sem conta, sem cookies, sem estatísticas.",
+    "storedTitle": "O que é guardado e onde",
+    "storedAnswers": "As suas respostas ao questionário: neste navegador, neste dispositivo.",
+    "storedContact": "Os seus dados de contacto (nome, organização, e-mail, telefone, disponibilidade): no armazenamento local do navegador, para não os escrever de novo.",
+    "storedSession": "As outras respostas: no armazenamento de sessão do navegador, apagado ao fechar o separador.",
+    "storedPrefs": "As suas escolhas de tema e idioma: no armazenamento local do navegador, sem expiração.",
+    "durationTitle": "Durante quanto tempo",
+    "durationContact": "Os dados de contacto: 30 dias após a última visita e depois eliminados automaticamente.",
+    "durationSession": "As outras respostas: até fechar o separador.",
+    "durationExports": "Um PDF exportado ou uma página impressa: o site não guarda qualquer cópia.",
+    "notDoneTitle": "O que este site nunca faz",
+    "notAccount": "Sem conta, sem palavra-passe e sem qualquer formulário enviado a um servidor.",
+    "notCookies": "Sem cookies, sem publicidade, sem estatísticas e sem serviços de terceiros.",
+    "notSecrets": "Nunca é pedida uma palavra-passe, um identificador, uma chave API ou um dado bancário: não introduza nenhum neste questionário.",
+    "briefTitle": "O caderno de encargos que exporta",
+    "briefText": "O PDF é criado no seu navegador; nunca é carregado. Depois de descarregado, o ficheiro é seu: pode conter o seu nome e os seus dados de contacto, guarde-o como qualquer outro documento.",
+    "hostingTitle": "Alojamento",
+    "hostingText": "O site é servido pela Cloudflare, Inc. (101 Townsend Street, San Francisco, CA 94107, Estados Unidos). Como qualquer fornecedor, a Cloudflare trata os dados técnicos necessários para entregar uma página, incluindo o seu endereço IP, e conserva registos de ligação.",
+    "hostingTodo": "Prazo de conservação dos registos: a confirmar com o fornecedor.",
+    "eraseTitle": "Eliminar tudo",
+    "eraseText": "Use o botão abaixo, ou o do rodapé de qualquer página: os dois armazenamentos são esvaziados e volta ao início.",
+    "rightsTitle": "Os seus direitos",
+    "rightsText": "Como as respostas nunca saem do seu navegador, não temos quaisquer dados pessoais seus e não há nada para retificar, transmitir ou eliminar do nosso lado. Mantém o controlo: basta esvaziar os armazenamentos, como explicado acima.",
+    "contactText": "Para qualquer questão sobre esta página: corentin.informatique89@gmail.com"
   },
   "notFound": {
     "eyebrow": "Erro 404",
@@ -590,5 +615,32 @@
     "privacy": "Privacidade",
     "legal": "Informações legais",
     "note": "Um site estático e gratuito. Nenhum dado é enviado a um servidor."
+  },
+  "legalPage": {
+    "updated": "Última atualização: 15 de dezembro de 2026.",
+    "metaTitle": "Privacidade — BriefMyWebSite",
+    "metaDescription": "O que o BriefMyWebSite guarda, onde, durante quanto tempo e o que nunca faz. Tudo fica no seu navegador."
+  },
+  "legal": {
+    "metaTitle": "Informações legais — BriefMyWebSite",
+    "title": "Informações legais",
+    "publisherTitle": "Editor",
+    "publisherName": "Corentin VERNET, empresário individual.",
+    "publisherContact": "Contacto: corentin.informatique89@gmail.com",
+    "publisherDirector": "Diretor da publicação: Corentin VERNET.",
+    "publisherNoAddress": "Não é publicada qualquer morada postal: o endereço de contacto acima basta para contactar o editor.",
+    "hostTitle": "Fornecedor de alojamento",
+    "hostName": "Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, Estados Unidos.",
+    "hostRole": "O site é um conjunto de ficheiros estáticos servidos pelo Cloudflare Workers. Não há servidor de aplicações, nem base de dados, nem conta.",
+    "dataTitle": "Dados pessoais",
+    "dataText": "As respostas escritas no questionário ficam no navegador do visitante e nunca são transmitidas ao editor nem a terceiros. Servem apenas para construir o caderno de encargos, no navegador, e para produzir o PDF que o visitante descarrega.",
+    "dataLink": "Como os dados são guardados e como os eliminar.",
+    "cookiesTitle": "Cookies e rastreadores",
+    "cookiesText": "Sem cookies, sem identificador publicitário local, sem estatísticas e sem recursos de terceiros: o site carrega apenas os seus próprios ficheiros.",
+    "ipTitle": "Propriedade intelectual",
+    "ipText": "O código-fonte deste site é publicado com licença MIT. Os textos e a identidade visual pertencem ao seu autor. O caderno de encargos produzido por um visitante pertence a esse visitante.",
+    "liabilityTitle": "Responsabilidade",
+    "liabilityText": "O site é fornecido tal como está, gratuitamente e sem garantia. O caderno de encargos e os intervalos de orçamento são ordens de grandeza: só um orçamento profissional é vinculativo.",
+    "metaDescription": "Editor, fornecedor de alojamento e propriedade intelectual do BriefMyWebSite."
   }
 }
