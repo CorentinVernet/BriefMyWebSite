@@ -326,8 +326,16 @@ publication.
 The site is a plain static folder served by **Cloudflare Workers**: no build
 step, the repository root is what gets published. Cloudflare Workers Builds
 deploys automatically on every push to `main`; `wrangler` can also publish
-manually with `npx wrangler deploy`. The step-by-step guide is in
-`docs/deployment.md`.
+manually with `npx wrangler deploy`.
+
+The guide is in [docs/deployment.md](docs/deployment.md): the Worker settings,
+publishing by hand, what is published and what is not, moving to a custom domain
+later (with the exact files to update), what to verify after each deployment,
+rollback and troubleshooting.
+
+> **Domain name:** not registered yet. The canonical links, the Open Graph tags,
+> `sitemap.xml` and `robots.txt` point to the `workers.dev` address on
+> purpose, until a domain is bought.
 
 ## Roadmap
 
@@ -341,7 +349,7 @@ manually with `npx wrangler deploy`. The step-by-step guide is in
 - [x] Step 7 — Security review
 - [x] Step 8 — Other languages (es, de, it, pt)
 - [x] Step 9 — Tests and polishing
-- [ ] Step 10 — Deployment guide
+- [x] Step 10 — Deployment guide
 
 ## Tests
 
