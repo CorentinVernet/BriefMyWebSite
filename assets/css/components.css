@@ -5,6 +5,7 @@
 .brand {
   display: inline-flex;
   align-items: center;
+  min-height: 2.75rem;
   gap: var(--space-3);
   color: var(--color-text);
   font-weight: var(--weight-semibold);

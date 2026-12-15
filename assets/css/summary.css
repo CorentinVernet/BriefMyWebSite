@@ -39,6 +39,11 @@
 }
 
 .summary__edit {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: var(--space-2);
+  margin-inline-end: calc(-1 * var(--space-2));
   font-size: var(--text-sm);
   font-weight: var(--weight-medium);
 }
@@ -90,6 +95,12 @@
   margin-block: var(--space-2);
   font-size: var(--text-sm);
   color: var(--color-text-muted);
+}
+
+.summary__back a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
 }
 
 /* The brief itself: a print-like document on screen too */

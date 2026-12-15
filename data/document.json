@@ -31,6 +31,46 @@
           "step": "contact",
           "section": "identity",
           "id": "fullName"
+        },
+        {
+          "step": "contact",
+          "section": "identity",
+          "id": "email"
+        },
+        {
+          "step": "contact",
+          "section": "identity",
+          "id": "phone"
+        },
+        {
+          "step": "contact",
+          "section": "identity",
+          "id": "preferredContact"
+        },
+        {
+          "step": "contact",
+          "section": "identity",
+          "id": "availability"
+        },
+        {
+          "step": "project",
+          "section": "existing",
+          "id": "isRedesign"
+        },
+        {
+          "step": "project",
+          "section": "existing",
+          "id": "currentUrl"
+        },
+        {
+          "step": "project",
+          "section": "existing",
+          "id": "currentProblems"
+        },
+        {
+          "step": "project",
+          "section": "existing",
+          "id": "competitors"
         }
       ]
     },
@@ -117,6 +157,16 @@
           "step": "pages",
           "section": "features",
           "id": "socialNetworks"
+        },
+        {
+          "step": "pages",
+          "section": "features",
+          "id": "contactForm"
+        },
+        {
+          "step": "pages",
+          "section": "features",
+          "id": "bookingPayment"
         }
       ]
     },

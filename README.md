@@ -340,8 +340,16 @@ manually with `npx wrangler deploy`. The step-by-step guide is in
 - [x] Step 6 — Privacy and legal pages
 - [x] Step 7 — Security review
 - [x] Step 8 — Other languages (es, de, it, pt)
-- [ ] Step 9 — Tests and polishing
+- [x] Step 9 — Tests and polishing
 - [ ] Step 10 — Deployment guide
+
+## Tests
+
+The measured results, the problems found and fixed, and everything that still
+has to be checked by hand are in [docs/tests.md](docs/tests.md): 48 layout
+measurements (4 widths × 2 themes × 6 views), the complete journey from step A to
+the exported PDF in French and English, the six languages, and the security
+measurements.
 
 ## Known limitations
 

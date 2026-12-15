@@ -216,7 +216,9 @@ export function tRaw(key) {
  * @returns {string}
  */
 function locale() {
-  return activeLanguage;
+  // English uses the day-month-year order, like the five other languages: the
+  // audience is European and a date must read the same way everywhere.
+  return activeLanguage === "en" ? "en-GB" : activeLanguage;
 }
 
 /** Formatted number in the active language. */
